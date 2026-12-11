@@ -1,0 +1,92 @@
+{
+ "1": {
+  "wait": 0,
+  "angle": -4,
+  "dv": 0.09568671163382542,
+  "waitDays": 0,
+  "dvKms": 2.85,
+  "budgetKms": 4.47,
+  "neighbours": "27/27"
+ },
+ "2": {
+  "wait": 2.339529642098354,
+  "angle": 3,
+  "dv": 0.08427145480733397,
+  "waitDays": 136,
+  "dvKms": 2.51,
+  "budgetKms": 4.47,
+  "neighbours": "24/27"
+ },
+ "3": {
+  "wait": 10.717110051671135,
+  "angle": -172,
+  "dv": 0.056740541284619285,
+  "waitDays": 623,
+  "dvKms": 1.69,
+  "budgetKms": 3.57,
+  "neighbours": "21/27"
+ },
+ "4": {
+  "wait": 7.947519813598819,
+  "angle": 1.5,
+  "dv": 0.20513888002900818,
+  "waitDays": 462,
+  "dvKms": 6.11,
+  "budgetKms": 7.45,
+  "neighbours": "20/27"
+ },
+ "5": {
+  "wait": 7.448649522269023,
+  "angle": -0.5,
+  "dv": 0.2847099349666104,
+  "waitDays": 433,
+  "dvKms": 8.48,
+  "budgetKms": 10.28,
+  "neighbours": "7/27"
+ },
+ "6": {
+  "wait": 0.49887029132979605,
+  "angle": -1,
+  "dv": 0.2944464775539119,
+  "waitDays": 29,
+  "dvKms": 8.77,
+  "budgetKms": 9.98,
+  "neighbours": "6/27"
+ },
+ "7": {
+  "wait": 4.9370956417810845,
+  "angle": -181,
+  "dv": 0.20816056565955005,
+  "waitDays": 287,
+  "dvKms": 6.2,
+  "budgetKms": 6.55,
+  "neighbours": "12/27"
+ },
+ "8": {
+  "wait": 0.5504775628466715,
+  "angle": 0.5,
+  "dv": 0.27698784946633676,
+  "waitDays": 32,
+  "dvKms": 8.25,
+  "budgetKms": 9.83,
+  "neighbours": "23/27"
+ },
+ "9": {
+  "wait": 0.5504775628466715,
+  "angle": -1,
+  "dv": 0.30149707735850956,
+  "waitDays": 32,
+  "dvKms": 8.98,
+  "budgetKms": 13.4,
+  "neighbours": "21/27"
+ },
+ "10": {
+  "wait": 7.448649522269023,
+  "angle": 2,
+  "dv": 0.2830312207274205,
+  "waitDays": 433,
+  "dvKms": 8.43,
+  "budgetKms": 9.23,
+  "neighbours": "19/27"
+ }
+}

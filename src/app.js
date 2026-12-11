@@ -4,7 +4,7 @@ import * as store from './store.js';
 import { captureAll } from './ui/capture.js';
 import { installGuide, resetSeen } from './ui/guide.js';
 import { START } from './data/guide.js';
-export const VERSION = '2.0.0-m4';
+export const VERSION = '2.0.0-m5';
 
 const NAV = [['home', 'HOME', '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
   ['lab', 'LAB', '<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)" fill="none" stroke="currentColor" stroke-width="1.7"/>'],
@@ -65,7 +65,7 @@ const VIEWS = {
       <div class="banner">Milestone 4 preview: Tonight’s sky with ISS passes is under Sky; the Formula Explorer is in Study; the Lab Notebook (notes, Compare, Export, Insights) is reached from Lab or the card below.</div>
       <div class="h2">SIMULATION LAB</div><div class="cards">${SIMS.slice(0, 4).map(simCard).join('')}</div>
       <div class="h2">QUANTUM WORLD</div><div class="cards">${QUANTUM.map(simCard).join('')}</div>
-      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/start"><div class="t">Start here</div><div class="m">A one-page tour of K-Lab</div></a><a class="card" href="#/sky"><div class="t">Tonight’s sky</div><div class="m">Planets, Moon, stars · ISS passes</div></a><a class="card" href="#/notebook"><div class="t">Lab Notebook</div><div class="m">Notes, Compare, Export, Insights</div></a><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a>${['Slingshot & Photon · M5'].map(t => `<div class="card" style="opacity:.55"><div class="t">${t.split(' · ')[0]}</div><div class="m">Arrives in ${t.split(' · ')[1]}</div></div>`).join('')}</div>`; },
+      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/start"><div class="t">Start here</div><div class="m">A one-page tour of K-Lab</div></a><a class="card" href="#/sky"><div class="t">Tonight’s sky</div><div class="m">Planets, Moon, stars · ISS passes</div></a><a class="card" href="#/notebook"><div class="t">Lab Notebook</div><div class="m">Notes, Compare, Export, Insights</div></a><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a><a class="card" href="#/play/slingshot"><div class="t">Slingshot</div><div class="m">Gravity-assist missions · 10 levels</div></a></div>`; },
   lab: async root => { root.innerHTML = `<div class="top"><div><div class="code">PHYSICS LAB</div><h1 class="h1">Simulations</h1></div></div>
       <p class="lead">Every simulation runs a stated mathematical model with live accuracy checks. Open the model card on any simulation to see the equations, method and tests.</p>
       <a class="panel row" href="#/notebook" style="text-decoration:none;color:inherit;justify-content:space-between;margin-bottom:8px"><div><div class="code">LAB NOTEBOOK</div><div style="font:500 17px var(--sans)">Notes with maths, a calculator, Compare, Export and Insights</div></div><span class="btn g sm">Open</span></a>
@@ -113,6 +113,7 @@ async function route() {
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === sec));
   window.scrollTo(0, 0);
   if (parts[0] === 'sky') { const m = await import('./skyview.js'); unmount = m.mount(main); visit('sky'); return; }
+  if (parts[0] === 'play') { const m = await import('./play.js'); unmount = m.mount(main, parts.slice(1)); if (parts[1]) visit('game-' + parts[1]); return; }
   if (parts[0] === 'notebook') { const m = await import('./notebook.js'); unmount = m.mount(main, parts.slice(1), SIMNAME); return; }
   if (parts[0] === 'study') { const m = await import('./study.js'); unmount = m.mount(main, parts.slice(1)); return; }
   if (parts[0] === 'lab' && parts[1]) {
