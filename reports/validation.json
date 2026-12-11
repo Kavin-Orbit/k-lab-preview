@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-11T07:28:05.123Z",
+ "node": "v22.23.5",
+ "results": [
+  {
+   "module": "Kepler",
+   "name": "Energy error, max relative over 100 orbits (Δt = T/20,000)",
+   "value": "1.34e-7",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Kepler",
+   "name": "Angular momentum, max relative",
+   "value": "2.12e-13",
+   "threshold": "< 1e-12",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Kepler",
+   "name": "Osculating a, max relative deviation",
+   "value": "1.34e-7",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Kepler",
+   "name": "Osculating e, max relative deviation",
+   "value": "3.14e-7",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Kepler",
+   "name": "Measured period vs 2π√(a³/μ) (98 orbits averaged)",
+   "value": "2.12e-7",
+   "threshold": "< 1e-5",
+   "pass": true,
+   "detail": "T = 1.499392 yr"
+  },
+  {
+   "module": "Kepler",
+   "name": "T²/a³ vs 4π²/μ (Sun)",
+   "value": "4.24e-7",
+   "threshold": "< 1e-5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Kepler",
+   "name": "T²/a³ vs 4π²/μ (Jupiter-mass central body)",
+   "value": "1.89e-7",
+   "threshold": "< 1e-5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Kepler",
+   "name": "Convergence order, max energy error (h = T/20,000 → h/2 → h/4)",
+   "value": "2.000, 2.000",
+   "threshold": "2 ± 0.15",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Double pendulum",
+   "name": "Relative energy drift (RK4, Δt = 1 ms, 20 s, θ₁=120°, θ₂=−10°, at rest)",
+   "value": "1.90e-7",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Double pendulum",
+   "name": "Small-angle slow normal-mode frequency vs √((2−√2)g/l)",
+   "value": "0.0003%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": "ω = 2.39721 vs 2.39720 rad/s"
+  },
+  {
+   "module": "Double pendulum",
+   "name": "Small-angle fast normal-mode frequency vs √((2+√2)g/l)",
+   "value": "0.0009%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": "ω = 5.78730 vs 5.78735 rad/s"
+  },
+  {
+   "module": "Double pendulum",
+   "name": "Convergence order, max state error over 0–2 s (Δt 1 → 0.5 → 0.25 ms)",
+   "value": "3.988, 4.005",
+   "threshold": "4 ± 0.15",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Double pendulum",
+   "name": "Divergence time of twin runs, Δθ₀ = 1e-3 rad (informational)",
+   "value": "6.37 s",
+   "threshold": "reported",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Time scales",
+   "name": "TT − UTC at 2016-12-31T23:59:59Z",
+   "value": "68.184 s",
+   "threshold": "68.184 s exactly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Time scales",
+   "name": "TT − UTC at 2017-01-01T00:00:00Z",
+   "value": "69.184 s",
+   "threshold": "69.184 s exactly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Time scales",
+   "name": "TT − UTC at 2026-12-11T06:00:00Z",
+   "value": "69.184 s",
+   "threshold": "69.184 s exactly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Time scales",
+   "name": "UT1 − UTC applied (input 0.0111 s)",
+   "value": "0.0111 s",
+   "threshold": "0.0111 s",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Time scales",
+   "name": "GMST at 2000-01-01 12:00 UT1 vs IAU reference 18.697374558 h",
+   "value": "0.0010 s of time",
+   "threshold": "< 0.01 s",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

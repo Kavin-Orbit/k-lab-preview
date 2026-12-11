@@ -1,0 +1,38 @@
+[
+ {
+  "module": "Storage",
+  "name": "Data cleared before restore",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "Storage",
+  "name": "Backup → clear → restore: item counts match",
+  "pass": true,
+  "value": "{\"experiments\":25,\"notes\":1,\"settings\":1,\"progress\":0}"
+ },
+ {
+  "module": "Storage",
+  "name": "Backup → clear → restore: content identical (incl. Unicode)",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "Storage",
+  "name": "Restore of older-version backup migrates data",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "Storage",
+  "name": "Rejects a file that is not a K-Lab backup",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "Storage",
+  "name": "Rejects a backup from a newer app version (no data loss)",
+  "pass": true,
+  "value": ""
+ }
+]

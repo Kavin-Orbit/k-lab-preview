@@ -1,0 +1,2 @@
+{ "name": "k-lab-v2", "version": "2.0.0-m1", "private": true, "type": "module",
+  "scripts": { "validate": "node tests/validation.mjs" } }
