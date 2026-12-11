@@ -31,6 +31,7 @@ export function mount(root, saved) {
         <dt>Method</dt><dd>Classical Runge–Kutta (RK4, 4th order), fixed Δt = 1 ms, double precision. Display speed never changes Δt.</dd>
         <dt>Initial conditions</dt><dd>Released from rest at the chosen angles (measured from the downward vertical).</dd>
         <dt>Live checks</dt><dd>Total energy conservation. Reference run (120°, −10°, 1 kg, 1 m, 20 s): relative drift 1.9 × 10⁻⁷.</dd>
+        <dt>Long runs</dt><dd>RK4 does not conserve energy exactly: the drift grows slowly with time (about 4.5 × 10⁻⁷ after two minutes). The energy readout turns amber if drift passes 10⁻⁶; reset to start a fresh run.</dd>
         <dt>Twin run</dt><dd>A second pendulum starts Δθ₁ away. Their separation grows roughly exponentially: deterministic chaos.</dd>
         <dt>Validation</dt><dd>5 automated tests incl. small-angle normal modes ω² = (2 ∓ √2) g/l and 4th-order convergence, all passing.</dd></dl></div></details>
     </div>

@@ -1,0 +1,213 @@
+{
+ "date": "2026-12-11T09:16:54.860Z",
+ "results": [
+  {
+   "module": "Gauss (2D)",
+   "name": "Flux through circle R = 1 m (encloses +3, −1 nC/m; +5 nC/m outside) vs λ_enc/ε₀",
+   "value": "0.00000%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Gauss (2D)",
+   "name": "Flux through square 2 m × 2 m vs λ_enc/ε₀",
+   "value": "0.00000%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Gauss (2D)",
+   "name": "Flux through circle enclosing no charge (relative to one charge’s flux)",
+   "value": "1.46e-16",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Gauss (3D)",
+   "name": "Flux through sphere R = 1 m (encloses +2, −0.5 nC; +4 nC outside) vs Q_enc/ε₀",
+   "value": "0.00000%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Gauss (3D)",
+   "name": "Flux through cube 2 m × 2 m × 2 m vs Q_enc/ε₀",
+   "value": "0.00000%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Gauss (3D)",
+   "name": "Flux through sphere enclosing no charge (relative to one charge’s flux)",
+   "value": "1.26e-17",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Gauss",
+   "name": "Flux computed by surface integration, independent of field-line tracing",
+   "value": "yes",
+   "threshold": "required",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Spacetime",
+   "name": "Interval s² invariant under chained boosts (β = 0.3, −0.6, 0.9, 0.99; 2,000 random event pairs), light-cone form used by the app",
+   "value": "5.24e-15",
+   "threshold": "< 1e-12",
+   "pass": true,
+   "detail": "textbook (t, x) form gives 2.24e-11 from rounding"
+  },
+  {
+   "module": "Spacetime",
+   "name": "Light-cone boosts agree with the standard Lorentz transformation (relative to coordinate size)",
+   "value": "1.34e-13",
+   "threshold": "< 1e-12",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Spacetime",
+   "name": "Rapidities add: tanh(η₁ + η₂) equals the velocity-addition formula",
+   "value": "0.00e+0",
+   "threshold": "< 1e-14",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Spacetime",
+   "name": "Velocity addition of sub-light speeds never reaches c",
+   "value": "max 0.999938657 c",
+   "threshold": "< 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Projectile",
+   "name": "Drag-free range vs R = v²sin2θ/g (30 m/s, 40°)",
+   "value": "5.10e-14",
+   "threshold": "< 1e-4",
+   "pass": true,
+   "detail": "90.349335 m vs 90.349335 m"
+  },
+  {
+   "module": "Projectile",
+   "name": "Drag run (Δt = 1 ms) vs reference at one-tenth step (0.1 ms)",
+   "value": "1.02e-14",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": "range 50.0870 m with drag vs 90.35 m without"
+  },
+  {
+   "module": "Projectile",
+   "name": "Terminal speed after 60 s fall vs √(2mg/ρC_dA)",
+   "value": "0.00000%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": "26.9202 vs 26.9202 m/s"
+  },
+  {
+   "module": "Projectile",
+   "name": "Convergence order, max state error over flight (Δt 40 → 20 → 10 ms)",
+   "value": "4.025, 4.012",
+   "threshold": "4 ± 0.15",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Double slit",
+   "name": "(1) Interference maxima vs d sinθ = mλ (m = 1–4)",
+   "value": "0.00000%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Double slit",
+   "name": "(2) Full-pattern maxima (slit width 0.02 mm) vs independent root-finding of dI/dθ = 0",
+   "value": "9.48e-12",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": "envelope shifts these fringes 1.74% inward of mλ/d (shown in the app)"
+  },
+  {
+   "module": "Double slit",
+   "name": "(3) Narrow slits (a = d/20): maxima vs mλ/d (m = 1–4)",
+   "value": "0.0845%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Double slit",
+   "name": "(3) Narrow slits (a = d/20): fringe spacing vs λL/d (L = 1 m)",
+   "value": "0.0717%",
+   "threshold": "< 0.5%",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Particle in a box",
+   "name": "E₁ for an electron in a 1 nm box (n²h²/8mL²)",
+   "value": "0.376030 eV",
+   "threshold": "exact formula",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Particle in a box",
+   "name": "Energy ratios E_n/E₁ = n²",
+   "value": "4.000000, 9.000000, 16.000000",
+   "threshold": "4, 9, 16 exactly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Particle in a box",
+   "name": "Normalisation of a 3-state superposition over time",
+   "value": "3.33e-15",
+   "threshold": "< 1e-12",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Tunnelling",
+   "name": "Norm conservation (Crank–Nicolson)",
+   "value": "2.33e-13",
+   "threshold": "< 1e-10",
+   "pass": true,
+   "detail": "6001 grid points, 10500 steps, 0.8 s"
+  },
+  {
+   "module": "Tunnelling",
+   "name": "Transmitted probability vs energy-averaged analytic ⟨T⟩ (E₀ = V₀ = 2, w = 1, σ = 5)",
+   "value": "0.027%",
+   "threshold": "< 2%",
+   "pass": true,
+   "detail": "numerical 0.50076, ⟨T⟩ 0.50063, T(E₀) alone 0.50000"
+  },
+  {
+   "module": "Tunnelling",
+   "name": "Below-barrier case (E₀ = 1.28 < V₀ = 2) vs ⟨T⟩",
+   "value": "0.013%",
+   "threshold": "< 2%",
+   "pass": true,
+   "detail": "numerical 0.28952, ⟨T⟩ 0.28948"
+  },
+  {
+   "module": "Tunnelling",
+   "name": "Refinement: halve Δx and Δt, change in transmitted probability",
+   "value": "0.020%",
+   "threshold": "stable (< 0.5%)",
+   "pass": true,
+   "detail": "0.50076 → 0.50066"
+  }
+ ]
+}

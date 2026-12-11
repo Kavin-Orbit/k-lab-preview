@@ -7,7 +7,7 @@ export function plot(canvas, series, o = {}) {
   if (!xs.length) return;
   let [x0, x1] = o.xr || [Math.min(...xs), Math.max(...xs)], [y0, y1] = o.yr || [Math.min(...ys), Math.max(...ys)];
   if (x1 === x0) x1 = x0 + 1; if (y1 === y0) { y1 = y0 + (Math.abs(y0) || 1) * 0.5; y0 = y0 - (Math.abs(y0) || 1) * 0.5; }
-  const pad = (y1 - y0) * 0.08; y0 -= pad; y1 += pad;
+  if (!o.yr) { const pad = (y1 - y0) * 0.08; y0 -= pad; y1 += pad; }
   const X = x => pl + (x - x0) / (x1 - x0) * (W - pl - pr), Y = y => H - pb - (y - y0) / (y1 - y0) * (H - pt - pb);
   ctx.strokeStyle = '#1D2229'; ctx.lineWidth = 1 * dpr; ctx.font = `${10.5 * dpr}px PlexMono, monospace`; ctx.fillStyle = '#8B93A0';
   for (let i = 0; i <= 3; i++) { const yv = y0 + (y1 - y0) * i / 3, yy = Y(yv); ctx.beginPath(); ctx.moveTo(pl, yy); ctx.lineTo(W - pr, yy); ctx.stroke();
