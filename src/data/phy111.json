@@ -1,0 +1,921 @@
+[
+ {
+  "id": "PHY111-01",
+  "course": "PHY111",
+  "topic": "One-dimensional motion",
+  "title": "Accelerating from rest",
+  "q": "A car starts from rest and accelerates uniformly at $3.0\\ \\mathrm{m/s^2}$ for $8.0\\ \\mathrm{s}$. How far does it travel?",
+  "answer": "96",
+  "unit": "m",
+  "hints": [
+   "Which equation links distance, acceleration and time when you start from rest?",
+   "$s=ut+\\tfrac12at^2$ with $u=0$.",
+   "$\\tfrac12(3.0)(8.0)^2$."
+  ],
+  "solution": [
+   "$s=\\tfrac12at^2=\\tfrac12(3.0\\ \\mathrm{m/s^2})(8.0\\ \\mathrm{s})^2=96\\ \\mathrm m$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   96.0
+  ]
+ },
+ {
+  "id": "PHY111-02",
+  "course": "PHY111",
+  "topic": "One-dimensional motion",
+  "title": "Throwing a ball upwards",
+  "q": "A ball is thrown straight up at $15\\ \\mathrm{m/s}$. How high does it rise?",
+  "answer": "11.47",
+  "unit": "m",
+  "hints": [
+   "At the top the velocity is zero.",
+   "$v^2=u^2-2gh$ with $v=0$.",
+   "$h=u^2/2g$."
+  ],
+  "solution": [
+   "$h=\\dfrac{u^2}{2g}=\\dfrac{(15)^2}{2(9.81)}=11.47\\ \\mathrm m$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   11.46788990825688
+  ]
+ },
+ {
+  "id": "PHY111-03",
+  "course": "PHY111",
+  "topic": "One-dimensional motion",
+  "title": "Braking distance",
+  "q": "A car travelling at $25\\ \\mathrm{m/s}$ stops in $50\\ \\mathrm m$ with constant deceleration. What is the magnitude of the deceleration?",
+  "answer": "6.25",
+  "unit": "m/s²",
+  "hints": [
+   "You know $u$, $v=0$ and $s$; you don’t know $t$.",
+   "$v^2=u^2+2as$.",
+   "$a=-u^2/2s$."
+  ],
+  "solution": [
+   "$0=u^2+2as\\Rightarrow a=-\\dfrac{u^2}{2s}=-\\dfrac{625}{100}=-6.25\\ \\mathrm{m/s^2}$, so the magnitude is $6.25\\ \\mathrm{m/s^2}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   6.25
+  ]
+ },
+ {
+  "id": "PHY111-04",
+  "course": "PHY111",
+  "topic": "One-dimensional motion",
+  "title": "Stone off a cliff",
+  "q": "A stone is dropped from rest from a cliff $45\\ \\mathrm m$ high. How long does it take to reach the ground (ignore air resistance)?",
+  "answer": "3.029",
+  "unit": "s",
+  "hints": [
+   "Starting from rest: $h=\\tfrac12gt^2$.",
+   "Solve for $t$.",
+   "$t=\\sqrt{2h/g}$."
+  ],
+  "solution": [
+   "$t=\\sqrt{\\dfrac{2h}{g}}=\\sqrt{\\dfrac{90}{9.81}}=3.029\\ \\mathrm s$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   3.0289126640769135
+  ]
+ },
+ {
+  "id": "PHY111-05",
+  "course": "PHY111",
+  "topic": "Projectile motion",
+  "title": "Range of a kick",
+  "q": "A football is kicked from level ground at $20\\ \\mathrm{m/s}$, $30^\\circ$ above the horizontal. Find its range (ignore air resistance).",
+  "answer": "35.31",
+  "unit": "m",
+  "hints": [
+   "Split the velocity: $u_x=u\\cos\\theta$, $u_y=u\\sin\\theta$.",
+   "Time of flight $t=2u_y/g$; range $=u_xt$.",
+   "Together: $R=u^2\\sin2\\theta/g$."
+  ],
+  "solution": [
+   "$R=\\dfrac{u^2\\sin2\\theta}{g}=\\dfrac{400\\sin60^\\circ}{9.81}=35.31\\ \\mathrm m$."
+  ],
+  "tol": 0.001,
+  "viz": {
+   "type": "graph",
+   "f": "x*tan(pi/6)-9.81*x^2/(2*400*cos(pi/6)^2)",
+   "range": [
+    0,
+    36
+   ]
+  },
+  "verified": true,
+  "reference": [
+   35.31194306970188
+  ]
+ },
+ {
+  "id": "PHY111-06",
+  "course": "PHY111",
+  "topic": "Projectile motion",
+  "title": "Height of the kick",
+  "q": "For the same kick ($20\\ \\mathrm{m/s}$ at $30^\\circ$), what maximum height does the ball reach?",
+  "answer": "5.097",
+  "unit": "m",
+  "hints": [
+   "Only the vertical motion matters for the height.",
+   "$u_y=20\\sin30^\\circ=10\\ \\mathrm{m/s}$.",
+   "$H=u_y^2/2g$."
+  ],
+  "solution": [
+   "$H=\\dfrac{(u\\sin\\theta)^2}{2g}=\\dfrac{100}{19.62}=5.097\\ \\mathrm m$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   5.096839959225281
+  ]
+ },
+ {
+  "id": "PHY111-07",
+  "course": "PHY111",
+  "topic": "Projectile motion",
+  "title": "Thrown horizontally",
+  "q": "A ball is thrown horizontally at $12\\ \\mathrm{m/s}$ from the top of a building $20\\ \\mathrm m$ high. How far from the base does it land?",
+  "answer": "24.23",
+  "unit": "m",
+  "hints": [
+   "Horizontal and vertical motions are independent.",
+   "Fall time from $20=\\tfrac12gt^2$.",
+   "Distance $=12\\,t$."
+  ],
+  "solution": [
+   "$t=\\sqrt{2(20)/9.81}=2.019\\ \\mathrm s$.",
+   "$x=12\\times2.019=24.23\\ \\mathrm m$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   24.231301312615308
+  ]
+ },
+ {
+  "id": "PHY111-08",
+  "course": "PHY111",
+  "topic": "Projectile motion",
+  "title": "Landing speed",
+  "q": "For the ball in the previous problem (thrown horizontally at $12\\ \\mathrm{m/s}$ from $20\\ \\mathrm m$), find its speed just before landing.",
+  "answer": "23.16",
+  "unit": "m/s",
+  "hints": [
+   "$v_x$ stays $12\\ \\mathrm{m/s}$.",
+   "$v_y^2=2gh$.",
+   "Speed $=\\sqrt{v_x^2+v_y^2}$ — or use energy conservation."
+  ],
+  "solution": [
+   "$v_y^2=2(9.81)(20)=392.4\\ \\mathrm{m^2/s^2}$.",
+   "$v=\\sqrt{144+392.4}=23.16\\ \\mathrm{m/s}$ (same as $\\sqrt{u^2+2gh}$ from energy)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   23.16031087874254
+  ]
+ },
+ {
+  "id": "PHY111-09",
+  "course": "PHY111",
+  "topic": "Newton’s laws and friction",
+  "title": "Pulling a box",
+  "q": "A $5.0\\ \\mathrm{kg}$ box is pulled across a floor by a horizontal force of $30\\ \\mathrm N$. The coefficient of kinetic friction is $0.40$. Find the acceleration.",
+  "answer": "2.076",
+  "unit": "m/s²",
+  "hints": [
+   "Draw a free-body diagram: pull, friction, weight, normal force.",
+   "Friction $=\\mu_kN=\\mu_kmg$.",
+   "$ma=F-\\mu_kmg$."
+  ],
+  "solution": [
+   "Friction $=0.40(5.0)(9.81)=19.62\\ \\mathrm N$.",
+   "$a=\\dfrac{30-19.62}{5.0}=2.076\\ \\mathrm{m/s^2}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2.076
+  ]
+ },
+ {
+  "id": "PHY111-10",
+  "course": "PHY111",
+  "topic": "Newton’s laws and friction",
+  "title": "Sliding down a smooth incline",
+  "q": "A block slides down a frictionless plane inclined at $30^\\circ$. Find its acceleration.",
+  "answer": "4.905",
+  "unit": "m/s²",
+  "hints": [
+   "Resolve gravity along and perpendicular to the slope.",
+   "Component along the slope: $mg\\sin\\theta$.",
+   "The mass cancels."
+  ],
+  "solution": [
+   "$a=g\\sin30^\\circ=9.81\\times0.5=4.905\\ \\mathrm{m/s^2}$, whatever the mass."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   4.905
+  ]
+ },
+ {
+  "id": "PHY111-11",
+  "course": "PHY111",
+  "topic": "Newton’s laws and friction",
+  "title": "Atwood machine",
+  "q": "Masses of $3.0\\ \\mathrm{kg}$ and $5.0\\ \\mathrm{kg}$ hang from a light string over a frictionless pulley. Find the tension in the string.",
+  "answer": "36.79",
+  "unit": "N",
+  "hints": [
+   "Write $F=ma$ for each mass, with the same $a$ and $T$.",
+   "$T-m_1g=m_1a$ and $m_2g-T=m_2a$.",
+   "Add them to find $a$, then substitute."
+  ],
+  "solution": [
+   "$a=\\dfrac{(m_2-m_1)g}{m_1+m_2}=\\dfrac{2(9.81)}{8}=2.4525\\ \\mathrm{m/s^2}$.",
+   "$T=m_1(g+a)=3.0(12.2625)=36.79\\ \\mathrm N$ $\\left(=\\dfrac{2m_1m_2g}{m_1+m_2}\\right)$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   36.7875
+  ]
+ },
+ {
+  "id": "PHY111-12",
+  "course": "PHY111",
+  "topic": "Newton’s laws and friction",
+  "title": "On the point of slipping",
+  "q": "A block rests on a plank. The plank is tilted slowly; the block starts to slide when the angle reaches $25^\\circ$. Find the coefficient of static friction.",
+  "answer": "0.4663",
+  "unit": "",
+  "hints": [
+   "Just before slipping, friction is at its maximum $\\mu_sN$.",
+   "Along the slope: $mg\\sin\\theta=\\mu_smg\\cos\\theta$.",
+   "$\\mu_s=\\tan\\theta$."
+  ],
+  "solution": [
+   "$\\mu_s=\\tan25^\\circ=0.4663$ (no units)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.4663076581549986
+  ]
+ },
+ {
+  "id": "PHY111-13",
+  "course": "PHY111",
+  "topic": "Newton’s laws and friction",
+  "title": "Weighing yourself in a lift",
+  "q": "A $70\\ \\mathrm{kg}$ person stands on bathroom scales in a lift accelerating upwards at $2.0\\ \\mathrm{m/s^2}$. What force do the scales read?",
+  "answer": "826.7",
+  "unit": "N",
+  "hints": [
+   "Forces on the person: weight down, normal force $N$ up.",
+   "$N-mg=ma$.",
+   "$N=m(g+a)$."
+  ],
+  "solution": [
+   "$N=70(9.81+2.0)=826.7\\ \\mathrm N$ — the person feels heavier."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   826.7
+  ]
+ },
+ {
+  "id": "PHY111-14",
+  "course": "PHY111",
+  "topic": "Circular motion",
+  "title": "Grip on a curve",
+  "q": "A $1200\\ \\mathrm{kg}$ car rounds a flat curve of radius $50\\ \\mathrm m$ at $15\\ \\mathrm{m/s}$. How much friction force is needed?",
+  "answer": "5400",
+  "unit": "N",
+  "hints": [
+   "Friction provides the centripetal force.",
+   "$F=mv^2/r$.",
+   "$1200\\times225/50$."
+  ],
+  "solution": [
+   "$F=\\dfrac{mv^2}{r}=\\dfrac{1200(15)^2}{50}=5400\\ \\mathrm N$, directed towards the centre."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   5400.0
+  ]
+ },
+ {
+  "id": "PHY111-15",
+  "course": "PHY111",
+  "topic": "Circular motion",
+  "title": "Maximum cornering speed",
+  "q": "What is the maximum speed for a car on a flat curve of radius $40\\ \\mathrm m$ if $\\mu_s=0.60$?",
+  "answer": "15.34",
+  "unit": "m/s",
+  "hints": [
+   "Maximum friction $=\\mu_smg$.",
+   "Set $\\mu_smg=mv^2/r$.",
+   "The mass cancels: $v=\\sqrt{\\mu_sgr}$."
+  ],
+  "solution": [
+   "$v_{\\max}=\\sqrt{\\mu_sgr}=\\sqrt{0.60(9.81)(40)}=15.34\\ \\mathrm{m/s}$ (about 55 km/h)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   15.344054223053305
+  ]
+ },
+ {
+  "id": "PHY111-16",
+  "course": "PHY111",
+  "topic": "Circular motion",
+  "title": "Loop-the-loop",
+  "q": "What is the minimum speed at the top of a vertical loop of radius $5.0\\ \\mathrm m$ for a cart to stay on the track?",
+  "answer": "7.004",
+  "unit": "m/s",
+  "hints": [
+   "At the top, gravity and the normal force both point to the centre.",
+   "Minimum speed: the normal force just reaches zero.",
+   "$mg=mv^2/r$."
+  ],
+  "solution": [
+   "$v_{\\min}=\\sqrt{gr}=\\sqrt{9.81\\times5.0}=7.004\\ \\mathrm{m/s}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   7.003570517957251
+  ]
+ },
+ {
+  "id": "PHY111-17",
+  "course": "PHY111",
+  "topic": "Work, energy and power",
+  "title": "Down a smooth ramp",
+  "q": "A block slides from rest down a frictionless ramp, dropping $3.0\\ \\mathrm m$ vertically. Find its speed at the bottom.",
+  "answer": "7.672",
+  "unit": "m/s",
+  "hints": [
+   "Use conservation of energy.",
+   "$mgh=\\tfrac12mv^2$.",
+   "The shape of the ramp does not matter."
+  ],
+  "solution": [
+   "$v=\\sqrt{2gh}=\\sqrt{2(9.81)(3.0)}=7.672\\ \\mathrm{m/s}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   7.672027111526653
+  ]
+ },
+ {
+  "id": "PHY111-18",
+  "course": "PHY111",
+  "topic": "Work, energy and power",
+  "title": "Spring launcher",
+  "q": "A spring of stiffness $400\\ \\mathrm{N/m}$ is compressed by $0.10\\ \\mathrm m$ and launches a $0.050\\ \\mathrm{kg}$ ball horizontally. Find the ball’s speed.",
+  "answer": "8.944",
+  "unit": "m/s",
+  "hints": [
+   "Elastic energy becomes kinetic energy.",
+   "$\\tfrac12kx^2=\\tfrac12mv^2$.",
+   "$v=x\\sqrt{k/m}$."
+  ],
+  "solution": [
+   "$\\tfrac12(400)(0.10)^2=2.0\\ \\mathrm J=\\tfrac12(0.050)v^2$.",
+   "$v=\\sqrt{80}=8.944\\ \\mathrm{m/s}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   8.94427190999916
+  ]
+ },
+ {
+  "id": "PHY111-19",
+  "course": "PHY111",
+  "topic": "Work, energy and power",
+  "title": "Power of a crane",
+  "q": "A crane lifts a $500\\ \\mathrm{kg}$ load $20\\ \\mathrm m$ at constant speed in $10\\ \\mathrm s$. What power does it deliver?",
+  "answer": "9810",
+  "unit": "W",
+  "hints": [
+   "Constant speed: the work done equals the gain in potential energy.",
+   "$W=mgh$.",
+   "$P=W/t$."
+  ],
+  "solution": [
+   "$W=500(9.81)(20)=98\\,100\\ \\mathrm J$.",
+   "$P=98\\,100/10=9810\\ \\mathrm W\\approx9.8\\ \\mathrm{kW}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   9810.0
+  ]
+ },
+ {
+  "id": "PHY111-20",
+  "course": "PHY111",
+  "topic": "Work, energy and power",
+  "title": "Sled stopping distance",
+  "q": "A sled moving at $6.0\\ \\mathrm{m/s}$ slides to rest on level snow with $\\mu_k=0.10$. How far does it slide?",
+  "answer": "18.35",
+  "unit": "m",
+  "hints": [
+   "Work done by friction removes all the kinetic energy.",
+   "$\\mu_kmg\\,d=\\tfrac12mv^2$.",
+   "$d=v^2/(2\\mu_kg)$."
+  ],
+  "solution": [
+   "$d=\\dfrac{v^2}{2\\mu_kg}=\\dfrac{36}{2(0.10)(9.81)}=18.35\\ \\mathrm m$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   18.34862385321101
+  ]
+ },
+ {
+  "id": "PHY111-21",
+  "course": "PHY111",
+  "topic": "Momentum and collisions",
+  "title": "Cars that stick together",
+  "q": "A $1500\\ \\mathrm{kg}$ car at $20\\ \\mathrm{m/s}$ hits a stationary $1000\\ \\mathrm{kg}$ car and they move off together. Find their common speed.",
+  "answer": "12",
+  "unit": "m/s",
+  "hints": [
+   "Momentum is conserved in the collision.",
+   "$m_1u_1=(m_1+m_2)v$.",
+   "$30\\,000/2500$."
+  ],
+  "solution": [
+   "$v=\\dfrac{1500(20)}{2500}=12\\ \\mathrm{m/s}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   12.0
+  ]
+ },
+ {
+  "id": "PHY111-22",
+  "course": "PHY111",
+  "topic": "Momentum and collisions",
+  "title": "Energy lost in the crash",
+  "q": "In the previous collision ($1500\\ \\mathrm{kg}$ at $20\\ \\mathrm{m/s}$ sticking to a stationary $1000\\ \\mathrm{kg}$ car), how much kinetic energy is lost?",
+  "answer": "120000",
+  "unit": "J",
+  "hints": [
+   "Compare kinetic energy before and after.",
+   "Before: $\\tfrac12(1500)(20)^2$.",
+   "After: $\\tfrac12(2500)(12)^2$."
+  ],
+  "solution": [
+   "Before: $300\\,000\\ \\mathrm J$. After: $180\\,000\\ \\mathrm J$.",
+   "Lost: $120\\,000\\ \\mathrm J=1.2\\times10^5\\ \\mathrm J$ (to heat, sound and deformation)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   120000.0
+  ]
+ },
+ {
+  "id": "PHY111-23",
+  "course": "PHY111",
+  "topic": "Momentum and collisions",
+  "title": "Elastic collision",
+  "q": "A $2.0\\ \\mathrm{kg}$ ball at $3.0\\ \\mathrm{m/s}$ collides head-on and elastically with a stationary $1.0\\ \\mathrm{kg}$ ball. Find the speed of the $1.0\\ \\mathrm{kg}$ ball afterwards.",
+  "answer": "4",
+  "unit": "m/s",
+  "hints": [
+   "Use conservation of momentum and of kinetic energy.",
+   "For an elastic collision the relative speed is reversed: $v_2-v_1=u_1-u_2$.",
+   "$v_2=\\dfrac{2m_1}{m_1+m_2}u_1$."
+  ],
+  "solution": [
+   "$v_2=\\dfrac{2(2.0)}{3.0}(3.0)=4.0\\ \\mathrm{m/s}$ and $v_1=\\dfrac{2.0-1.0}{3.0}(3.0)=1.0\\ \\mathrm{m/s}$.",
+   "Check: momentum $6=2(1)+1(4)$; energy $9=1+8$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   4.0
+  ]
+ },
+ {
+  "id": "PHY111-24",
+  "course": "PHY111",
+  "topic": "Momentum and collisions",
+  "title": "Hitting a cricket ball",
+  "q": "A $0.15\\ \\mathrm{kg}$ ball arrives at $40\\ \\mathrm{m/s}$ and leaves the bat at $30\\ \\mathrm{m/s}$ in the opposite direction. The contact lasts $2.0\\ \\mathrm{ms}$. Find the average force on the ball.",
+  "answer": "5250",
+  "unit": "N",
+  "hints": [
+   "Impulse $=F\\Delta t=\\Delta p$.",
+   "Velocity changes from $-40$ to $+30\\ \\mathrm{m/s}$.",
+   "$\\Delta p=0.15\\times70$."
+  ],
+  "solution": [
+   "$\\Delta p=0.15(30-(-40))=10.5\\ \\mathrm{kg\\,m/s}$.",
+   "$F=\\dfrac{10.5}{0.0020}=5250\\ \\mathrm N$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   5250.0
+  ]
+ },
+ {
+  "id": "PHY111-25",
+  "course": "PHY111",
+  "topic": "Rotation",
+  "title": "Torque on a wrench",
+  "q": "A force of $40\\ \\mathrm N$ is applied at the end of a $0.25\\ \\mathrm m$ wrench, at $60^\\circ$ to the wrench. Find the torque.",
+  "answer": "8.660",
+  "unit": "N·m",
+  "hints": [
+   "$\\tau=rF\\sin\\theta$, where $\\theta$ is the angle between $\\mathbf r$ and $\\mathbf F$.",
+   "$\\sin60^\\circ=0.866$.",
+   "$0.25\\times40\\times0.866$."
+  ],
+  "solution": [
+   "$\\tau=rF\\sin\\theta=0.25(40)\\sin60^\\circ=8.660\\ \\mathrm{N\\,m}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   8.660254037844387
+  ]
+ },
+ {
+  "id": "PHY111-26",
+  "course": "PHY111",
+  "topic": "Rotation",
+  "title": "Spinning up a disc",
+  "q": "A torque of $1.8\\ \\mathrm{N\\,m}$ acts on a uniform disc of mass $2.0\\ \\mathrm{kg}$ and radius $0.30\\ \\mathrm m$ about its axis. Find its angular acceleration.",
+  "answer": "20",
+  "unit": "rad/s²",
+  "hints": [
+   "$\\tau=I\\alpha$.",
+   "For a uniform disc $I=\\tfrac12MR^2$.",
+   "$I=0.090\\ \\mathrm{kg\\,m^2}$."
+  ],
+  "solution": [
+   "$I=\\tfrac12(2.0)(0.30)^2=0.090\\ \\mathrm{kg\\,m^2}$.",
+   "$\\alpha=\\tau/I=1.8/0.090=20\\ \\mathrm{rad/s^2}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   20.0
+  ]
+ },
+ {
+  "id": "PHY111-27",
+  "course": "PHY111",
+  "topic": "Rotation",
+  "title": "Rolling down a hill",
+  "q": "A solid sphere rolls without slipping from rest down a slope, dropping $2.0\\ \\mathrm m$ vertically. Find its speed at the bottom.",
+  "answer": "5.294",
+  "unit": "m/s",
+  "hints": [
+   "Energy: $mgh=\\tfrac12mv^2+\\tfrac12I\\omega^2$.",
+   "For a solid sphere $I=\\tfrac25mR^2$, and rolling means $v=\\omega R$.",
+   "So $mgh=\\tfrac{7}{10}mv^2$."
+  ],
+  "solution": [
+   "$mgh=\\tfrac12mv^2+\\tfrac12\\cdot\\tfrac25mR^2\\cdot\\tfrac{v^2}{R^2}=\\tfrac7{10}mv^2$.",
+   "$v=\\sqrt{\\tfrac{10}{7}gh}=\\sqrt{28.03}=5.294\\ \\mathrm{m/s}$ — slower than a sliding block (6.26 m/s)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   5.294201680005346
+  ]
+ },
+ {
+  "id": "PHY111-28",
+  "course": "PHY111",
+  "topic": "Rotation",
+  "title": "Spinning skater",
+  "q": "A skater spins at $2.0\\ \\mathrm{rad/s}$ with moment of inertia $4.0\\ \\mathrm{kg\\,m^2}$, then pulls her arms in, reducing it to $1.6\\ \\mathrm{kg\\,m^2}$. Find her new angular speed.",
+  "answer": "5",
+  "unit": "rad/s",
+  "hints": [
+   "No external torque, so angular momentum is conserved.",
+   "$I_1\\omega_1=I_2\\omega_2$.",
+   "$\\omega_2=4.0\\times2.0/1.6$."
+  ],
+  "solution": [
+   "$\\omega_2=\\dfrac{I_1\\omega_1}{I_2}=\\dfrac{8.0}{1.6}=5.0\\ \\mathrm{rad/s}$. (Her kinetic energy rises — she does work pulling her arms in.)"
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   5.0
+  ]
+ },
+ {
+  "id": "PHY111-29",
+  "course": "PHY111",
+  "topic": "Rotation",
+  "title": "Energy in a flywheel",
+  "q": "A flywheel with moment of inertia $0.50\\ \\mathrm{kg\\,m^2}$ spins at $3000$ revolutions per minute. How much kinetic energy does it store?",
+  "answer": "24674",
+  "unit": "J",
+  "hints": [
+   "Convert to rad/s: one revolution is $2\\pi$ rad.",
+   "$\\omega=3000\\times2\\pi/60=100\\pi\\ \\mathrm{rad/s}$.",
+   "$E=\\tfrac12I\\omega^2$."
+  ],
+  "solution": [
+   "$\\omega=100\\pi=314.2\\ \\mathrm{rad/s}$.",
+   "$E=\\tfrac12(0.50)(100\\pi)^2=24\\,674\\ \\mathrm J\\approx24.7\\ \\mathrm{kJ}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   24674.011002723397
+  ]
+ },
+ {
+  "id": "PHY111-30",
+  "course": "PHY111",
+  "topic": "Gravitation and orbits",
+  "title": "Gravity far above the Earth",
+  "q": "At the Earth’s surface $g=9.81\\ \\mathrm{m/s^2}$. What is $g$ at a height above the surface equal to one Earth radius?",
+  "answer": "2.4525",
+  "unit": "m/s²",
+  "hints": [
+   "$g=GM/r^2$ — an inverse-square law.",
+   "The distance from the centre doubles.",
+   "Divide by $2^2$."
+  ],
+  "solution": [
+   "$g\\propto1/r^2$ and $r$ doubles, so $g=9.81/4=2.45\\ \\mathrm{m/s^2}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2.4525
+  ]
+ },
+ {
+  "id": "PHY111-31",
+  "course": "PHY111",
+  "topic": "Gravitation and orbits",
+  "title": "Satellite speed",
+  "q": "Find the orbital speed of a satellite in a circular orbit $400\\ \\mathrm{km}$ above the Earth. Use $GM_E=3.986\\times10^{14}\\ \\mathrm{m^3/s^2}$ and $R_E=6371\\ \\mathrm{km}$.",
+  "answer": "7673",
+  "unit": "m/s",
+  "hints": [
+   "Gravity provides the centripetal force: $GMm/r^2=mv^2/r$.",
+   "$v=\\sqrt{GM/r}$.",
+   "$r=R_E+h=6.771\\times10^6\\ \\mathrm m$."
+  ],
+  "solution": [
+   "$r=6.771\\times10^6\\ \\mathrm m$.",
+   "$v=\\sqrt{3.986\\times10^{14}/6.771\\times10^6}=7673\\ \\mathrm{m/s}\\approx7.7\\ \\mathrm{km/s}$ (the ISS speed)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   7672.594396313682
+  ]
+ },
+ {
+  "id": "PHY111-32",
+  "course": "PHY111",
+  "topic": "Gravitation and orbits",
+  "title": "Escaping the Moon",
+  "q": "Find the escape speed from the Moon’s surface. $M=7.35\\times10^{22}\\ \\mathrm{kg}$, $R=1737\\ \\mathrm{km}$, $G=6.674\\times10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$.",
+  "answer": "2377",
+  "unit": "m/s",
+  "hints": [
+   "Escape: kinetic energy at least equals the gravitational binding energy.",
+   "$\\tfrac12mv^2=GMm/R$.",
+   "$v=\\sqrt{2GM/R}$."
+  ],
+  "solution": [
+   "$v=\\sqrt{\\dfrac{2(6.674\\times10^{-11})(7.35\\times10^{22})}{1.737\\times10^6}}=2377\\ \\mathrm{m/s}\\approx2.4\\ \\mathrm{km/s}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2376.5768331507275
+  ]
+ },
+ {
+  "id": "PHY111-33",
+  "course": "PHY111",
+  "topic": "Gravitation and orbits",
+  "title": "Geostationary orbit",
+  "q": "A geostationary satellite has an orbital period of one sidereal day, $86\\,164\\ \\mathrm s$. Find its orbital radius (from the Earth’s centre), using $GM_E=3.986\\times10^{14}\\ \\mathrm{m^3/s^2}$.",
+  "answer": "42164",
+  "unit": "km",
+  "hints": [
+   "Kepler’s third law: $T^2=\\dfrac{4\\pi^2}{GM}r^3$.",
+   "$r^3=GMT^2/4\\pi^2$.",
+   "Take the cube root and convert to km."
+  ],
+  "solution": [
+   "$r=\\left(\\dfrac{GMT^2}{4\\pi^2}\\right)^{1/3}=4.2164\\times10^7\\ \\mathrm m=42\\,164\\ \\mathrm{km}$ (about 35\\,800 km above the surface)."
+  ],
+  "tol": 0.0001,
+  "verified": true,
+  "reference": [
+   42164.124522181744
+  ]
+ },
+ {
+  "id": "PHY111-34",
+  "course": "PHY111",
+  "topic": "Oscillations",
+  "title": "A seconds pendulum",
+  "q": "What length of simple pendulum has a period of $2.0\\ \\mathrm s$?",
+  "answer": "0.9940",
+  "unit": "m",
+  "hints": [
+   "$T=2\\pi\\sqrt{L/g}$ for small swings.",
+   "Rearrange: $L=gT^2/4\\pi^2$.",
+   "$9.81\\times4/39.48$."
+  ],
+  "solution": [
+   "$L=\\dfrac{gT^2}{4\\pi^2}=\\dfrac{9.81(4.0)}{4\\pi^2}=0.9940\\ \\mathrm m$."
+  ],
+  "tol": 0.001,
+  "viz": {
+   "type": "graph",
+   "f": "2*pi*sqrt(x/9.81)",
+   "range": [
+    0,
+    2
+   ]
+  },
+  "verified": true,
+  "reference": [
+   0.9939608115313335
+  ]
+ },
+ {
+  "id": "PHY111-35",
+  "course": "PHY111",
+  "topic": "Oscillations",
+  "title": "Fastest point of an oscillation",
+  "q": "A $0.50\\ \\mathrm{kg}$ mass on a spring ($k=200\\ \\mathrm{N/m}$) oscillates with amplitude $0.050\\ \\mathrm m$. Find its maximum speed.",
+  "answer": "1",
+  "unit": "m/s",
+  "hints": [
+   "$\\omega=\\sqrt{k/m}$.",
+   "$v_{\\max}=A\\omega$.",
+   "$\\omega=20\\ \\mathrm{rad/s}$."
+  ],
+  "solution": [
+   "$\\omega=\\sqrt{200/0.50}=20\\ \\mathrm{rad/s}$, so $v_{\\max}=0.050\\times20=1.0\\ \\mathrm{m/s}$.",
+   "Check with energy: $\\tfrac12kA^2=0.25\\ \\mathrm J=\\tfrac12mv_{\\max}^2$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   1.0
+  ]
+ },
+ {
+  "id": "PHY111-36",
+  "course": "PHY111",
+  "topic": "Oscillations",
+  "title": "Frequency of a spring",
+  "q": "Find the frequency of oscillation of a $0.50\\ \\mathrm{kg}$ mass on a spring with $k=200\\ \\mathrm{N/m}$.",
+  "answer": "3.183",
+  "unit": "Hz",
+  "hints": [
+   "Angular frequency $\\omega=\\sqrt{k/m}$.",
+   "Frequency $f=\\omega/2\\pi$.",
+   "$\\omega=20\\ \\mathrm{rad/s}$."
+  ],
+  "solution": [
+   "$f=\\dfrac{1}{2\\pi}\\sqrt{\\dfrac km}=\\dfrac{20}{2\\pi}=3.183\\ \\mathrm{Hz}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   3.1830988618379066
+  ]
+ },
+ {
+  "id": "PHY111-37",
+  "course": "PHY111",
+  "topic": "Special relativity",
+  "title": "Lorentz factor",
+  "q": "Find the Lorentz factor $\\gamma$ for a speed of $0.80c$.",
+  "answer": "1.6667",
+  "unit": "",
+  "hints": [
+   "$\\gamma=1/\\sqrt{1-v^2/c^2}$.",
+   "$v^2/c^2=0.64$.",
+   "$\\sqrt{0.36}=0.6$."
+  ],
+  "solution": [
+   "$\\gamma=\\dfrac{1}{\\sqrt{1-0.64}}=\\dfrac{1}{0.6}=1.667$."
+  ],
+  "tol": 0.001,
+  "viz": {
+   "type": "graph",
+   "f": "1/sqrt(1-x^2)",
+   "range": [
+    0,
+    0.98
+   ]
+  },
+  "verified": true,
+  "reference": [
+   1.6666666666666667
+  ]
+ },
+ {
+  "id": "PHY111-38",
+  "course": "PHY111",
+  "topic": "Special relativity",
+  "title": "How far a muon travels",
+  "q": "Muons have a mean lifetime of $2.197\\ \\mu\\mathrm s$ at rest. How far does a muon moving at $0.995c$ travel, on average, in the Earth’s frame?",
+  "answer": "6562",
+  "unit": "m",
+  "hints": [
+   "In the Earth frame the lifetime is dilated: $\\gamma\\tau_0$.",
+   "$\\gamma=1/\\sqrt{1-0.995^2}=10.01$.",
+   "Distance $=v\\gamma\\tau_0$."
+  ],
+  "solution": [
+   "$\\gamma=10.01$, so the lifetime in the Earth frame is $22.0\\ \\mu\\mathrm s$.",
+   "$d=0.995(2.998\\times10^8)(22.0\\times10^{-6})=6562\\ \\mathrm m$ — without time dilation it would be only $655\\ \\mathrm m$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   6561.715377728955
+  ]
+ },
+ {
+  "id": "PHY111-39",
+  "course": "PHY111",
+  "topic": "Special relativity",
+  "title": "Length contraction",
+  "q": "A spaceship is $100\\ \\mathrm m$ long in its own rest frame. How long is it measured to be by an observer it passes at $0.60c$?",
+  "answer": "80",
+  "unit": "m",
+  "hints": [
+   "Moving objects are shorter along their direction of motion: $L=L_0/\\gamma$.",
+   "$\\gamma=1/\\sqrt{1-0.36}=1.25$.",
+   "$100/1.25$."
+  ],
+  "solution": [
+   "$L=L_0\\sqrt{1-v^2/c^2}=100\\times0.80=80\\ \\mathrm m$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   80.0
+  ]
+ },
+ {
+  "id": "PHY111-40",
+  "course": "PHY111",
+  "topic": "Special relativity",
+  "title": "Adding velocities",
+  "q": "A spaceship moving at $0.70c$ fires a probe forwards at $0.60c$ relative to the ship. How fast is the probe moving relative to the Earth, as a fraction of $c$?",
+  "answer": "0.9155",
+  "unit": "× c",
+  "hints": [
+   "Velocities do not simply add: $0.7c+0.6c>c$.",
+   "$u=\\dfrac{u'+v}{1+u'v/c^2}$.",
+   "$\\dfrac{1.3}{1+0.42}$."
+  ],
+  "solution": [
+   "$u=\\dfrac{0.60+0.70}{1+0.60\\times0.70}c=\\dfrac{1.30}{1.42}c=0.9155c$ — still below $c$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.9154929577464789
+  ]
+ }
+]

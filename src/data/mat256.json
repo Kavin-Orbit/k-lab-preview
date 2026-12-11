@@ -1,0 +1,798 @@
+[
+ {
+  "id": "MAT256-01",
+  "course": "MAT256",
+  "topic": "Separable equations",
+  "title": "Exponential growth in x²",
+  "q": "Solve $y'=2xy$, $y(0)=3$, and find $y(1)$.",
+  "answer": "3*e",
+  "hints": [
+   "Separate: $\\dfrac{dy}{y}=2x\\,dx$.",
+   "Integrate: $\\ln|y|=x^2+C$.",
+   "$y=Ae^{x^2}$; use $y(0)=3$."
+  ],
+  "solution": [
+   "$\\ln|y|=x^2+C\\Rightarrow y=Ae^{x^2}$, and $y(0)=3$ gives $A=3$.",
+   "$y(1)=3e\\approx8.155$."
+  ],
+  "viz": {
+   "type": "slope",
+   "F": "2*x*y",
+   "sol": "3*exp(x^2)",
+   "range": [
+    -1.5,
+    1.5,
+    -1,
+    12
+   ]
+  },
+  "verified": true,
+  "reference": [
+   8.154845485377136
+  ]
+ },
+ {
+  "id": "MAT256-02",
+  "course": "MAT256",
+  "topic": "Separable equations",
+  "title": "Circles and hyperbolas",
+  "q": "Solve $y'=x/y$ with $y(0)=2$, and find $y(3)$.",
+  "answer": "sqrt(13)",
+  "hints": [
+   "Separate: $y\\,dy=x\\,dx$.",
+   "$\\tfrac12y^2=\\tfrac12x^2+C$.",
+   "$y(0)=2$ gives $y^2=x^2+4$; take the positive root."
+  ],
+  "solution": [
+   "$y^2=x^2+4$, so $y=\\sqrt{x^2+4}$ (positive because $y(0)>0$).",
+   "$y(3)=\\sqrt{13}\\approx3.606$."
+  ],
+  "viz": {
+   "type": "slope",
+   "F": "x/y",
+   "sol": "sqrt(x^2+4)",
+   "range": [
+    -4,
+    4,
+    0.5,
+    5.5
+   ]
+  },
+  "verified": true,
+  "reference": [
+   3.605551275463989
+  ]
+ },
+ {
+  "id": "MAT256-03",
+  "course": "MAT256",
+  "topic": "Separable equations",
+  "title": "Logistic growth",
+  "q": "A population obeys $P'=0.5P\\left(1-\\dfrac{P}{100}\\right)$ with $P(0)=10$. Find $P(4)$.",
+  "answer": "100/(1+9*exp(-2))",
+  "hints": [
+   "The logistic solution is $P=\\dfrac{K}{1+Ae^{-rt}}$ with $K=100$, $r=0.5$.",
+   "$P(0)=10$ gives $A=9$.",
+   "Put $t=4$: $e^{-2}$."
+  ],
+  "solution": [
+   "$P(t)=\\dfrac{100}{1+9e^{-0.5t}}$.",
+   "$P(4)=\\dfrac{100}{1+9e^{-2}}\\approx45.09$."
+  ],
+  "viz": {
+   "type": "slope",
+   "F": "0.5*y*(1-y/100)",
+   "sol": "100/(1+9*exp(-0.5*x))",
+   "range": [
+    0,
+    16,
+    0,
+    110
+   ]
+  },
+  "verified": true,
+  "reference": [
+   45.08530603792838
+  ]
+ },
+ {
+  "id": "MAT256-04",
+  "course": "MAT256",
+  "topic": "Separable equations",
+  "title": "Exponentials on both sides",
+  "q": "Solve $y'=e^{x-y}$ with $y(0)=1$ and find $y(1)$.",
+  "answer": "ln(2*e-1)",
+  "hints": [
+   "$e^{x-y}=e^xe^{-y}$, so $e^y\\,dy=e^x\\,dx$.",
+   "$e^y=e^x+C$.",
+   "$y(0)=1$: $e=1+C$."
+  ],
+  "solution": [
+   "$e^y=e^x+e-1$, so $y=\\ln(e^x+e-1)$.",
+   "$y(1)=\\ln(2e-1)\\approx1.496$."
+  ],
+  "verified": true,
+  "reference": [
+   1.48988012564475
+  ]
+ },
+ {
+  "id": "MAT256-05",
+  "course": "MAT256",
+  "topic": "Separable equations",
+  "title": "Radiocarbon",
+  "q": "Carbon-14 decays as $N'=-\\lambda N$ with a half-life of 5730 years. What fraction of the original carbon-14 remains after 2000 years?",
+  "answer": "2^(-2000/5730)",
+  "hints": [
+   "$N=N_0e^{-\\lambda t}$ with $\\lambda=\\ln2/5730$.",
+   "Equivalently $N/N_0=2^{-t/5730}$.",
+   "Put $t=2000$."
+  ],
+  "solution": [
+   "$N/N_0=2^{-2000/5730}=e^{-0.2419}\\approx0.785$, about 78.5%."
+  ],
+  "tol": 1e-09,
+  "verified": true,
+  "reference": [
+   0.7851062746234183
+  ]
+ },
+ {
+  "id": "MAT256-06",
+  "course": "MAT256",
+  "topic": "Linear first-order equations",
+  "title": "Integrating factor",
+  "q": "Solve $y'+2y=4$, $y(0)=0$, and find $y(1)$.",
+  "answer": "2*(1-exp(-2))",
+  "hints": [
+   "Integrating factor $\\mu=e^{2x}$.",
+   "$(e^{2x}y)'=4e^{2x}$.",
+   "$e^{2x}y=2e^{2x}+C$, and $y(0)=0$ gives $C=-2$."
+  ],
+  "solution": [
+   "$y=2-2e^{-2x}$, which rises towards the steady state $y=2$.",
+   "$y(1)=2(1-e^{-2})\\approx1.729$."
+  ],
+  "viz": {
+   "type": "slope",
+   "F": "4-2*y",
+   "sol": "2-2*exp(-2*x)",
+   "range": [
+    0,
+    3,
+    -0.5,
+    3
+   ]
+  },
+  "verified": true,
+  "reference": [
+   1.7293294335267746
+  ]
+ },
+ {
+  "id": "MAT256-07",
+  "course": "MAT256",
+  "topic": "Linear first-order equations",
+  "title": "Variable coefficient",
+  "q": "Solve $y'+\\dfrac{y}{x}=x^2$ for $x>0$ with $y(1)=1$, and find $y(2)$.",
+  "answer": "19/8",
+  "hints": [
+   "Integrating factor $e^{\\int dx/x}=x$.",
+   "$(xy)'=x^3$.",
+   "$xy=\\tfrac{x^4}{4}+C$ and $y(1)=1$ gives $C=\\tfrac34$."
+  ],
+  "solution": [
+   "$y=\\dfrac{x^3}{4}+\\dfrac{3}{4x}$.",
+   "$y(2)=2+\\tfrac38=\\tfrac{19}{8}=2.375$."
+  ],
+  "verified": true,
+  "reference": [
+   2.375
+  ]
+ },
+ {
+  "id": "MAT256-08",
+  "course": "MAT256",
+  "topic": "Linear first-order equations",
+  "title": "Exponential forcing",
+  "q": "Solve $y'-y=e^{2x}$, $y(0)=0$, and find $y(1)$.",
+  "answer": "e^2-e",
+  "hints": [
+   "Integrating factor $e^{-x}$.",
+   "$(e^{-x}y)'=e^{x}$.",
+   "$e^{-x}y=e^x+C$ with $C=-1$."
+  ],
+  "solution": [
+   "$y=e^{2x}-e^{x}$.",
+   "$y(1)=e^2-e\\approx4.671$."
+  ],
+  "verified": true,
+  "reference": [
+   4.670774270471605
+  ]
+ },
+ {
+  "id": "MAT256-09",
+  "course": "MAT256",
+  "topic": "Linear first-order equations",
+  "title": "Linear forcing",
+  "q": "Solve $y'=y+x$, $y(0)=1$, and find $y(1)$.",
+  "answer": "2*e-2",
+  "hints": [
+   "Rewrite as $y'-y=x$; integrating factor $e^{-x}$.",
+   "$\\int xe^{-x}dx=-(x+1)e^{-x}$.",
+   "General solution $y=Ce^x-x-1$."
+  ],
+  "solution": [
+   "$y=Ce^x-x-1$; $y(0)=1$ gives $C=2$.",
+   "$y(1)=2e-2\\approx3.437$."
+  ],
+  "viz": {
+   "type": "slope",
+   "F": "y+x",
+   "sol": "2*exp(x)-x-1",
+   "range": [
+    -2,
+    1.5,
+    -2,
+    5
+   ]
+  },
+  "verified": true,
+  "reference": [
+   3.4365636569180906
+  ]
+ },
+ {
+  "id": "MAT256-10",
+  "course": "MAT256",
+  "topic": "First-order models",
+  "title": "Newton’s law of cooling",
+  "q": "Tea at 90 °C cools in a 20 °C room following $T'=-k(T-20)$. After 10 minutes it is at 60 °C. What is its temperature after 20 minutes?",
+  "answer": "300/7",
+  "hints": [
+   "$T-20=70e^{-kt}$.",
+   "At $t=10$: $e^{-10k}=40/70=4/7$.",
+   "At $t=20$: $e^{-20k}=(4/7)^2$."
+  ],
+  "solution": [
+   "$T=20+70e^{-kt}$ and $e^{-10k}=\\tfrac47$.",
+   "$T(20)=20+70\\cdot\\tfrac{16}{49}=20+\\tfrac{160}{7}=\\tfrac{300}{7}\\approx42.9$ °C."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "20+70*(4/7)^(x/10)",
+   "range": [
+    0,
+    60
+   ]
+  },
+  "unit": "°C",
+  "verified": true,
+  "reference": [
+   42.857142857142854
+  ]
+ },
+ {
+  "id": "MAT256-11",
+  "course": "MAT256",
+  "topic": "First-order models",
+  "title": "Charging a capacitor",
+  "q": "A capacitor charges through a resistor: $RC\\,V'=V_0-V$ with $V(0)=0$, $R=10\\ \\text{k}\\Omega$, $C=100\\ \\mu\\text{F}$. How long until $V$ reaches 90% of $V_0$?",
+  "answer": "10*0.0001*1000*ln(10)",
+  "hints": [
+   "$RC=10^4\\times10^{-4}=1$ s.",
+   "$V=V_0(1-e^{-t/RC})$.",
+   "Solve $1-e^{-t}=0.9$."
+  ],
+  "solution": [
+   "$V=V_0(1-e^{-t/RC})$ with $RC=1$ s.",
+   "$e^{-t}=0.1\\Rightarrow t=\\ln10\\approx2.30$ s."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "1-exp(-x)",
+   "range": [
+    0,
+    5
+   ]
+  },
+  "unit": "s",
+  "verified": true,
+  "reference": [
+   2.302585092994046
+  ]
+ },
+ {
+  "id": "MAT256-12",
+  "course": "MAT256",
+  "topic": "First-order models",
+  "title": "Mixing tank",
+  "q": "A 100 L tank of pure water receives brine at 0.1 kg of salt per litre, at 5 L/min, and the well-mixed solution drains at 5 L/min. How much salt is in the tank after 20 minutes?",
+  "answer": "10*(1-exp(-1))",
+  "hints": [
+   "Salt in: $0.1\\times5=0.5$ kg/min. Salt out: $\\dfrac{Q}{100}\\times5$.",
+   "$Q'=0.5-Q/20$, $Q(0)=0$.",
+   "$Q=10(1-e^{-t/20})$."
+  ],
+  "solution": [
+   "$Q'=0.5-\\dfrac{Q}{20}$ gives $Q=10\\left(1-e^{-t/20}\\right)$.",
+   "$Q(20)=10(1-e^{-1})\\approx6.32$ kg (the tank approaches 10 kg)."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "10*(1-exp(-x/20))",
+   "range": [
+    0,
+    100
+   ]
+  },
+  "unit": "kg",
+  "verified": true,
+  "reference": [
+   6.321205588285577
+  ]
+ },
+ {
+  "id": "MAT256-13",
+  "course": "MAT256",
+  "topic": "First-order models",
+  "title": "Falling with linear drag",
+  "q": "A 1 kg object falls from rest with drag force $0.5v$ (N), so $v'=9.8-0.5v$. Find its speed after 2 s.",
+  "answer": "19.6*(1-exp(-1))",
+  "hints": [
+   "Terminal speed: $v_t=9.8/0.5=19.6$ m/s.",
+   "$v=v_t(1-e^{-0.5t})$.",
+   "Put $t=2$."
+  ],
+  "solution": [
+   "$v=19.6\\left(1-e^{-t/2}\\right)$.",
+   "$v(2)=19.6(1-e^{-1})\\approx12.39$ m/s."
+  ],
+  "unit": "m/s",
+  "verified": true,
+  "reference": [
+   12.38956295303973
+  ]
+ },
+ {
+  "id": "MAT256-14",
+  "course": "MAT256",
+  "topic": "Linear first-order equations",
+  "title": "A Bernoulli equation",
+  "q": "Solve $y'+y=y^2$ with $y(0)=\\tfrac12$, and find $y(1)$.",
+  "answer": "1/(1+e)",
+  "hints": [
+   "Substitute $u=1/y$, so $u'=-y'/y^2$.",
+   "The equation becomes $u'-u=-1$.",
+   "$u=1+Ce^{x}$, and $u(0)=2$ gives $C=1$."
+  ],
+  "solution": [
+   "$u=1+e^x$, so $y=\\dfrac{1}{1+e^x}$.",
+   "$y(1)=\\dfrac{1}{1+e}\\approx0.269$."
+  ],
+  "verified": true,
+  "reference": [
+   0.2689414213699951
+  ]
+ },
+ {
+  "id": "MAT256-15",
+  "course": "MAT256",
+  "topic": "Second-order homogeneous",
+  "title": "Distinct real roots",
+  "q": "Solve $y''-3y'+2y=0$, $y(0)=1$, $y'(0)=0$, and find $y(1)$.",
+  "answer": "2*e-e^2",
+  "hints": [
+   "Characteristic equation $r^2-3r+2=0$.",
+   "$r=1,2$: $y=Ae^x+Be^{2x}$.",
+   "$A+B=1$, $A+2B=0$."
+  ],
+  "solution": [
+   "$A=2$, $B=-1$: $y=2e^x-e^{2x}$.",
+   "$y(1)=2e-e^2\\approx-1.953$."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "2*exp(x)-exp(2*x)",
+   "range": [
+    -2,
+    1.2
+   ]
+  },
+  "verified": true,
+  "reference": [
+   -1.9524924420125598
+  ]
+ },
+ {
+  "id": "MAT256-16",
+  "course": "MAT256",
+  "topic": "Second-order homogeneous",
+  "title": "Simple harmonic motion",
+  "q": "Solve $y''+4y=0$, $y(0)=1$, $y'(0)=2$, and find $y(\\pi/8)$.",
+  "answer": "sqrt(2)",
+  "hints": [
+   "$r=\\pm2i$: $y=A\\cos2x+B\\sin2x$.",
+   "$A=1$ and $2B=2$.",
+   "At $x=\\pi/8$, $2x=\\pi/4$."
+  ],
+  "solution": [
+   "$y=\\cos2x+\\sin2x=\\sqrt2\\sin(2x+\\pi/4)$.",
+   "$y(\\pi/8)=\\tfrac{\\sqrt2}{2}+\\tfrac{\\sqrt2}{2}=\\sqrt2\\approx1.414$ — the maximum."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "cos(2*x)+sin(2*x)",
+   "range": [
+    0,
+    6.3
+   ]
+  },
+  "verified": true,
+  "reference": [
+   1.4142135623730951
+  ]
+ },
+ {
+  "id": "MAT256-17",
+  "course": "MAT256",
+  "topic": "Second-order homogeneous",
+  "title": "Complex roots",
+  "q": "Solve $y''+2y'+5y=0$, $y(0)=0$, $y'(0)=2$, and find $y(\\pi/4)$.",
+  "answer": "exp(-pi/4)",
+  "hints": [
+   "$r^2+2r+5=0$ gives $r=-1\\pm2i$.",
+   "$y=e^{-x}(A\\cos2x+B\\sin2x)$.",
+   "$A=0$; $y'(0)=2B=2$."
+  ],
+  "solution": [
+   "$y=e^{-x}\\sin2x$.",
+   "$y(\\pi/4)=e^{-\\pi/4}\\sin(\\pi/2)=e^{-\\pi/4}\\approx0.456$."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "exp(-x)*sin(2*x)",
+   "range": [
+    0,
+    6
+   ]
+  },
+  "verified": true,
+  "reference": [
+   0.45593812776599624
+  ]
+ },
+ {
+  "id": "MAT256-18",
+  "course": "MAT256",
+  "topic": "Second-order homogeneous",
+  "title": "Repeated root",
+  "q": "Solve $y''-4y'+4y=0$, $y(0)=1$, $y'(0)=3$, and find $y(1)$.",
+  "answer": "2*e^2",
+  "hints": [
+   "$(r-2)^2=0$: a repeated root.",
+   "$y=(A+Bx)e^{2x}$.",
+   "$A=1$; $y'(0)=2A+B=3$."
+  ],
+  "solution": [
+   "$y=(1+x)e^{2x}$.",
+   "$y(1)=2e^2\\approx14.78$."
+  ],
+  "verified": true,
+  "reference": [
+   14.7781121978613
+  ]
+ },
+ {
+  "id": "MAT256-19",
+  "course": "MAT256",
+  "topic": "Second-order homogeneous",
+  "title": "Mass on a spring",
+  "q": "A 0.5 kg mass hangs on a spring of stiffness 8 N/m: $0.5\\,x''+8x=0$. What is the period of oscillation?",
+  "answer": "pi/2",
+  "hints": [
+   "$x''+\\omega^2x=0$ with $\\omega^2=k/m$.",
+   "$\\omega=\\sqrt{8/0.5}=4$ rad/s.",
+   "$T=2\\pi/\\omega$."
+  ],
+  "solution": [
+   "$\\omega=\\sqrt{k/m}=4$ rad/s.",
+   "$T=\\dfrac{2\\pi}{4}=\\dfrac{\\pi}{2}\\approx1.571$ s."
+  ],
+  "unit": "s",
+  "verified": true,
+  "reference": [
+   1.5707963267948966
+  ]
+ },
+ {
+  "id": "MAT256-20",
+  "course": "MAT256",
+  "topic": "Non-homogeneous equations",
+  "title": "Forced by a ramp",
+  "q": "Solve $y''+y=x$, $y(0)=0$, $y'(0)=0$, and find $y(\\pi)$.",
+  "answer": "pi",
+  "hints": [
+   "Try $y_p=ax+b$: you get $y_p=x$.",
+   "$y=A\\cos x+B\\sin x+x$.",
+   "$A=0$; $y'(0)=B+1=0$."
+  ],
+  "solution": [
+   "$y=x-\\sin x$.",
+   "$y(\\pi)=\\pi\\approx3.142$."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "x-sin(x)",
+   "range": [
+    0,
+    10
+   ]
+  },
+  "verified": true,
+  "reference": [
+   3.141592653589793
+  ]
+ },
+ {
+  "id": "MAT256-21",
+  "course": "MAT256",
+  "topic": "Non-homogeneous equations",
+  "title": "Exponential forcing",
+  "q": "Solve $y''-y=e^{2x}$, $y(0)=0$, $y'(0)=0$, and find $y(1)$.",
+  "answer": "e^2/3-e/2+1/(6*e)",
+  "hints": [
+   "Try $y_p=ae^{2x}$: $4a-a=1$.",
+   "$y=Ae^x+Be^{-x}+\\tfrac13e^{2x}$.",
+   "$A+B=-\\tfrac13$, $A-B=-\\tfrac23$."
+  ],
+  "solution": [
+   "$A=-\\tfrac12$, $B=\\tfrac16$: $y=\\tfrac13e^{2x}-\\tfrac12e^x+\\tfrac16e^{-x}$.",
+   "$y(1)=\\tfrac{e^2}{3}-\\tfrac e2+\\tfrac1{6e}\\approx1.164$."
+  ],
+  "verified": true,
+  "reference": [
+   1.165191025609268
+  ]
+ },
+ {
+  "id": "MAT256-22",
+  "course": "MAT256",
+  "topic": "Damping and resonance",
+  "title": "Resonance",
+  "q": "An undamped oscillator is driven at its natural frequency: $y''+4y=8\\sin2t$, $y(0)=0$, $y'(0)=0$. Find $y(\\pi)$.",
+  "answer": "-2*pi",
+  "hints": [
+   "$\\sin2t$ already solves the homogeneous equation, so try $y_p=t(a\\cos2t+b\\sin2t)$.",
+   "You should find $y_p=-2t\\cos2t$.",
+   "$y=A\\cos2t+B\\sin2t-2t\\cos2t$; $A=0$, $2B-2=0$."
+  ],
+  "solution": [
+   "$y=\\sin2t-2t\\cos2t$: the amplitude grows linearly with time (resonance).",
+   "$y(\\pi)=0-2\\pi\\cdot1=-2\\pi\\approx-6.283$."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "sin(2*x)-2*x*cos(2*x)",
+   "range": [
+    0,
+    20
+   ]
+  },
+  "verified": true,
+  "reference": [
+   -6.283185307179586
+  ]
+ },
+ {
+  "id": "MAT256-23",
+  "course": "MAT256",
+  "topic": "Damping and resonance",
+  "title": "Steady-state amplitude",
+  "q": "For $y''+3y'+2y=10\\cos t$, find the amplitude of the steady-state (particular) solution.",
+  "answer": "sqrt(10)",
+  "hints": [
+   "Try $y_p=A\\cos t+B\\sin t$.",
+   "Matching gives $A+3B=10$ and $B-3A=0$.",
+   "Amplitude $=\\sqrt{A^2+B^2}$."
+  ],
+  "solution": [
+   "$A=1$, $B=3$: $y_p=\\cos t+3\\sin t$.",
+   "Amplitude $=\\sqrt{10}\\approx3.162$. Check: $10/\\sqrt{(2-1)^2+3^2}=\\sqrt{10}$."
+  ],
+  "verified": true,
+  "reference": [
+   3.1622776601683795
+  ]
+ },
+ {
+  "id": "MAT256-24",
+  "course": "MAT256",
+  "topic": "Damping and resonance",
+  "title": "Critical damping",
+  "q": "For $x''+c\\,x'+16x=0$, what value of $c$ gives critical damping?",
+  "answer": "8",
+  "hints": [
+   "Critical damping: the characteristic equation has a repeated root.",
+   "Discriminant $c^2-4\\cdot16=0$.",
+   "Take the positive root."
+  ],
+  "solution": [
+   "$c^2=64\\Rightarrow c=8$ (the fastest return without overshoot)."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "(1+4*x)*exp(-4*x)",
+   "range": [
+    0,
+    3
+   ]
+  },
+  "verified": true,
+  "reference": [
+   8.0
+  ]
+ },
+ {
+  "id": "MAT256-25",
+  "course": "MAT256",
+  "topic": "Damping and resonance",
+  "title": "Damped frequency",
+  "q": "A 2 kg mass on a spring with $k=50$ N/m and damping $c=4$ N·s/m obeys $2x''+4x'+50x=0$. Find the damped angular frequency $\\omega_d$.",
+  "answer": "2*sqrt(6)",
+  "hints": [
+   "Divide by 2: $x''+2x'+25x=0$.",
+   "Roots $r=-1\\pm i\\omega_d$ with $\\omega_d=\\sqrt{25-1}$.",
+   "$\\omega_d=\\sqrt{\\omega_0^2-\\beta^2}$ with $\\beta=c/2m$."
+  ],
+  "solution": [
+   "$r=-1\\pm i\\sqrt{24}$.",
+   "$\\omega_d=\\sqrt{24}=2\\sqrt6\\approx4.899$ rad/s (slightly below $\\omega_0=5$)."
+  ],
+  "unit": "rad/s",
+  "verified": true,
+  "reference": [
+   4.898979485566356
+  ]
+ },
+ {
+  "id": "MAT256-26",
+  "course": "MAT256",
+  "topic": "Damping and resonance",
+  "title": "Resonant driving frequency",
+  "q": "For $x''+0.4x'+4x=\\cos\\omega t$, at what driving frequency $\\omega$ is the steady-state amplitude largest?",
+  "answer": "sqrt(3.92)",
+  "hints": [
+   "Amplitude $A(\\omega)=1/\\sqrt{(4-\\omega^2)^2+(0.4\\omega)^2}$.",
+   "Minimise the denominator $D=(4-\\omega^2)^2+0.16\\omega^2$ in $\\omega^2$.",
+   "$dD/d(\\omega^2)=-2(4-\\omega^2)+0.16=0$."
+  ],
+  "solution": [
+   "$\\omega^2=4-0.08=3.92$.",
+   "$\\omega_{\\rm res}=\\sqrt{3.92}\\approx1.980$ rad/s, just below $\\omega_0=2$. With light damping the peak is close to the natural frequency."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "1/sqrt((4-x^2)^2+(0.4*x)^2)",
+   "range": [
+    0,
+    4
+   ]
+  },
+  "unit": "rad/s",
+  "verified": true,
+  "reference": [
+   1.9798989873223332
+  ]
+ },
+ {
+  "id": "MAT256-27",
+  "course": "MAT256",
+  "topic": "Damping and resonance",
+  "title": "Decay of a damped oscillation",
+  "q": "For $x''+0.2x'+x=0$, by what factor does the amplitude shrink from one maximum to the next?",
+  "answer": "exp(-0.2*pi/sqrt(0.99))",
+  "hints": [
+   "$x=Ae^{-0.1t}\\cos(\\omega_dt+\\phi)$ with $\\omega_d=\\sqrt{1-0.01}$.",
+   "Successive maxima are one period $T_d=2\\pi/\\omega_d$ apart.",
+   "Ratio $=e^{-0.1T_d}$."
+  ],
+  "solution": [
+   "$\\omega_d=\\sqrt{0.99}$, $T_d=2\\pi/\\sqrt{0.99}$.",
+   "Ratio $=e^{-0.1\\cdot2\\pi/\\sqrt{0.99}}\\approx0.532$."
+  ],
+  "viz": {
+   "type": "graph",
+   "f": "exp(-0.1*x)*cos(sqrt(0.99)*x)",
+   "range": [
+    0,
+    40
+   ]
+  },
+  "verified": true,
+  "reference": [
+   0.5318020829442597
+  ]
+ },
+ {
+  "id": "MAT256-28",
+  "course": "MAT256",
+  "topic": "Systems of equations",
+  "title": "Coupled growth",
+  "q": "Solve $x'=3x+y$, $y'=x+3y$ with $x(0)=1$, $y(0)=0$, and find $x(0.5)$.",
+  "answer": "(e^2+e)/2",
+  "hints": [
+   "The matrix $\\begin{pmatrix}3&1\\\\1&3\\end{pmatrix}$ has eigenvalues 4 and 2.",
+   "Eigenvectors $(1,1)$ and $(1,-1)$.",
+   "$(1,0)=\\tfrac12(1,1)+\\tfrac12(1,-1)$."
+  ],
+  "solution": [
+   "$\\mathbf x=\\tfrac12e^{4t}(1,1)+\\tfrac12e^{2t}(1,-1)$, so $x=\\tfrac12(e^{4t}+e^{2t})$.",
+   "$x(0.5)=\\tfrac12(e^2+e)\\approx5.054$."
+  ],
+  "verified": true,
+  "reference": [
+   5.0536689636948475
+  ]
+ },
+ {
+  "id": "MAT256-29",
+  "course": "MAT256",
+  "topic": "Systems of equations",
+  "title": "A stable node",
+  "q": "Solve $x'=-2x+y$, $y'=x-2y$ with $x(0)=y(0)=1$, and find $y(1)$.",
+  "answer": "exp(-1)",
+  "hints": [
+   "Eigenvalues of $\\begin{pmatrix}-2&1\\\\1&-2\\end{pmatrix}$: $-1$ and $-3$.",
+   "The starting point $(1,1)$ is an eigenvector.",
+   "So the solution stays on the line $x=y$ and decays like $e^{-t}$."
+  ],
+  "solution": [
+   "$(1,1)$ is an eigenvector with eigenvalue $-1$: $x=y=e^{-t}$.",
+   "$y(1)=e^{-1}\\approx0.368$."
+  ],
+  "viz": {
+   "type": "phase",
+   "A": [
+    [
+     -2,
+     1
+    ],
+    [
+     1,
+     -2
+    ]
+   ],
+   "range": [
+    -2,
+    2
+   ]
+  },
+  "verified": true,
+  "reference": [
+   0.36787944117144233
+  ]
+ },
+ {
+  "id": "MAT256-30",
+  "course": "MAT256",
+  "topic": "Systems of equations",
+  "title": "Normal modes",
+  "q": "Two equal masses joined by three equal springs obey $x''=-2x+y$, $y''=x-2y$. Find the higher normal-mode angular frequency.",
+  "answer": "sqrt(3)",
+  "hints": [
+   "Try $x=a\\cos\\omega t$, $y=b\\cos\\omega t$.",
+   "$-\\omega^2$ must be an eigenvalue of $\\begin{pmatrix}-2&1\\\\1&-2\\end{pmatrix}$.",
+   "Eigenvalues are $-1$ (in phase) and $-3$ (opposite phase)."
+  ],
+  "solution": [
+   "$\\omega^2=1$: masses move together. $\\omega^2=3$: masses move in opposite directions.",
+   "Higher frequency $\\omega=\\sqrt3\\approx1.732$ (in units of $\\sqrt{k/m}$)."
+  ],
+  "verified": true,
+  "reference": [
+   1.7320508075688772
+  ]
+ }
+]

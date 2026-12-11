@@ -1,0 +1,796 @@
+[
+ {
+  "id": "MAT248-01",
+  "course": "MAT248",
+  "topic": "Matrices and vectors",
+  "title": "Matrix product",
+  "q": "Compute $AB$ for $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$, $B=\\begin{pmatrix}0&1\\\\5&-2\\end{pmatrix}$.",
+  "answer": "10,-3,20,-5",
+  "hints": [
+   "Entry $(i,j)$ of $AB$ is row $i$ of $A$ dotted with column $j$ of $B$.",
+   "$(AB)_{11}=1\\cdot0+2\\cdot5$.",
+   "Repeat for the other three entries."
+  ],
+  "solution": [
+   "$AB=\\begin{pmatrix}1\\cdot0+2\\cdot5&1\\cdot1+2(-2)\\\\3\\cdot0+4\\cdot5&3\\cdot1+4(-2)\\end{pmatrix}=\\begin{pmatrix}10&-3\\\\20&-5\\end{pmatrix}$."
+  ],
+  "format": "four numbers a₁₁, a₁₂, a₂₁, a₂₂ separated by commas",
+  "verified": true,
+  "reference": [
+   10.0,
+   -3.0,
+   20.0,
+   -5.0
+  ]
+ },
+ {
+  "id": "MAT248-02",
+  "course": "MAT248",
+  "topic": "Matrices and vectors",
+  "title": "Trace of a square",
+  "q": "For $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$, find $\\operatorname{tr}(A^2)$.",
+  "answer": "29",
+  "hints": [
+   "Compute $A^2=AA$ first.",
+   "$A^2=\\begin{pmatrix}7&10\\\\15&22\\end{pmatrix}$.",
+   "The trace is the sum of the diagonal."
+  ],
+  "solution": [
+   "$A^2=\\begin{pmatrix}7&10\\\\15&22\\end{pmatrix}$, so $\\operatorname{tr}(A^2)=29$.",
+   "Check: $\\operatorname{tr}(A^2)=\\lambda_1^2+\\lambda_2^2=(\\operatorname{tr}A)^2-2\\det A=25+4=29$."
+  ],
+  "verified": true,
+  "reference": [
+   29.0
+  ]
+ },
+ {
+  "id": "MAT248-03",
+  "course": "MAT248",
+  "topic": "Matrices and vectors",
+  "title": "Cross product",
+  "q": "Find $\\mathbf u\\times\\mathbf v$ for $\\mathbf u=(1,2,3)$ and $\\mathbf v=(4,-1,2)$.",
+  "answer": "7,10,-9",
+  "hints": [
+   "$\\mathbf u\\times\\mathbf v=(u_2v_3-u_3v_2,\\;u_3v_1-u_1v_3,\\;u_1v_2-u_2v_1)$.",
+   "First component: $2\\cdot2-3\\cdot(-1)$.",
+   "Check: the answer must be perpendicular to both $\\mathbf u$ and $\\mathbf v$."
+  ],
+  "solution": [
+   "$\\mathbf u\\times\\mathbf v=(4+3,\\;12-2,\\;-1-8)=(7,10,-9)$.",
+   "Check: $(7,10,-9)\\cdot(1,2,3)=0$ and $\\cdot(4,-1,2)=0$."
+  ],
+  "format": "three numbers separated by commas",
+  "verified": true,
+  "reference": [
+   7.0,
+   10.0,
+   -9.0
+  ]
+ },
+ {
+  "id": "MAT248-04",
+  "course": "MAT248",
+  "topic": "Matrices and vectors",
+  "title": "Powers of a shear",
+  "q": "Find the top-right entry of $A^5$ for $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$.",
+  "answer": "5",
+  "hints": [
+   "Compute $A^2$ and $A^3$ and look for a pattern.",
+   "$A^2=\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}$.",
+   "$A^n=\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}$ (prove by induction)."
+  ],
+  "solution": [
+   "$A^n=\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}$, since $A^{n}A=\\begin{pmatrix}1&n+1\\\\0&1\\end{pmatrix}$.",
+   "Top-right entry of $A^5$: 5. Geometrically, five shears add up."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  "verified": true,
+  "reference": [
+   5.0
+  ]
+ },
+ {
+  "id": "MAT248-05",
+  "course": "MAT248",
+  "topic": "Determinants",
+  "title": "A 3×3 determinant",
+  "q": "Compute $\\det\\begin{pmatrix}2&-1&3\\\\0&4&1\\\\1&2&-2\\end{pmatrix}$.",
+  "answer": "-33",
+  "hints": [
+   "Expand along the first row (or the first column, which has a zero).",
+   "$2\\begin{vmatrix}4&1\\\\2&-2\\end{vmatrix}-(-1)\\begin{vmatrix}0&1\\\\1&-2\\end{vmatrix}+3\\begin{vmatrix}0&4\\\\1&2\\end{vmatrix}$.",
+   "The minors are $-10$, $-1$, $-4$."
+  ],
+  "solution": [
+   "$\\det=2(-10)+1(-1)+3(-4)=-20-1-12=-33$."
+  ],
+  "verified": true,
+  "reference": [
+   -33.0
+  ]
+ },
+ {
+  "id": "MAT248-06",
+  "course": "MAT248",
+  "topic": "Determinants",
+  "title": "Triangular matrix",
+  "q": "Find the determinant of the upper-triangular matrix with diagonal entries $2,3,-1,5$ (the entries above the diagonal are arbitrary).",
+  "answer": "-30",
+  "hints": [
+   "Expand repeatedly along the first column.",
+   "Only the diagonal survives.",
+   "Multiply the diagonal entries."
+  ],
+  "solution": [
+   "For a triangular matrix $\\det=\\prod a_{ii}=2\\cdot3\\cdot(-1)\\cdot5=-30$, whatever lies above the diagonal."
+  ],
+  "verified": true,
+  "reference": [
+   -30.0
+  ]
+ },
+ {
+  "id": "MAT248-07",
+  "course": "MAT248",
+  "topic": "Determinants",
+  "title": "Area of a parallelogram",
+  "q": "Find the area of the parallelogram spanned by $(3,1)$ and $(1,2)$.",
+  "answer": "5",
+  "hints": [
+   "Area $=|\\det|$ of the matrix with these vectors as columns.",
+   "$\\det\\begin{pmatrix}3&1\\\\1&2\\end{pmatrix}$.",
+   "$6-1$."
+  ],
+  "solution": [
+   "Area $=\\left|\\det\\begin{pmatrix}3&1\\\\1&2\\end{pmatrix}\\right|=|6-1|=5$."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "verified": true,
+  "reference": [
+   5.0
+  ]
+ },
+ {
+  "id": "MAT248-08",
+  "course": "MAT248",
+  "topic": "Determinants",
+  "title": "Volume of a parallelepiped",
+  "q": "Find the volume of the parallelepiped spanned by $(1,0,2)$, $(0,3,1)$ and $(2,1,0)$.",
+  "answer": "13",
+  "hints": [
+   "Volume $=|\\det|$ of the $3\\times3$ matrix of the vectors.",
+   "Expand along the first row: $1(0-1)-0+2(0-6)$.",
+   "Take the absolute value."
+  ],
+  "solution": [
+   "$\\det=1(0\\cdot0-1\\cdot1)+2(0\\cdot1-3\\cdot2)=-1-12=-13$.",
+   "Volume $=13$ (the negative sign means the vectors form a left-handed set)."
+  ],
+  "verified": true,
+  "reference": [
+   13.0
+  ]
+ },
+ {
+  "id": "MAT248-09",
+  "course": "MAT248",
+  "topic": "Determinants",
+  "title": "Scaling a determinant",
+  "q": "$A$ is a $3\\times3$ matrix with $\\det A=5$. Find $\\det(2A)$.",
+  "answer": "40",
+  "hints": [
+   "Multiplying a matrix by 2 multiplies every row by 2.",
+   "Each row scaling multiplies the determinant by 2.",
+   "Three rows: $2^3$."
+  ],
+  "solution": [
+   "$\\det(2A)=2^3\\det A=8\\cdot5=40$."
+  ],
+  "verified": true,
+  "reference": [
+   40.0
+  ]
+ },
+ {
+  "id": "MAT248-10",
+  "course": "MAT248",
+  "topic": "Inverses and linear systems",
+  "title": "2×2 inverse",
+  "q": "Find $A^{-1}$ for $A=\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$.",
+  "answer": "3,-1,-5,2",
+  "hints": [
+   "For $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$, $A^{-1}=\\dfrac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$.",
+   "$\\det A=6-5=1$.",
+   "Swap the diagonal, negate the off-diagonal."
+  ],
+  "solution": [
+   "$\\det A=1$, so $A^{-1}=\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$.",
+   "Check: $AA^{-1}=I$."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     2,
+     1
+    ],
+    [
+     5,
+     3
+    ]
+   ]
+  },
+  "format": "four numbers a₁₁, a₁₂, a₂₁, a₂₂ separated by commas",
+  "verified": true,
+  "reference": [
+   3.0,
+   -1.0,
+   -5.0,
+   2.0
+  ]
+ },
+ {
+  "id": "MAT248-11",
+  "course": "MAT248",
+  "topic": "Inverses and linear systems",
+  "title": "Three equations",
+  "q": "Solve $x+2y+z=1$, $2x-y+3z=9$, $3x+y-z=0$. Give $x,y,z$.",
+  "answer": "1,-1,2",
+  "hints": [
+   "Use elimination: subtract multiples of the first equation from the others.",
+   "Eliminate $x$ to get two equations in $y,z$.",
+   "Back-substitute."
+  ],
+  "solution": [
+   "$R_2-2R_1$: $-5y+z=7$. $R_3-3R_1$: $-5y-4z=-3$.",
+   "Subtract: $5z=10\\Rightarrow z=2$, then $y=-1$, then $x=1$.",
+   "Check in all three equations."
+  ],
+  "format": "three numbers separated by commas",
+  "verified": true,
+  "reference": [
+   1.0,
+   -1.0,
+   2.0
+  ]
+ },
+ {
+  "id": "MAT248-12",
+  "course": "MAT248",
+  "topic": "Inverses and linear systems",
+  "title": "Cramer’s rule",
+  "q": "Use Cramer’s rule to find $y$ in $2x+3y=7$, $x-4y=-2$.",
+  "answer": "1",
+  "hints": [
+   "$y=\\det A_y/\\det A$, where $A_y$ has the right-hand side in the $y$ column.",
+   "$\\det A=2(-4)-3\\cdot1=-11$.",
+   "$\\det A_y=2(-2)-7\\cdot1=-11$."
+  ],
+  "solution": [
+   "$y=\\dfrac{-11}{-11}=1$ (and then $x=2$)."
+  ],
+  "verified": true,
+  "reference": [
+   1.0
+  ]
+ },
+ {
+  "id": "MAT248-13",
+  "course": "MAT248",
+  "topic": "Inverses and linear systems",
+  "title": "When a system fails",
+  "q": "For which value of $k$ does the system $x+ky=1$, $kx+4y=2$ have no solution at all?",
+  "answer": "-2",
+  "hints": [
+   "No unique solution when $\\det=4-k^2=0$, so $k=\\pm2$.",
+   "Check each: is the system inconsistent or does it have infinitely many solutions?",
+   "$k=2$: the second equation is twice the first."
+  ],
+  "solution": [
+   "$k=2$: $2x+4y=2$ is twice $x+2y=1$, so infinitely many solutions.",
+   "$k=-2$: $x-2y=1$ and $-2x+4y=2$, i.e. $x-2y=-1$: contradictory, so no solution."
+  ],
+  "verified": true,
+  "reference": [
+   -2.0
+  ]
+ },
+ {
+  "id": "MAT248-14",
+  "course": "MAT248",
+  "topic": "Inverses and linear systems",
+  "title": "One entry of an inverse",
+  "q": "For $A=\\begin{pmatrix}1&2&0\\\\0&1&3\\\\0&0&1\\end{pmatrix}$, find the top-right entry of $A^{-1}$.",
+  "answer": "6",
+  "hints": [
+   "Solve $A\\mathbf x=\\mathbf e_3$ by back-substitution; $\\mathbf x$ is the third column of $A^{-1}$.",
+   "From the bottom: $x_3=1$, then $x_2+3=0$.",
+   "Then $x_1+2x_2=0$."
+  ],
+  "solution": [
+   "$x_3=1$, $x_2=-3$, $x_1=6$.",
+   "So $A^{-1}=\\begin{pmatrix}1&-2&6\\\\0&1&-3\\\\0&0&1\\end{pmatrix}$, top-right entry 6."
+  ],
+  "verified": true,
+  "reference": [
+   6.0
+  ]
+ },
+ {
+  "id": "MAT248-15",
+  "course": "MAT248",
+  "topic": "Eigenvalues and eigenvectors",
+  "title": "Eigenvalues",
+  "q": "Find the eigenvalues of $A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$, in increasing order.",
+  "answer": "2,5",
+  "hints": [
+   "Solve $\\det(A-\\lambda I)=0$.",
+   "$(4-\\lambda)(3-\\lambda)-2=\\lambda^2-7\\lambda+10$.",
+   "Factorise."
+  ],
+  "solution": [
+   "$\\lambda^2-7\\lambda+10=(\\lambda-2)(\\lambda-5)=0$.",
+   "Eigenvalues 2 and 5. Check: sum $=7=\\operatorname{tr}A$, product $=10=\\det A$."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     4,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "format": "two numbers separated by commas",
+  "verified": true,
+  "reference": [
+   2.0,
+   5.0
+  ]
+ },
+ {
+  "id": "MAT248-16",
+  "course": "MAT248",
+  "topic": "Eigenvalues and eigenvectors",
+  "title": "An eigenvector",
+  "q": "For $A=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$, an eigenvector for $\\lambda=2$ is $(1,m)$. Find $m$.",
+  "answer": "-2",
+  "hints": [
+   "Solve $(A-2I)\\mathbf v=\\mathbf0$.",
+   "$A-2I=\\begin{pmatrix}2&1\\\\2&1\\end{pmatrix}$.",
+   "$2\\cdot1+m=0$."
+  ],
+  "solution": [
+   "$(A-2I)(1,m)^T=(2+m,\\,2+m)=\\mathbf0\\Rightarrow m=-2$.",
+   "Check: $A(1,-2)^T=(2,-4)^T=2(1,-2)^T$."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     4,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "verified": true,
+  "reference": [
+   -2.0
+  ]
+ },
+ {
+  "id": "MAT248-17",
+  "course": "MAT248",
+  "topic": "Eigenvalues and eigenvectors",
+  "title": "Symmetric 3×3",
+  "q": "Find the largest eigenvalue of $\\begin{pmatrix}2&1&0\\\\1&2&1\\\\0&1&2\\end{pmatrix}$.",
+  "answer": "2+sqrt(2)",
+  "hints": [
+   "Write $A=2I+B$ with $B=\\begin{pmatrix}0&1&0\\\\1&0&1\\\\0&1&0\\end{pmatrix}$.",
+   "Eigenvalues of $B$: solve $-\\mu^3+2\\mu=0$.",
+   "$\\mu=0,\\pm\\sqrt2$, and $\\lambda=2+\\mu$."
+  ],
+  "solution": [
+   "$\\det(B-\\mu I)=-\\mu^3+2\\mu$, so $\\mu\\in\\{0,\\pm\\sqrt2\\}$.",
+   "Eigenvalues of $A$: $2-\\sqrt2,\\;2,\\;2+\\sqrt2$. Largest: $2+\\sqrt2\\approx3.414$."
+  ],
+  "verified": true,
+  "reference": [
+   3.414213562373095
+  ]
+ },
+ {
+  "id": "MAT248-18",
+  "course": "MAT248",
+  "topic": "Eigenvalues and eigenvectors",
+  "title": "Powers by diagonalisation",
+  "q": "For $A=\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}$, find the top-right entry of $A^{10}$.",
+  "answer": "1023",
+  "hints": [
+   "Eigenvalues 1 and 2, eigenvectors $(1,0)$ and $(1,1)$.",
+   "$A=PDP^{-1}$ so $A^n=PD^nP^{-1}$.",
+   "You should get $A^n=\\begin{pmatrix}1&2^n-1\\\\0&2^n\\end{pmatrix}$."
+  ],
+  "solution": [
+   "$P=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$, $D=\\operatorname{diag}(1,2)$.",
+   "$A^n=PD^nP^{-1}=\\begin{pmatrix}1&2^n-1\\\\0&2^n\\end{pmatrix}$, so the entry is $2^{10}-1=1023$."
+  ],
+  "verified": true,
+  "reference": [
+   1023.0
+  ]
+ },
+ {
+  "id": "MAT248-19",
+  "course": "MAT248",
+  "topic": "Eigenvalues and eigenvectors",
+  "title": "Complex eigenvalues",
+  "q": "$A=\\begin{pmatrix}3&-2\\\\2&3\\end{pmatrix}$ has complex eigenvalues. Find their modulus $|\\lambda|$.",
+  "answer": "sqrt(13)",
+  "hints": [
+   "$\\lambda^2-6\\lambda+13=0$.",
+   "$\\lambda=3\\pm2i$.",
+   "$|\\lambda|=\\sqrt{3^2+2^2}$ (also $=\\sqrt{\\det A}$)."
+  ],
+  "solution": [
+   "$\\lambda=3\\pm2i$ and $|\\lambda|=\\sqrt{13}\\approx3.606$.",
+   "Geometrically, $A$ rotates by $\\arctan(2/3)$ and scales by $\\sqrt{13}$."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     3,
+     -2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "verified": true,
+  "reference": [
+   3.605551275463989
+  ]
+ },
+ {
+  "id": "MAT248-20",
+  "course": "MAT248",
+  "topic": "Eigenvalues and eigenvectors",
+  "title": "Long-run behaviour of a Markov chain",
+  "q": "Each year 10% of city dwellers move to the suburbs and 20% of suburb dwellers move to the city. In the long run, what fraction of people live in the city?",
+  "answer": "2/3",
+  "hints": [
+   "Transition matrix (columns sum to 1): $P=\\begin{pmatrix}0.9&0.2\\\\0.1&0.8\\end{pmatrix}$.",
+   "The steady state satisfies $P\\mathbf v=\\mathbf v$: an eigenvector for $\\lambda=1$.",
+   "$0.1v_1=0.2v_2$ with $v_1+v_2=1$."
+  ],
+  "solution": [
+   "$-0.1v_1+0.2v_2=0\\Rightarrow v_1=2v_2$.",
+   "With $v_1+v_2=1$: $v_1=\\tfrac23$ in the city, $\\tfrac13$ in the suburbs."
+  ],
+  "verified": true,
+  "reference": [
+   0.6666666666666666
+  ]
+ },
+ {
+  "id": "MAT248-21",
+  "course": "MAT248",
+  "topic": "Linear maps",
+  "title": "Rotation",
+  "q": "Rotate the vector $(2,0)$ anticlockwise by $30^\\circ$. Give its new coordinates.",
+  "answer": "sqrt(3),1",
+  "hints": [
+   "$R_\\theta=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$.",
+   "$\\cos30^\\circ=\\sqrt3/2$, $\\sin30^\\circ=1/2$.",
+   "Multiply $R$ by $(2,0)^T$."
+  ],
+  "solution": [
+   "$R(2,0)^T=(2\\cos30^\\circ,\\;2\\sin30^\\circ)=(\\sqrt3,\\;1)$."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     0.8660254,
+     -0.5
+    ],
+    [
+     0.5,
+     0.8660254
+    ]
+   ]
+  },
+  "format": "two numbers separated by commas",
+  "verified": true,
+  "reference": [
+   1.7320508075688772,
+   1.0
+  ]
+ },
+ {
+  "id": "MAT248-22",
+  "course": "MAT248",
+  "topic": "Linear maps",
+  "title": "A map from its columns",
+  "q": "A linear map sends $(1,0)\\mapsto(2,1)$ and $(0,1)\\mapsto(-1,3)$. Where does it send $(3,2)$?",
+  "answer": "4,9",
+  "hints": [
+   "The images of the basis vectors are the columns of the matrix.",
+   "$T(3,2)=3T(1,0)+2T(0,1)$ by linearity.",
+   "$3(2,1)+2(-1,3)$."
+  ],
+  "solution": [
+   "$T=\\begin{pmatrix}2&-1\\\\1&3\\end{pmatrix}$ and $T(3,2)=3(2,1)+2(-1,3)=(4,9)$."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     2,
+     -1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "format": "two numbers separated by commas",
+  "verified": true,
+  "reference": [
+   4.0,
+   9.0
+  ]
+ },
+ {
+  "id": "MAT248-23",
+  "course": "MAT248",
+  "topic": "Linear maps",
+  "title": "Area scaling",
+  "q": "By what factor does $T=\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$ multiply areas?",
+  "answer": "10",
+  "hints": [
+   "A linear map multiplies every area by $|\\det T|$.",
+   "$\\det T=4\\cdot3-1\\cdot2$.",
+   "The unit square becomes a parallelogram of that area."
+  ],
+  "solution": [
+   "$|\\det T|=|12-2|=10$: the unit square maps to a parallelogram of area 10."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     4,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "verified": true,
+  "reference": [
+   10.0
+  ]
+ },
+ {
+  "id": "MAT248-24",
+  "course": "MAT248",
+  "topic": "Linear maps",
+  "title": "Projection onto a line",
+  "q": "Project $(3,1)$ orthogonally onto the line $y=2x$.",
+  "answer": "1,2",
+  "hints": [
+   "The line is spanned by $\\mathbf u=(1,2)$.",
+   "$\\operatorname{proj}=\\dfrac{\\mathbf v\\cdot\\mathbf u}{\\mathbf u\\cdot\\mathbf u}\\,\\mathbf u$.",
+   "$\\mathbf v\\cdot\\mathbf u=5$, $\\mathbf u\\cdot\\mathbf u=5$."
+  ],
+  "solution": [
+   "$\\operatorname{proj}=\\tfrac55(1,2)=(1,2)$.",
+   "Check: $(3,1)-(1,2)=(2,-1)$ is perpendicular to $(1,2)$."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     0.2,
+     0.4
+    ],
+    [
+     0.4,
+     0.8
+    ]
+   ]
+  },
+  "format": "two numbers separated by commas",
+  "verified": true,
+  "reference": [
+   1.0,
+   2.0
+  ]
+ },
+ {
+  "id": "MAT248-25",
+  "course": "MAT248",
+  "topic": "Linear maps",
+  "title": "Composition of maps",
+  "q": "First rotate by $90^\\circ$ anticlockwise, then reflect in the $x$-axis. Where does $(1,2)$ end up?",
+  "answer": "-2,-1",
+  "hints": [
+   "Rotation $R=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$, reflection $F=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$.",
+   "“First $R$, then $F$” is the matrix $FR$ (right to left).",
+   "$FR=\\begin{pmatrix}0&-1\\\\-1&0\\end{pmatrix}$."
+  ],
+  "solution": [
+   "$R(1,2)=(-2,1)$, then $F(-2,1)=(-2,-1)$.",
+   "$FR$ is the reflection in the line $y=-x$."
+  ],
+  "viz": {
+   "type": "matrix",
+   "M": [
+    [
+     0,
+     -1
+    ],
+    [
+     -1,
+     0
+    ]
+   ]
+  },
+  "format": "two numbers separated by commas",
+  "verified": true,
+  "reference": [
+   -2.0,
+   -1.0
+  ]
+ },
+ {
+  "id": "MAT248-26",
+  "course": "MAT248",
+  "topic": "Rank and subspaces",
+  "title": "Rank",
+  "q": "Find the rank of $\\begin{pmatrix}1&2&3\\\\2&4&6\\\\1&0&1\\end{pmatrix}$.",
+  "answer": "2",
+  "hints": [
+   "Row-reduce and count the non-zero rows.",
+   "Row 2 is twice row 1.",
+   "Rows 1 and 3 are independent."
+  ],
+  "solution": [
+   "$R_2-2R_1=\\mathbf0$; rows 1 and 3 are not multiples of each other.",
+   "Rank $=2$."
+  ],
+  "verified": true,
+  "reference": [
+   2.0
+  ]
+ },
+ {
+  "id": "MAT248-27",
+  "course": "MAT248",
+  "topic": "Rank and subspaces",
+  "title": "Rank–nullity",
+  "q": "A $3\\times5$ matrix has rank 3. What is the dimension of its null space?",
+  "answer": "2",
+  "hints": [
+   "Rank–nullity: rank + nullity = number of columns.",
+   "There are 5 columns.",
+   "$5-3$."
+  ],
+  "solution": [
+   "nullity $=5-3=2$: two free variables in $A\\mathbf x=\\mathbf0$."
+  ],
+  "verified": true,
+  "reference": [
+   2.0
+  ]
+ },
+ {
+  "id": "MAT248-28",
+  "course": "MAT248",
+  "topic": "Rank and subspaces",
+  "title": "Dimension of a span",
+  "q": "What is the dimension of the span of $(1,2,3)$, $(4,5,6)$ and $(7,8,9)$?",
+  "answer": "2",
+  "hints": [
+   "Check whether the determinant of the three vectors is zero.",
+   "Notice $(7,8,9)-(4,5,6)=(4,5,6)-(1,2,3)$.",
+   "So one vector depends on the other two."
+  ],
+  "solution": [
+   "$(7,8,9)=2(4,5,6)-(1,2,3)$, and $(1,2,3)$, $(4,5,6)$ are independent.",
+   "The span is a plane: dimension 2."
+  ],
+  "verified": true,
+  "reference": [
+   2.0
+  ]
+ },
+ {
+  "id": "MAT248-29",
+  "course": "MAT248",
+  "topic": "Orthogonality",
+  "title": "Projection onto a vector",
+  "q": "Find the projection of $\\mathbf v=(2,3,4)$ onto $\\mathbf u=(1,0,1)$.",
+  "answer": "3,0,3",
+  "hints": [
+   "$\\operatorname{proj}_{\\mathbf u}\\mathbf v=\\dfrac{\\mathbf v\\cdot\\mathbf u}{\\mathbf u\\cdot\\mathbf u}\\mathbf u$.",
+   "$\\mathbf v\\cdot\\mathbf u=6$, $\\mathbf u\\cdot\\mathbf u=2$.",
+   "Multiply $(1,0,1)$ by 3."
+  ],
+  "solution": [
+   "$\\operatorname{proj}=\\tfrac62(1,0,1)=(3,0,3)$.",
+   "Check: $\\mathbf v-\\operatorname{proj}=(-1,3,1)$ is perpendicular to $\\mathbf u$."
+  ],
+  "format": "three numbers separated by commas",
+  "verified": true,
+  "reference": [
+   3.0,
+   0.0,
+   3.0
+  ]
+ },
+ {
+  "id": "MAT248-30",
+  "course": "MAT248",
+  "topic": "Orthogonality",
+  "title": "Gram–Schmidt",
+  "q": "Apply Gram–Schmidt to $\\mathbf u_1=(1,1,0)$, $\\mathbf u_2=(1,0,1)$ (without normalising). Find $\\mathbf v_2$.",
+  "answer": "1/2,-1/2,1",
+  "hints": [
+   "$\\mathbf v_1=\\mathbf u_1$.",
+   "$\\mathbf v_2=\\mathbf u_2-\\dfrac{\\mathbf u_2\\cdot\\mathbf v_1}{\\mathbf v_1\\cdot\\mathbf v_1}\\mathbf v_1$.",
+   "$\\mathbf u_2\\cdot\\mathbf v_1=1$, $\\mathbf v_1\\cdot\\mathbf v_1=2$."
+  ],
+  "solution": [
+   "$\\mathbf v_2=(1,0,1)-\\tfrac12(1,1,0)=(\\tfrac12,-\\tfrac12,1)$.",
+   "Check: $\\mathbf v_2\\cdot\\mathbf v_1=\\tfrac12-\\tfrac12=0$."
+  ],
+  "format": "three numbers separated by commas",
+  "verified": true,
+  "reference": [
+   0.5,
+   -0.5,
+   1.0
+  ]
+ }
+]

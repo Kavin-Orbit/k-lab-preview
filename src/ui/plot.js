@@ -16,7 +16,7 @@ export function plot(canvas, series, o = {}) {
   ctx.textAlign = 'right'; ctx.fillText(o.xlabel || '', W - pr, H - 6 * dpr);
   for (const s of series) {
     ctx.strokeStyle = s.color; ctx.lineWidth = (s.w || 1.4) * dpr; ctx.beginPath();
-    const n = s.x.length, step = Math.max(1, Math.floor(n / 1500));
+    const n = s.x.length, step = Math.max(1, Math.floor(n / 1500)); if (s.stems) { ctx.beginPath(); for (let i = 0; i < n; i++) { const px = X(s.x[i]); ctx.moveTo(px, Y(Math.max(y0, Math.min(y1, s.base ?? 0)))); ctx.lineTo(px, Y(s.y[i])); } ctx.stroke(); continue; }
     for (let i = 0; i < n; i += step) { const px = X(s.x[i]), py = Y(s.y[i]); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
     if (s.dots) { ctx.stroke(); ctx.fillStyle = s.color; for (let i = 0; i < n; i += step) { ctx.fillRect(X(s.x[i]) - dpr, Y(s.y[i]) - dpr, 2 * dpr, 2 * dpr); } }
     else ctx.stroke();

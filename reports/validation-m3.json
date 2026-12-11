@@ -1,0 +1,253 @@
+{
+ "date": "2026-12-11T10:15:36.396Z",
+ "results": [
+  {
+   "module": "Integration",
+   "name": "Euler: observed order (max error over 0–10 s, h = 0.01, 0.005, 0.0025)",
+   "value": "1.018, 1.009",
+   "threshold": "1 ± 0.15",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Integration",
+   "name": "Verlet: observed order (max error over 0–10 s, h = 0.01, 0.005, 0.0025)",
+   "value": "2.000, 2.000",
+   "threshold": "2 ± 0.15",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Integration",
+   "name": "RK4: observed order (max error over 0–10 s, h = 0.02, 0.01, 0.005)",
+   "value": "4.000, 4.000",
+   "threshold": "4 ± 0.15",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Integration",
+   "name": "Euler energy grows (h = 0.01, 100 s); theory (1 + h²)^n − 1",
+   "value": "1.7181 vs 1.7181",
+   "threshold": "agree to 10⁻⁹",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Integration",
+   "name": "Verlet energy error stays bounded (h = 0.01): max over 100 s, and at 1000 s",
+   "value": "2.50e-5, 1.72e-5",
+   "threshold": "< 3e-5 both (≈ h²/4)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Monte Carlo",
+   "name": "(1) N = 10⁴: fraction of 200 runs within ±1.96σ/√N of π",
+   "value": "94.0%",
+   "threshold": "92% – 98%",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Monte Carlo",
+   "name": "(1) N = 10⁶: fraction of 200 runs within ±1.96σ/√N of π",
+   "value": "97.5%",
+   "threshold": "92% – 98%",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Monte Carlo",
+   "name": "(2) Slope of log(spread) vs log(N), N = 10³ … 10⁶",
+   "value": "-0.5057",
+   "threshold": "−0.5 ± 0.05",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Monte Carlo",
+   "name": "(3) Same seed gives bit-identical results (π estimate and 10⁵ raw numbers)",
+   "value": "identical",
+   "threshold": "exact",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Monte Carlo",
+   "name": "xoshiro128** matches the authors’ C reference: seed 1, first 3 outputs and sum of the next 10⁶",
+   "value": "2442144158,3238099751,3819917871 · 2148924533518189",
+   "threshold": "2442144158,3238099751,3819917871 · 2148924533518189",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Monte Carlo",
+   "name": "Random walk: mean squared displacement ⟨r²⟩ vs n steps (20,000 walkers, n = 50–400)",
+   "value": "0.82%",
+   "threshold": "< 3% (expected sampling error ≈ 1%)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fourier",
+   "name": "Square: numerically integrated b₁…b₂₅ vs analytic series",
+   "value": "2.22e-15",
+   "threshold": "< 1e-8",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fourier",
+   "name": "Triangle: numerically integrated b₁…b₂₅ vs analytic series",
+   "value": "8.88e-16",
+   "threshold": "< 1e-8",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fourier",
+   "name": "Sawtooth: numerically integrated b₁…b₂₅ vs analytic series",
+   "value": "6.66e-16",
+   "threshold": "< 1e-8",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fourier",
+   "name": "Gibbs overshoot of square wave, 201 and 1001 harmonics (fraction of the jump)",
+   "value": "8.949%, 8.949%",
+   "threshold": "about 9% (limit 8.949%, within 0.05 points)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fourier",
+   "name": "FFT (1024 points) vs direct DFT, largest difference relative to N",
+   "value": "4.47e-14",
+   "threshold": "< 1e-12",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fitting",
+   "name": "Straight line: parameters, uncertainties, χ² and p-value vs SciPy curve_fit (3 data sets)",
+   "value": "4.62e-8",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fitting",
+   "name": "Power law: parameters, uncertainties, χ² and p-value vs SciPy curve_fit (3 data sets)",
+   "value": "1.69e-8",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fitting",
+   "name": "Exponential: parameters, uncertainties, χ² and p-value vs SciPy curve_fit (3 data sets)",
+   "value": "2.32e-8",
+   "threshold": "< 1e-6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fitting",
+   "name": "Straight line: true parameters inside ±1.96σ of the fit (200 synthetic data sets)",
+   "value": "96.5%, 95.5%",
+   "threshold": "92% – 98% each",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fitting",
+   "name": "Power law: true parameters inside ±1.96σ of the fit (200 synthetic data sets)",
+   "value": "94.5%, 97.0%",
+   "threshold": "92% – 98% each",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Fitting",
+   "name": "Exponential: true parameters inside ±1.96σ of the fit (200 synthetic data sets)",
+   "value": "95.0%, 96.5%",
+   "threshold": "92% – 98% each",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Uncertainty",
+   "name": "Formula values and exact partial derivatives vs SymPy (5 formulas)",
+   "value": "3.76e-16",
+   "threshold": "< 1e-12",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Uncertainty",
+   "name": "Standard propagation formula vs Monte Carlo (2 × 10⁵ samples), 4 lab formulas",
+   "value": "0.11%, 0.16%, 0.19%, 0.18%",
+   "threshold": "< 2% each",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Uncertainty",
+   "name": "Significant-figure rounding (1 s.f., or 2 when the first digit is 1): 5 worked cases",
+   "value": "all correct",
+   "threshold": "exact",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Problems",
+   "name": "MAT281: 30 problems — SymPy-verified answers accepted by the app, wrong answers rejected, 3 hints + solution each, pictures valid",
+   "value": "all correct",
+   "threshold": "30 problems, no issues",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Problems",
+   "name": "MAT256: 30 problems — SymPy-verified answers accepted by the app, wrong answers rejected, 3 hints + solution each, pictures valid",
+   "value": "all correct",
+   "threshold": "30 problems, no issues",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Problems",
+   "name": "MAT248: 30 problems — SymPy-verified answers accepted by the app, wrong answers rejected, 3 hints + solution each, pictures valid",
+   "value": "all correct",
+   "threshold": "30 problems, no issues",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Problems",
+   "name": "PHY111: 40 problems — SymPy-verified answers and units accepted by the app, wrong answers rejected, 3 hints + solution each, pictures valid",
+   "value": "all correct",
+   "threshold": "40 problems, no issues",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Problems",
+   "name": "PHY112: 40 problems — SymPy-verified answers and units accepted by the app, wrong answers rejected, 3 hints + solution each, pictures valid",
+   "value": "all correct",
+   "threshold": "40 problems, no issues",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Problems",
+   "name": "Answer checker: exact forms, rounded decimals (0.5% tolerance), lists, zero and very small answers (12 cases)",
+   "value": "all correct",
+   "threshold": "exact",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

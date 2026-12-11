@@ -1,7 +1,7 @@
 // K-Lab v2 shell: routing, navigation, home, Lab index, settings (backup/restore). Local-first; no accounts.
 import { $, esc, toast } from './ui/util.js';
 import * as store from './store.js';
-export const VERSION = '2.0.0-m2';
+export const VERSION = '2.0.0-m3';
 
 const NAV = [['home', 'HOME', '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
   ['lab', 'LAB', '<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)" fill="none" stroke="currentColor" stroke-width="1.7"/>'],
@@ -20,9 +20,16 @@ const SIMS = [
 const QUANTUM = [
   { id: 'box', code: 'SIM-07 · PHY122', name: 'Particle in a box', meta: 'Exact states · superposition', live: true },
   { id: 'tunnel', code: 'SIM-08 · PHY122', name: 'Quantum tunnelling', meta: 'Crank–Nicolson · background', live: true }];
-const MODS = { kepler: () => import('./sims/kepler-view.js'), pendulum: () => import('./sims/pendulum-view.js'), gauss: () => import('./sims/gauss-view.js'), spacetime: () => import('./sims/spacetime-view.js'),
+const COMPUTE = [
+  { id: 'methods', code: 'SIM-09 · COMPUTATIONAL', name: 'Numerical methods compared', meta: 'Euler · Verlet · RK4', live: true },
+  { id: 'montecarlo', code: 'SIM-10 · COMPUTATIONAL', name: 'Monte Carlo', meta: 'π estimate · random walk', live: true },
+  { id: 'fourier', code: 'SIM-11 · COMPUTATIONAL', name: 'Fourier series', meta: 'Harmonics · spectrum · Gibbs', live: true }];
+const EXPER = [
+  { id: 'fitlab', code: 'EXP-01 · PHY121/122', name: 'Data & curve fitting', meta: 'Table · weighted fits · χ² · theory', live: true },
+  { id: 'uncert', code: 'EXP-02 · PHY121/122', name: 'Uncertainty calculator', meta: 'Propagation · Monte Carlo · sig. figs', live: true }];
+const MODS = { fitlab: () => import('./sims/fitlab-view.js'), uncert: () => import('./sims/uncert-view.js'), methods: () => import('./sims/methods-view.js'), montecarlo: () => import('./sims/montecarlo-view.js'), fourier: () => import('./sims/fourier-view.js'), kepler: () => import('./sims/kepler-view.js'), pendulum: () => import('./sims/pendulum-view.js'), gauss: () => import('./sims/gauss-view.js'), spacetime: () => import('./sims/spacetime-view.js'),
   projectile: () => import('./sims/projectile-view.js'), slit: () => import('./sims/slit-view.js'), box: () => import('./sims/box-view.js'), tunnel: () => import('./sims/tunnel-view.js') };
-const SIMNAME = Object.fromEntries([...SIMS, ...QUANTUM].map(s => [s.id, s.name]));
+const SIMNAME = Object.fromEntries([...SIMS, ...QUANTUM, ...COMPUTE, ...EXPER].map(s => [s.id, s.name]));
 
 function thumb(id) {
   if (id === 'kepler') { const a = 52, b = 47, c = 22; return `<svg viewBox="0 0 240 118" width="100%" height="100%"><ellipse cx="${120 - c}" cy="59" rx="${a}" ry="${b}" fill="none" stroke="#5AA9FF" stroke-width="1.4"/><circle cx="120" cy="59" r="5" fill="#FFB454"/><circle cx="${120 - c + a}" cy="59" r="3.5" fill="#E8EAED"/></svg>`; }
@@ -34,6 +41,11 @@ function thumb(id) {
   if (id === 'slit') return S([...Array(17)].map((_, k) => { const x = 20 + k * 12.5, i = Math.cos((k - 8) * 0.9) ** 2 * Math.exp(-(((k - 8) / 6) ** 2)); return `<rect x="${x}" y="25" width="6" height="68" fill="#FF8A3D" opacity="${i.toFixed(2)}"/>`; }).join(''));
   if (id === 'box') return S(`<line x1="40" y1="15" x2="40" y2="100" stroke="#E8EAED" stroke-width="3"/><line x1="200" y1="15" x2="200" y2="100" stroke="#E8EAED" stroke-width="3"/><path d="M40 100 ${[...Array(41)].map((_, k) => `L${40 + k * 4} ${100 - 70 * Math.sin(Math.PI * k / 40 * 2) ** 2}`).join(' ')}" fill="rgba(90,169,255,.2)" stroke="#5AA9FF" stroke-width="1.6"/>`);
   if (id === 'tunnel') return S(`<rect x="120" y="40" width="14" height="60" fill="rgba(255,180,84,.25)" stroke="#FFB454"/><path d="M20 100 ${[...Array(51)].map((_, k) => `L${20 + k * 2} ${100 - 60 * Math.exp(-(((k - 25) / 10) ** 2))}`).join(' ')}" fill="none" stroke="#5AA9FF" stroke-width="1.6"/><path d="M140 100 ${[...Array(31)].map((_, k) => `L${140 + k * 2} ${100 - 22 * Math.exp(-(((k - 15) / 7) ** 2))}`).join(' ')}" fill="none" stroke="#5AA9FF" stroke-width="1.6"/>`);
+  if (id === 'methods') return S(`<circle cx="120" cy="59" r="38" fill="none" stroke="#8B93A0" stroke-dasharray="4 4"/><path d="M158 59 ${[...Array(80)].map((_, k) => { const a = k * 0.12, r = 38 * Math.exp(a * 0.035); return `L${120 + r * Math.cos(a)} ${59 - r * Math.sin(a)}`; }).join(' ')}" fill="none" stroke="#F87171" stroke-width="1.3"/><circle cx="120" cy="59" r="38" fill="none" stroke="#4ADE80" stroke-width="1.3"/>`);
+  if (id === 'montecarlo') return S(`<rect x="70" y="10" width="98" height="98" fill="none" stroke="#8B93A0"/><path d="M70 10 A98 98 0 0 1 168 108" fill="none" stroke="#8B93A0"/>${[...Array(160)].map((_, k) => { const x = (k * 0.618034 % 1), y = (k * 0.754877 % 1); return `<rect x="${70 + x * 98}" y="${10 + (1 - y) * 98}" width="2" height="2" fill="${x * x + y * y < 1 ? '#5AA9FF' : '#FFB454'}"/>`; }).join('')}`);
+  if (id === 'fourier') return S(`<path d="M20 90 L20 28 L120 28 L120 90 L220 90" fill="none" stroke="#8B93A0"/><path d="M20 59 ${[...Array(101)].map((_, k) => { const t = k / 100 * 2 * Math.PI; let s = 0; for (let n = 1; n <= 9; n += 2) s += 4 / (n * Math.PI) * Math.sin(n * t); return `L${20 + k * 2} ${59 - s * 31}`; }).join(' ')}" fill="none" stroke="#5AA9FF" stroke-width="1.5"/>`);
+  if (id === 'fitlab') return S(`<line x1="30" y1="100" x2="215" y2="20" stroke="#5AA9FF" stroke-width="1.6"/>${[[45, 92], [75, 78], [105, 68], [135, 52], [165, 42], [195, 26]].map(([x, y], k) => `<line x1="${x}" y1="${y - 8}" x2="${x}" y2="${y + 8}" stroke="#E8EAED"/><circle cx="${x}" cy="${y + (k % 2 ? 3 : -3)}" r="3" fill="#E8EAED"/>`).join('')}`);
+  if (id === 'uncert') return S(`${[...Array(30)].map((_, k) => { const z = (k - 14.5) / 5, hh = 80 * Math.exp(-z * z / 2); return `<rect x="${45 + k * 5}" y="${100 - hh}" width="4" height="${hh}" fill="rgba(90,169,255,.6)"/>`; }).join('')}<text x="120" y="22" text-anchor="middle" font-family="PlexMono" font-size="13" fill="#E8EAED">9.81 ± 0.08</text>`);
   return S(`<text x="120" y="64" text-anchor="middle" font-family="PlexMono" font-size="11" fill="#5D6470">IN DEVELOPMENT</text>`);
 }
 const simCard = s => `<a class="card" ${s.live ? `href="#/lab/${s.id}"` : 'aria-disabled="true" style="opacity:.55;pointer-events:none"'}><div class="code">${s.code}${s.adv ? ' <span class="badge adv">ADVANCED EXPLORATION</span>' : ''}</div><div class="thumb">${thumb(s.id)}</div><div class="t">${s.name}</div><div class="m">${s.meta}</div></a>`;
@@ -41,15 +53,15 @@ const simCard = s => `<a class="card" ${s.live ? `href="#/lab/${s.id}"` : 'aria-
 const VIEWS = {
   home: root => { const h = new Date().getHours(), g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
     root.innerHTML = `<div class="top"><div><div class="code">${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()} · K-LAB ${VERSION}</div><h1 class="h1">${g}, Kavin</h1></div><a href="#/settings" class="btn g sm" aria-label="Settings">Settings</a></div>
-      <div class="banner">Milestone 2 preview: all eight Lab simulations are live, including the Quantum World. Study, Sky and Play arrive in later milestones.</div>
+      <div class="banner">Milestone 3 preview: Computational and Experimental Physics are in the Lab; Mathematics Studio and the PHY111/PHY112 problem sets are in Study.</div>
       <div class="h2">SIMULATION LAB</div><div class="cards">${SIMS.slice(0, 4).map(simCard).join('')}</div>
       <div class="h2">QUANTUM WORLD</div><div class="cards">${QUANTUM.map(simCard).join('')}</div>
-      <div class="h2">PLAY · STUDY · SKY</div><div class="cards">${['Slingshot & Photon · M5', 'Problem sets & Maths Studio · M3', 'Live sky map & ISS · M4'].map(t => `<div class="card" style="opacity:.55"><div class="t">${t.split(' · ')[0]}</div><div class="m">Arrives in ${t.split(' · ')[1]}</div></div>`).join('')}</div>`; },
+      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a>${['Slingshot & Photon · M5', 'Live sky map & ISS · M4'].map(t => `<div class="card" style="opacity:.55"><div class="t">${t.split(' · ')[0]}</div><div class="m">Arrives in ${t.split(' · ')[1]}</div></div>`).join('')}</div>`; },
   lab: async root => { root.innerHTML = `<div class="top"><div><div class="code">PHYSICS LAB</div><h1 class="h1">Simulations</h1></div></div>
       <p class="lead">Every simulation runs a stated mathematical model with live accuracy checks. Open the model card on any simulation to see the equations, method and tests.</p>
-      <div class="h2">CLASSICAL AND RELATIVITY</div><div class="cards">${SIMS.map(simCard).join('')}</div><div class="h2">QUANTUM WORLD</div><p class="small muted">PHY122 Introduction to Quantum Physics.</p><div class="cards">${QUANTUM.map(simCard).join('')}</div><div class="h2">SAVED EXPERIMENTS</div><div id="saved" class="grid"></div>`;
+      <div class="h2">CLASSICAL AND RELATIVITY</div><div class="cards">${SIMS.map(simCard).join('')}</div><div class="h2">QUANTUM WORLD</div><p class="small muted">PHY122 Introduction to Quantum Physics.</p><div class="cards">${QUANTUM.map(simCard).join('')}</div><div class="h2">COMPUTATIONAL PHYSICS</div><div class="cards">${COMPUTE.map(simCard).join('')}</div><div class="h2">EXPERIMENTAL PHYSICS</div><p class="small muted">For your PHY121 and PHY122 lab sessions.</p><div class="cards">${EXPER.map(simCard).join('')}</div><div class="h2">SAVED EXPERIMENTS</div><div id="saved" class="grid"></div>`;
     const ex = (await store.all('experiments').catch(() => [])).sort((a, b) => b.createdAt - a.createdAt);
-    $('#saved', root).innerHTML = ex.length ? ex.slice(0, 20).map(e => `<div class="panel row" style="justify-content:space-between"><div><div class="small">${esc(SIMNAME[e.sim] || e.sim)} · ${new Date(e.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div><div class="code">${esc(Object.entries(e.params).filter(([k]) => !['speed', 'areas', 'twin', 'dth', 'show', 'scen', 'ball'].includes(k)).map(([k, v]) => k + '=' + v).join(' · '))}</div></div><div class="row"><a class="btn g sm" href="#/lab/${e.sim}/${e.id}">Open</a><button class="btn g sm" data-del="${e.id}">Delete</button></div></div>`).join('')
+    $('#saved', root).innerHTML = ex.length ? ex.slice(0, 20).map(e => `<div class="panel row" style="justify-content:space-between"><div><div class="small">${esc(SIMNAME[e.sim] || e.sim)} · ${new Date(e.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div><div class="code">${esc(Object.entries(e.params).filter(([k, v]) => !['speed', 'areas', 'twin', 'dth', 'show', 'scen', 'ball', 'rows', 'v'].includes(k) && typeof v !== 'object').map(([k, v]) => k + '=' + v).join(' · '))}</div></div><div class="row"><a class="btn g sm" href="#/lab/${e.sim}/${e.id}">Open</a><button class="btn g sm" data-del="${e.id}">Delete</button></div></div>`).join('')
       : '<div class="panel small muted">Use the save button on any simulation to keep its exact settings here.</div>';
     root.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await store.del('experiments', b.dataset.del); route(); }); },
   play: root => placeholder(root, 'PLAY', 'Games', 'Slingshot (gravity assists) and Photon (optics puzzles) arrive in milestone M5.'),
@@ -83,6 +95,7 @@ async function route() {
   const sec = parts[0] === 'settings' ? 'home' : parts[0];
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === sec));
   window.scrollTo(0, 0);
+  if (parts[0] === 'study') { const m = await import('./study.js'); unmount = m.mount(main, parts.slice(1)); return; }
   if (parts[0] === 'lab' && parts[1]) {
     const mod = MODS[parts[1]] ? await MODS[parts[1]]() : null;
     if (!mod) return VIEWS.lab(main);

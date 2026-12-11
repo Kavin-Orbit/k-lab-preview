@@ -1,0 +1,913 @@
+[
+ {
+  "id": "PHY112-01",
+  "course": "PHY112",
+  "topic": "Coulomb’s law",
+  "title": "Two point charges",
+  "q": "Find the magnitude of the force between charges of $+2.0\\ \\mu\\mathrm C$ and $-3.0\\ \\mu\\mathrm C$ that are $0.10\\ \\mathrm m$ apart.",
+  "answer": "5.393",
+  "unit": "N",
+  "hints": [
+   "Coulomb: $F=k|q_1q_2|/r^2$ with $k=1/4\\pi\\varepsilon_0=8.988\\times10^9\\ \\mathrm{N\\,m^2/C^2}$.",
+   "$|q_1q_2|=6.0\\times10^{-12}\\ \\mathrm{C^2}$.",
+   "$r^2=0.010\\ \\mathrm{m^2}$."
+  ],
+  "solution": [
+   "$F=\\dfrac{(8.988\\times10^9)(6.0\\times10^{-12})}{0.010}=5.393\\ \\mathrm N$, attractive (opposite signs)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   5.392645462792928
+  ]
+ },
+ {
+  "id": "PHY112-02",
+  "course": "PHY112",
+  "topic": "Coulomb’s law",
+  "title": "Where the field cancels",
+  "q": "Charges $+1.0\\ \\mu\\mathrm C$ and $+4.0\\ \\mu\\mathrm C$ are $0.30\\ \\mathrm m$ apart. How far from the $1.0\\ \\mu\\mathrm C$ charge, between them, is the electric field zero?",
+  "answer": "0.1",
+  "unit": "m",
+  "hints": [
+   "Between two like charges the fields point in opposite directions.",
+   "Set $\\dfrac{kq_1}{x^2}=\\dfrac{kq_2}{(0.30-x)^2}$.",
+   "$\\dfrac{0.30-x}{x}=\\sqrt{q_2/q_1}=2$."
+  ],
+  "solution": [
+   "$\\dfrac{0.30-x}{x}=2\\Rightarrow x=0.10\\ \\mathrm m$ from the smaller charge — closer to the smaller charge, as expected."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.1
+  ]
+ },
+ {
+  "id": "PHY112-03",
+  "course": "PHY112",
+  "topic": "Coulomb’s law",
+  "title": "Two electrons",
+  "q": "Find the electric force between two electrons $1.0\\times10^{-10}\\ \\mathrm m$ apart (about the size of an atom).",
+  "answer": "2.307e-8",
+  "unit": "N",
+  "hints": [
+   "$F=ke^2/r^2$ with $e=1.602\\times10^{-19}\\ \\mathrm C$.",
+   "$e^2=2.566\\times10^{-38}\\ \\mathrm{C^2}$.",
+   "$r^2=10^{-20}\\ \\mathrm{m^2}$."
+  ],
+  "solution": [
+   "$F=\\dfrac{(8.988\\times10^9)(1.602\\times10^{-19})^2}{(10^{-10})^2}=2.307\\times10^{-8}\\ \\mathrm N$ (repulsive)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2.306617814382271e-08
+  ]
+ },
+ {
+  "id": "PHY112-04",
+  "course": "PHY112",
+  "topic": "Coulomb’s law",
+  "title": "Electric versus gravitational",
+  "q": "For an electron and a proton, find the ratio of the electric attraction to the gravitational attraction. ($m_e=9.109\\times10^{-31}\\ \\mathrm{kg}$, $m_p=1.673\\times10^{-27}\\ \\mathrm{kg}$, $G=6.674\\times10^{-11}$ SI.)",
+  "answer": "2.269e39",
+  "unit": "",
+  "hints": [
+   "Both forces go as $1/r^2$, so the distance cancels.",
+   "Ratio $=\\dfrac{ke^2}{Gm_em_p}$.",
+   "Compute numerator and denominator separately."
+  ],
+  "solution": [
+   "$\\dfrac{ke^2}{Gm_em_p}=\\dfrac{(8.988\\times10^9)(1.602\\times10^{-19})^2}{(6.674\\times10^{-11})(9.109\\times10^{-31})(1.673\\times10^{-27})}=2.269\\times10^{39}$.",
+   "Gravity is utterly negligible inside atoms."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2.2678942320800717e+39
+  ]
+ },
+ {
+  "id": "PHY112-05",
+  "course": "PHY112",
+  "topic": "Electric field",
+  "title": "Field of a point charge",
+  "q": "Find the electric field $0.50\\ \\mathrm m$ from a $5.0\\ \\mathrm{nC}$ point charge.",
+  "answer": "179.8",
+  "unit": "N/C",
+  "hints": [
+   "$E=kq/r^2$.",
+   "$q=5.0\\times10^{-9}\\ \\mathrm C$, $r^2=0.25\\ \\mathrm{m^2}$.",
+   "The field points away from a positive charge."
+  ],
+  "solution": [
+   "$E=\\dfrac{(8.988\\times10^9)(5.0\\times10^{-9})}{0.25}=179.8\\ \\mathrm{N/C}$, pointing away from the charge."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   179.75484875976434
+  ]
+ },
+ {
+  "id": "PHY112-06",
+  "course": "PHY112",
+  "topic": "Electric field",
+  "title": "Midway between a dipole",
+  "q": "Charges of $+3.0\\ \\mathrm{nC}$ and $-3.0\\ \\mathrm{nC}$ are $0.20\\ \\mathrm m$ apart. Find the field at the midpoint.",
+  "answer": "5393",
+  "unit": "N/C",
+  "hints": [
+   "Each charge is $0.10\\ \\mathrm m$ from the midpoint.",
+   "Both fields point the same way (from $+$ towards $-$).",
+   "Add the magnitudes."
+  ],
+  "solution": [
+   "Each: $E=\\dfrac{(8.988\\times10^9)(3.0\\times10^{-9})}{0.010}=2696\\ \\mathrm{N/C}$.",
+   "Total $=2\\times2696=5393\\ \\mathrm{N/C}$, pointing towards the negative charge."
+  ],
+  "tol": 0.001,
+  "viz": {
+   "type": "field",
+   "P": "(x+1)/((x+1)^2+y^2)^1.5-(x-1)/((x-1)^2+y^2)^1.5",
+   "Q": "y/((x+1)^2+y^2)^1.5-y/((x-1)^2+y^2)^1.5",
+   "range": [
+    -3,
+    3
+   ],
+   "label": "Field of +q (left) and −q (right), not to scale"
+  },
+  "verified": true,
+  "reference": [
+   5392.645462792931
+  ]
+ },
+ {
+  "id": "PHY112-07",
+  "course": "PHY112",
+  "topic": "Electric field",
+  "title": "Electron in a field",
+  "q": "An electron is released in a uniform field of $2000\\ \\mathrm{N/C}$. Find the magnitude of its acceleration.",
+  "answer": "3.517e14",
+  "unit": "m/s²",
+  "hints": [
+   "$F=eE$.",
+   "$a=F/m_e$.",
+   "$m_e=9.109\\times10^{-31}\\ \\mathrm{kg}$."
+  ],
+  "solution": [
+   "$a=\\dfrac{eE}{m_e}=\\dfrac{(1.602\\times10^{-19})(2000)}{9.109\\times10^{-31}}=3.517\\times10^{14}\\ \\mathrm{m/s^2}$, opposite to the field."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   351740037325721.8
+  ]
+ },
+ {
+  "id": "PHY112-08",
+  "course": "PHY112",
+  "topic": "Electric field",
+  "title": "Line of charge",
+  "q": "A long straight wire carries $2.0\\ \\mu\\mathrm C$ per metre. Find the field $5.0\\ \\mathrm{cm}$ from it.",
+  "answer": "7.190e5",
+  "unit": "N/C",
+  "hints": [
+   "For an infinite line, $E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0r}$ (from Gauss’s law with a cylinder).",
+   "$\\lambda=2.0\\times10^{-6}\\ \\mathrm{C/m}$, $r=0.050\\ \\mathrm m$.",
+   "$2\\pi\\varepsilon_0=5.563\\times10^{-11}$."
+  ],
+  "solution": [
+   "$E=\\dfrac{2.0\\times10^{-6}}{2\\pi(8.854\\times10^{-12})(0.050)}=7.190\\times10^5\\ \\mathrm{N/C}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   719019.3950390576
+  ]
+ },
+ {
+  "id": "PHY112-09",
+  "course": "PHY112",
+  "topic": "Gauss’s law",
+  "title": "Flux through a closed surface",
+  "q": "A closed surface of any shape surrounds a total charge of $3.0\\ \\mathrm{nC}$. What is the electric flux through it?",
+  "answer": "338.8",
+  "unit": "N·m²/C",
+  "hints": [
+   "Gauss’s law: $\\Phi=Q_{\\rm enc}/\\varepsilon_0$.",
+   "The shape does not matter.",
+   "$3.0\\times10^{-9}/8.854\\times10^{-12}$."
+  ],
+  "solution": [
+   "$\\Phi=\\dfrac{3.0\\times10^{-9}}{8.854\\times10^{-12}}=338.8\\ \\mathrm{N\\,m^2/C}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   338.8299073864921
+  ]
+ },
+ {
+  "id": "PHY112-10",
+  "course": "PHY112",
+  "topic": "Gauss’s law",
+  "title": "Outside a charged sphere",
+  "q": "A sphere of radius $0.10\\ \\mathrm m$ carries $8.0\\ \\mathrm{nC}$ spread uniformly over it. Find the field $0.30\\ \\mathrm m$ from its centre.",
+  "answer": "798.9",
+  "unit": "N/C",
+  "hints": [
+   "Use a spherical Gaussian surface of radius $0.30\\ \\mathrm m$.",
+   "Outside, the sphere acts like a point charge at its centre.",
+   "$E=kQ/r^2$."
+  ],
+  "solution": [
+   "$E=\\dfrac{(8.988\\times10^9)(8.0\\times10^{-9})}{0.090}=798.9\\ \\mathrm{N/C}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   798.910438932286
+  ]
+ },
+ {
+  "id": "PHY112-11",
+  "course": "PHY112",
+  "topic": "Gauss’s law",
+  "title": "Inside a charged ball",
+  "q": "An insulating ball of radius $0.20\\ \\mathrm m$ holds $10\\ \\mathrm{nC}$ spread uniformly through its volume. Find the field $0.10\\ \\mathrm m$ from its centre.",
+  "answer": "1123",
+  "unit": "N/C",
+  "hints": [
+   "Only the charge inside radius $r$ counts: $Q_{\\rm enc}=Q(r/R)^3$.",
+   "Gauss: $E\\cdot4\\pi r^2=Q_{\\rm enc}/\\varepsilon_0$.",
+   "So $E=\\dfrac{kQr}{R^3}$, growing linearly with $r$."
+  ],
+  "solution": [
+   "$Q_{\\rm enc}=10\\times(0.5)^3=1.25\\ \\mathrm{nC}$.",
+   "$E=\\dfrac{kQ_{\\rm enc}}{r^2}=\\dfrac{(8.988\\times10^9)(1.25\\times10^{-9})}{0.010}=1123\\ \\mathrm{N/C}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   1123.4678047485272
+  ]
+ },
+ {
+  "id": "PHY112-12",
+  "course": "PHY112",
+  "topic": "Gauss’s law",
+  "title": "Sheet of charge",
+  "q": "A large flat sheet carries $5.0\\ \\mu\\mathrm C/\\mathrm m^2$. Find the field near it.",
+  "answer": "2.824e5",
+  "unit": "N/C",
+  "hints": [
+   "Use a Gaussian “pillbox” crossing the sheet.",
+   "Flux leaves through both faces: $2EA=\\sigma A/\\varepsilon_0$.",
+   "$E=\\sigma/2\\varepsilon_0$, independent of distance."
+  ],
+  "solution": [
+   "$E=\\dfrac{\\sigma}{2\\varepsilon_0}=\\dfrac{5.0\\times10^{-6}}{2(8.854\\times10^{-12})}=2.824\\times10^5\\ \\mathrm{N/C}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   282358.2561554101
+  ]
+ },
+ {
+  "id": "PHY112-13",
+  "course": "PHY112",
+  "topic": "Electric potential",
+  "title": "Potential of a point charge",
+  "q": "Find the electric potential $0.20\\ \\mathrm m$ from a $4.0\\ \\mathrm{nC}$ charge (zero at infinity).",
+  "answer": "179.8",
+  "unit": "V",
+  "hints": [
+   "$V=kq/r$ — note $r$, not $r^2$.",
+   "$q=4.0\\times10^{-9}\\ \\mathrm C$.",
+   "Potential is a scalar: no direction."
+  ],
+  "solution": [
+   "$V=\\dfrac{(8.988\\times10^9)(4.0\\times10^{-9})}{0.20}=179.8\\ \\mathrm V$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   179.75484875976434
+  ]
+ },
+ {
+  "id": "PHY112-14",
+  "course": "PHY112",
+  "topic": "Electric potential",
+  "title": "Bringing two charges together",
+  "q": "How much work is needed to bring a $2.0\\ \\mu\\mathrm C$ charge from far away to $0.10\\ \\mathrm m$ from a fixed $5.0\\ \\mu\\mathrm C$ charge?",
+  "answer": "0.8988",
+  "unit": "J",
+  "hints": [
+   "Work $=$ change in electric potential energy $U=kq_1q_2/r$.",
+   "At infinity $U=0$.",
+   "$q_1q_2=10^{-11}\\ \\mathrm{C^2}$."
+  ],
+  "solution": [
+   "$W=\\dfrac{(8.988\\times10^9)(2.0\\times10^{-6})(5.0\\times10^{-6})}{0.10}=0.8988\\ \\mathrm J$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.8987742437988214
+  ]
+ },
+ {
+  "id": "PHY112-15",
+  "course": "PHY112",
+  "topic": "Electric potential",
+  "title": "Accelerating an electron",
+  "q": "An electron starts from rest and is accelerated through a potential difference of $500\\ \\mathrm V$. Find its final speed (non-relativistic).",
+  "answer": "1.326e7",
+  "unit": "m/s",
+  "hints": [
+   "Energy gained $=eV$.",
+   "$\\tfrac12m_ev^2=eV$.",
+   "$v=\\sqrt{2eV/m_e}$."
+  ],
+  "solution": [
+   "$v=\\sqrt{\\dfrac{2(1.602\\times10^{-19})(500)}{9.109\\times10^{-31}}}=1.326\\times10^7\\ \\mathrm{m/s}$ (4% of $c$, so non-relativistic is fine)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   13261599.400632674
+  ]
+ },
+ {
+  "id": "PHY112-16",
+  "course": "PHY112",
+  "topic": "Electric potential",
+  "title": "Field between plates",
+  "q": "Two parallel plates $5.0\\ \\mathrm{mm}$ apart have a potential difference of $120\\ \\mathrm V$. Find the field between them.",
+  "answer": "24000",
+  "unit": "V/m",
+  "hints": [
+   "Between parallel plates the field is uniform.",
+   "$E=V/d$.",
+   "$d=0.0050\\ \\mathrm m$."
+  ],
+  "solution": [
+   "$E=\\dfrac{120}{0.0050}=2.4\\times10^4\\ \\mathrm{V/m}$ (the same as N/C)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   24000.0
+  ]
+ },
+ {
+  "id": "PHY112-17",
+  "course": "PHY112",
+  "topic": "Capacitance",
+  "title": "Parallel-plate capacitor",
+  "q": "Find the capacitance of two parallel plates of area $0.020\\ \\mathrm{m^2}$ separated by $1.0\\ \\mathrm{mm}$ of air.",
+  "answer": "177.1",
+  "unit": "pF",
+  "hints": [
+   "$C=\\varepsilon_0A/d$.",
+   "$A=0.020\\ \\mathrm{m^2}$, $d=1.0\\times10^{-3}\\ \\mathrm m$.",
+   "$1\\ \\mathrm{pF}=10^{-12}\\ \\mathrm F$."
+  ],
+  "solution": [
+   "$C=\\dfrac{(8.854\\times10^{-12})(0.020)}{1.0\\times10^{-3}}=1.771\\times10^{-10}\\ \\mathrm F=177.1\\ \\mathrm{pF}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   177.07999999999998
+  ]
+ },
+ {
+  "id": "PHY112-18",
+  "course": "PHY112",
+  "topic": "Capacitance",
+  "title": "Energy in a capacitor",
+  "q": "A $47\\ \\mu\\mathrm F$ capacitor is charged to $12\\ \\mathrm V$. How much energy does it store, in millijoules?",
+  "answer": "3.384",
+  "unit": "mJ",
+  "hints": [
+   "$U=\\tfrac12CV^2$.",
+   "$C=47\\times10^{-6}\\ \\mathrm F$.",
+   "$V^2=144\\ \\mathrm{V^2}$."
+  ],
+  "solution": [
+   "$U=\\tfrac12(47\\times10^{-6})(144)=3.384\\times10^{-3}\\ \\mathrm J=3.384\\ \\mathrm{mJ}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   3.384
+  ]
+ },
+ {
+  "id": "PHY112-19",
+  "course": "PHY112",
+  "topic": "Capacitance",
+  "title": "Capacitors in series",
+  "q": "Find the equivalent capacitance of $3.0\\ \\mu\\mathrm F$ and $6.0\\ \\mu\\mathrm F$ in series.",
+  "answer": "2",
+  "unit": "µF",
+  "hints": [
+   "In series, reciprocals add: $\\dfrac1C=\\dfrac1{C_1}+\\dfrac1{C_2}$.",
+   "$\\tfrac13+\\tfrac16=\\tfrac12$.",
+   "The result is smaller than either."
+  ],
+  "solution": [
+   "$\\dfrac1C=\\dfrac13+\\dfrac16=\\dfrac12\\Rightarrow C=2.0\\ \\mu\\mathrm F$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2.0000000000000004
+  ]
+ },
+ {
+  "id": "PHY112-20",
+  "course": "PHY112",
+  "topic": "Capacitance",
+  "title": "A capacitor network",
+  "q": "Capacitors of $2.0\\ \\mu\\mathrm F$ and $3.0\\ \\mu\\mathrm F$ are connected in parallel, and the pair is connected in series with a $5.0\\ \\mu\\mathrm F$ capacitor. Find the total capacitance.",
+  "answer": "2.5",
+  "unit": "µF",
+  "hints": [
+   "Parallel capacitances add.",
+   "The parallel pair is $5.0\\ \\mu\\mathrm F$.",
+   "Then combine $5.0$ and $5.0$ in series."
+  ],
+  "solution": [
+   "Parallel: $2.0+3.0=5.0\\ \\mu\\mathrm F$.",
+   "Series with $5.0$: $\\dfrac{5.0\\times5.0}{5.0+5.0}=2.5\\ \\mu\\mathrm F$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2.4999999999999996
+  ]
+ },
+ {
+  "id": "PHY112-21",
+  "course": "PHY112",
+  "topic": "Current and circuits",
+  "title": "Resistance of a wire",
+  "q": "Find the resistance of a copper wire $10\\ \\mathrm m$ long with cross-section $1.0\\ \\mathrm{mm^2}$. ($\\rho=1.68\\times10^{-8}\\ \\Omega\\,\\mathrm m$.)",
+  "answer": "0.168",
+  "unit": "Ω",
+  "hints": [
+   "$R=\\rho L/A$.",
+   "$1.0\\ \\mathrm{mm^2}=1.0\\times10^{-6}\\ \\mathrm{m^2}$.",
+   "$1.68\\times10^{-8}\\times10/10^{-6}$."
+  ],
+  "solution": [
+   "$R=\\dfrac{(1.68\\times10^{-8})(10)}{1.0\\times10^{-6}}=0.168\\ \\Omega$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.16799999999999998
+  ]
+ },
+ {
+  "id": "PHY112-22",
+  "course": "PHY112",
+  "topic": "Current and circuits",
+  "title": "Series and parallel",
+  "q": "A $4.0\\ \\Omega$ and a $12\\ \\Omega$ resistor in parallel are connected in series with a $3.0\\ \\Omega$ resistor across a $12\\ \\mathrm V$ battery. Find the current from the battery.",
+  "answer": "2",
+  "unit": "A",
+  "hints": [
+   "Combine the parallel pair first: $\\dfrac{4\\times12}{4+12}$.",
+   "Add the series resistor.",
+   "$I=V/R_{\\rm total}$."
+  ],
+  "solution": [
+   "Parallel pair: $3.0\\ \\Omega$. Total: $6.0\\ \\Omega$.",
+   "$I=12/6.0=2.0\\ \\mathrm A$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2.0
+  ]
+ },
+ {
+  "id": "PHY112-23",
+  "course": "PHY112",
+  "topic": "Current and circuits",
+  "title": "A light bulb",
+  "q": "A bulb is rated $60\\ \\mathrm W$ at $230\\ \\mathrm V$. What is its resistance when operating?",
+  "answer": "881.7",
+  "unit": "Ω",
+  "hints": [
+   "$P=V^2/R$.",
+   "$R=V^2/P$.",
+   "$230^2=52\\,900$."
+  ],
+  "solution": [
+   "$R=\\dfrac{230^2}{60}=881.7\\ \\Omega$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   881.6666666666666
+  ]
+ },
+ {
+  "id": "PHY112-24",
+  "course": "PHY112",
+  "topic": "Current and circuits",
+  "title": "Internal resistance",
+  "q": "A battery of emf $12\\ \\mathrm V$ and internal resistance $0.50\\ \\Omega$ drives a $5.5\\ \\Omega$ load. Find the terminal voltage.",
+  "answer": "11",
+  "unit": "V",
+  "hints": [
+   "Current $I=\\varepsilon/(R+r)$.",
+   "$I=12/6.0=2.0\\ \\mathrm A$.",
+   "Terminal voltage $=\\varepsilon-Ir$ (or $IR$)."
+  ],
+  "solution": [
+   "$I=2.0\\ \\mathrm A$; $V=12-2.0(0.50)=11\\ \\mathrm V$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   11.0
+  ]
+ },
+ {
+  "id": "PHY112-25",
+  "course": "PHY112",
+  "topic": "Current and circuits",
+  "title": "Half-life of an RC circuit",
+  "q": "A $50\\ \\mu\\mathrm F$ capacitor discharges through a $20\\ \\mathrm{k}\\Omega$ resistor. How long until its voltage halves?",
+  "answer": "0.6931",
+  "unit": "s",
+  "hints": [
+   "$V=V_0e^{-t/RC}$.",
+   "$RC=(20\\times10^3)(50\\times10^{-6})=1.0\\ \\mathrm s$.",
+   "$e^{-t/RC}=\\tfrac12$."
+  ],
+  "solution": [
+   "$t=RC\\ln2=1.0\\times0.6931=0.6931\\ \\mathrm s$."
+  ],
+  "tol": 0.001,
+  "viz": {
+   "type": "graph",
+   "f": "exp(-x)",
+   "range": [
+    0,
+    5
+   ]
+  },
+  "verified": true,
+  "reference": [
+   0.6931471805599453
+  ]
+ },
+ {
+  "id": "PHY112-26",
+  "course": "PHY112",
+  "topic": "Magnetic force",
+  "title": "Proton in a magnetic field",
+  "q": "A proton moves at $2.0\\times10^6\\ \\mathrm{m/s}$ perpendicular to a $0.50\\ \\mathrm T$ field. Find the radius of its circular path.",
+  "answer": "0.04177",
+  "unit": "m",
+  "hints": [
+   "The magnetic force $qvB$ provides the centripetal force.",
+   "$qvB=mv^2/r$.",
+   "$r=mv/qB$."
+  ],
+  "solution": [
+   "$r=\\dfrac{(1.673\\times10^{-27})(2.0\\times10^6)}{(1.602\\times10^{-19})(0.50)}=0.04177\\ \\mathrm m\\approx4.2\\ \\mathrm{cm}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.04177278401997503
+  ]
+ },
+ {
+  "id": "PHY112-27",
+  "course": "PHY112",
+  "topic": "Magnetic force",
+  "title": "Force on a wire",
+  "q": "A $0.20\\ \\mathrm m$ length of wire carrying $3.0\\ \\mathrm A$ lies perpendicular to a $0.40\\ \\mathrm T$ field. Find the force on it.",
+  "answer": "0.24",
+  "unit": "N",
+  "hints": [
+   "$F=ILB\\sin\\theta$.",
+   "Perpendicular: $\\sin\\theta=1$.",
+   "$3.0\\times0.20\\times0.40$."
+  ],
+  "solution": [
+   "$F=ILB=3.0(0.20)(0.40)=0.24\\ \\mathrm N$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.24
+  ]
+ },
+ {
+  "id": "PHY112-28",
+  "course": "PHY112",
+  "topic": "Magnetic force",
+  "title": "Cyclotron frequency",
+  "q": "Find the frequency at which an electron circles in a $0.10\\ \\mathrm T$ magnetic field.",
+  "answer": "2.799e9",
+  "unit": "Hz",
+  "hints": [
+   "$\\omega=qB/m$, independent of speed.",
+   "$f=\\omega/2\\pi$.",
+   "$eB/m_e=1.759\\times10^{10}\\ \\mathrm{rad/s}$."
+  ],
+  "solution": [
+   "$f=\\dfrac{eB}{2\\pi m_e}=\\dfrac{(1.602\\times10^{-19})(0.10)}{2\\pi(9.109\\times10^{-31})}=2.799\\times10^9\\ \\mathrm{Hz}$ (microwave frequencies)."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2799058281.1858196
+  ]
+ },
+ {
+  "id": "PHY112-29",
+  "course": "PHY112",
+  "topic": "Magnetic force",
+  "title": "Velocity selector",
+  "q": "In crossed fields $E=1.5\\times10^4\\ \\mathrm{V/m}$ and $B=0.30\\ \\mathrm T$, which speed passes straight through?",
+  "answer": "50000",
+  "unit": "m/s",
+  "hints": [
+   "Electric and magnetic forces must balance.",
+   "$qE=qvB$.",
+   "$v=E/B$."
+  ],
+  "solution": [
+   "$v=\\dfrac{E}{B}=\\dfrac{1.5\\times10^4}{0.30}=5.0\\times10^4\\ \\mathrm{m/s}$, whatever the charge."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   50000.0
+  ]
+ },
+ {
+  "id": "PHY112-30",
+  "course": "PHY112",
+  "topic": "Magnetic fields of currents",
+  "title": "Near a straight wire",
+  "q": "Find the magnetic field $5.0\\ \\mathrm{cm}$ from a long straight wire carrying $10\\ \\mathrm A$, in microtesla.",
+  "answer": "40",
+  "unit": "µT",
+  "hints": [
+   "Ampère’s law with a circle: $B\\cdot2\\pi r=\\mu_0I$.",
+   "$B=\\dfrac{\\mu_0I}{2\\pi r}$ with $\\mu_0=4\\pi\\times10^{-7}\\ \\mathrm{T\\,m/A}$.",
+   "$\\mu_0/2\\pi=2\\times10^{-7}$."
+  ],
+  "solution": [
+   "$B=\\dfrac{(2\\times10^{-7})(10)}{0.050}=4.0\\times10^{-5}\\ \\mathrm T=40\\ \\mu\\mathrm T$ — comparable to the Earth’s field."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   40.0
+  ]
+ },
+ {
+  "id": "PHY112-31",
+  "course": "PHY112",
+  "topic": "Magnetic fields of currents",
+  "title": "Inside a solenoid",
+  "q": "A long solenoid has $1000$ turns per metre and carries $2.0\\ \\mathrm A$. Find the field inside.",
+  "answer": "2.513e-3",
+  "unit": "T",
+  "hints": [
+   "Ampère’s law with a rectangular loop gives $B=\\mu_0nI$.",
+   "$n=1000\\ \\mathrm{m^{-1}}$.",
+   "$4\\pi\\times10^{-7}\\times1000\\times2.0$."
+  ],
+  "solution": [
+   "$B=\\mu_0nI=(4\\pi\\times10^{-7})(1000)(2.0)=2.513\\times10^{-3}\\ \\mathrm T$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.0025132741228718345
+  ]
+ },
+ {
+  "id": "PHY112-32",
+  "course": "PHY112",
+  "topic": "Magnetic fields of currents",
+  "title": "Centre of a loop",
+  "q": "Find the magnetic field at the centre of a circular loop of radius $0.10\\ \\mathrm m$ carrying $5.0\\ \\mathrm A$.",
+  "answer": "3.142e-5",
+  "unit": "T",
+  "hints": [
+   "Use the Biot–Savart law; every element is at distance $R$ and perpendicular to $\\hat r$.",
+   "$B=\\dfrac{\\mu_0I}{4\\pi R^2}\\times2\\pi R$.",
+   "$B=\\mu_0I/2R$."
+  ],
+  "solution": [
+   "$B=\\dfrac{\\mu_0I}{2R}=\\dfrac{(4\\pi\\times10^{-7})(5.0)}{0.20}=3.142\\times10^{-5}\\ \\mathrm T$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   3.141592653589793e-05
+  ]
+ },
+ {
+  "id": "PHY112-33",
+  "course": "PHY112",
+  "topic": "Magnetic fields of currents",
+  "title": "Force between wires",
+  "q": "Two long parallel wires $1.0\\ \\mathrm m$ apart each carry $1.0\\ \\mathrm A$ in the same direction. Find the force per metre between them.",
+  "answer": "2e-7",
+  "unit": "N/m",
+  "hints": [
+   "Wire 1 makes $B=\\mu_0I/2\\pi d$ at wire 2.",
+   "Force per length on wire 2: $F/L=IB$.",
+   "$F/L=\\mu_0I^2/2\\pi d$."
+  ],
+  "solution": [
+   "$F/L=\\dfrac{\\mu_0I_1I_2}{2\\pi d}=2\\times10^{-7}\\ \\mathrm{N/m}$, attractive (same direction). This was the old definition of the ampere."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   2e-07
+  ]
+ },
+ {
+  "id": "PHY112-34",
+  "course": "PHY112",
+  "topic": "Electromagnetic induction",
+  "title": "Changing flux in a coil",
+  "q": "A 200-turn coil of area $0.010\\ \\mathrm{m^2}$ is perpendicular to a field that rises from 0 to $0.50\\ \\mathrm T$ in $0.10\\ \\mathrm s$. Find the average induced emf.",
+  "answer": "10",
+  "unit": "V",
+  "hints": [
+   "Faraday: $\\varepsilon=N\\,\\Delta\\Phi/\\Delta t$.",
+   "$\\Delta\\Phi=A\\Delta B=0.0050\\ \\mathrm{Wb}$.",
+   "$200\\times0.0050/0.10$."
+  ],
+  "solution": [
+   "$\\varepsilon=\\dfrac{200\\times0.010\\times0.50}{0.10}=10\\ \\mathrm V$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   10.0
+  ]
+ },
+ {
+  "id": "PHY112-35",
+  "course": "PHY112",
+  "topic": "Electromagnetic induction",
+  "title": "Moving rod",
+  "q": "A $0.50\\ \\mathrm m$ rod moves at $4.0\\ \\mathrm{m/s}$ perpendicular to a $0.20\\ \\mathrm T$ field. Find the emf between its ends.",
+  "answer": "0.4",
+  "unit": "V",
+  "hints": [
+   "Motional emf: $\\varepsilon=BLv$.",
+   "Or: the swept area grows at $Lv$ per second.",
+   "$0.20\\times0.50\\times4.0$."
+  ],
+  "solution": [
+   "$\\varepsilon=BLv=0.20(0.50)(4.0)=0.40\\ \\mathrm V$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.4
+  ]
+ },
+ {
+  "id": "PHY112-36",
+  "course": "PHY112",
+  "topic": "Electromagnetic induction",
+  "title": "A generator",
+  "q": "A generator coil has 100 turns of area $0.020\\ \\mathrm{m^2}$ and spins at $50\\ \\mathrm{Hz}$ in a $0.30\\ \\mathrm T$ field. Find the peak emf.",
+  "answer": "188.5",
+  "unit": "V",
+  "hints": [
+   "$\\Phi=NAB\\cos\\omega t$, so $\\varepsilon=NAB\\omega\\sin\\omega t$.",
+   "Peak: $NAB\\omega$.",
+   "$\\omega=2\\pi\\times50$."
+  ],
+  "solution": [
+   "$\\varepsilon_0=NAB\\omega=100(0.020)(0.30)(100\\pi)=188.5\\ \\mathrm V$."
+  ],
+  "tol": 0.001,
+  "viz": {
+   "type": "graph",
+   "f": "188.5*sin(2*pi*50*x)",
+   "range": [
+    0,
+    0.04
+   ]
+  },
+  "verified": true,
+  "reference": [
+   188.4955592153876
+  ]
+ },
+ {
+  "id": "PHY112-37",
+  "course": "PHY112",
+  "topic": "Electromagnetic induction",
+  "title": "Transformer",
+  "q": "An ideal transformer has 1000 primary turns and 50 secondary turns. The primary is at $230\\ \\mathrm V$. Find the secondary voltage.",
+  "answer": "11.5",
+  "unit": "V",
+  "hints": [
+   "The same changing flux links both coils.",
+   "$V_s/V_p=N_s/N_p$.",
+   "$230\\times50/1000$."
+  ],
+  "solution": [
+   "$V_s=230\\times\\dfrac{50}{1000}=11.5\\ \\mathrm V$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   11.5
+  ]
+ },
+ {
+  "id": "PHY112-38",
+  "course": "PHY112",
+  "topic": "Inductance and AC",
+  "title": "Back emf of an inductor",
+  "q": "The current in a $0.20\\ \\mathrm H$ inductor changes by $3.0\\ \\mathrm A$ in $0.010\\ \\mathrm s$. Find the average induced emf.",
+  "answer": "60",
+  "unit": "V",
+  "hints": [
+   "$\\varepsilon=L\\,\\Delta I/\\Delta t$.",
+   "$\\Delta I/\\Delta t=300\\ \\mathrm{A/s}$.",
+   "$0.20\\times300$."
+  ],
+  "solution": [
+   "$\\varepsilon=0.20\\times\\dfrac{3.0}{0.010}=60\\ \\mathrm V$, opposing the change."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   60.0
+  ]
+ },
+ {
+  "id": "PHY112-39",
+  "course": "PHY112",
+  "topic": "Inductance and AC",
+  "title": "Energy in an inductor",
+  "q": "How much energy is stored in a $50\\ \\mathrm{mH}$ inductor carrying $4.0\\ \\mathrm A$?",
+  "answer": "0.4",
+  "unit": "J",
+  "hints": [
+   "$U=\\tfrac12LI^2$.",
+   "$L=0.050\\ \\mathrm H$.",
+   "$\\tfrac12\\times0.050\\times16$."
+  ],
+  "solution": [
+   "$U=\\tfrac12(0.050)(4.0)^2=0.40\\ \\mathrm J$, stored in the magnetic field."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   0.4
+  ]
+ },
+ {
+  "id": "PHY112-40",
+  "course": "PHY112",
+  "topic": "Inductance and AC",
+  "title": "LC resonance",
+  "q": "Find the resonant frequency of an LC circuit with $L=10\\ \\mathrm{mH}$ and $C=1.0\\ \\mu\\mathrm F$.",
+  "answer": "1592",
+  "unit": "Hz",
+  "hints": [
+   "$\\omega_0=1/\\sqrt{LC}$.",
+   "$LC=10^{-8}\\ \\mathrm{s^2}$.",
+   "$f=\\omega_0/2\\pi$."
+  ],
+  "solution": [
+   "$\\omega_0=1/\\sqrt{10^{-8}}=10^4\\ \\mathrm{rad/s}$, so $f=\\dfrac{10^4}{2\\pi}=1592\\ \\mathrm{Hz}$."
+  ],
+  "tol": 0.001,
+  "verified": true,
+  "reference": [
+   1591.5494309189532
+  ]
+ }
+]

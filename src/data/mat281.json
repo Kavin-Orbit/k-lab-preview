@@ -1,0 +1,739 @@
+[
+ {
+  "id": "MAT281-01",
+  "course": "MAT281",
+  "topic": "Partial derivatives",
+  "title": "A first partial derivative",
+  "q": "For $f(x,y)=x^3y^2+4xy-y^3$, find $f_x(1,2)$.",
+  "answer": "20",
+  "hints": [
+   "Treat $y$ as a constant and differentiate with respect to $x$ only.",
+   "$f_x = 3x^2y^2 + 4y$ (the $-y^3$ term has no $x$).",
+   "Substitute $x=1$, $y=2$."
+  ],
+  "solution": [
+   "Hold $y$ fixed: $$f_x = 3x^2y^2 + 4y.$$",
+   "At $(1,2)$: $f_x = 3(1)(4) + 8 = 20.$"
+  ],
+  "viz": {
+   "type": "surface",
+   "f": "x^3*y^2+4*x*y-y^3",
+   "range": [
+    -1.5,
+    1.5
+   ]
+  },
+  "verified": true,
+  "reference": [
+   20.0
+  ]
+ },
+ {
+  "id": "MAT281-02",
+  "course": "MAT281",
+  "topic": "Partial derivatives",
+  "title": "Product of exponential and sine",
+  "q": "For $f(x,y)=e^{xy}\\sin y$, find $f_y(1,0)$.",
+  "answer": "1",
+  "hints": [
+   "Use the product rule in $y$; $x$ is a constant.",
+   "$\\partial_y e^{xy} = x e^{xy}$.",
+   "$f_y = x e^{xy}\\sin y + e^{xy}\\cos y$, then substitute."
+  ],
+  "solution": [
+   "$$f_y = x e^{xy}\\sin y + e^{xy}\\cos y.$$",
+   "At $(1,0)$: $f_y = 1\\cdot 1\\cdot 0 + 1\\cdot 1 = 1.$"
+  ],
+  "verified": true,
+  "reference": [
+   1.0
+  ]
+ },
+ {
+  "id": "MAT281-03",
+  "course": "MAT281",
+  "topic": "Partial derivatives",
+  "title": "Mixed partial derivative",
+  "q": "For $f(x,y)=x^2y^3+\\ln(xy)$ with $x,y>0$, find $f_{xy}(2,1)$. Check that $f_{yx}$ gives the same value.",
+  "answer": "12",
+  "hints": [
+   "Write $\\ln(xy)=\\ln x+\\ln y$; each piece depends on one variable only.",
+   "$f_x = 2xy^3 + 1/x$.",
+   "Differentiate $f_x$ with respect to $y$: the $1/x$ term vanishes."
+  ],
+  "solution": [
+   "$f_x = 2xy^3 + \\dfrac1x$, so $f_{xy} = 6xy^2$.",
+   "$f_y = 3x^2y^2 + \\dfrac1y$, so $f_{yx} = 6xy^2$ as well (Clairaut’s theorem).",
+   "At $(2,1)$: $6\\cdot2\\cdot1 = 12.$"
+  ],
+  "verified": true,
+  "reference": [
+   12.0
+  ]
+ },
+ {
+  "id": "MAT281-04",
+  "course": "MAT281",
+  "topic": "Partial derivatives",
+  "title": "A second derivative",
+  "q": "For $f(x,y)=\\dfrac{x}{x^2+y^2}$, find $f_{xx}(1,0)$.",
+  "answer": "2",
+  "hints": [
+   "You may set $y=0$ before differentiating twice in $x$ — why is that allowed?",
+   "Along $y=0$, $f = 1/x$.",
+   "$\\dfrac{d^2}{dx^2}\\,x^{-1} = 2x^{-3}$."
+  ],
+  "solution": [
+   "Partial derivatives in $x$ never change $y$, so we can fix $y=0$ first: $f(x,0)=x^{-1}$.",
+   "$f_{xx}(x,0)=2x^{-3}$, so $f_{xx}(1,0)=2$."
+  ],
+  "verified": true,
+  "reference": [
+   2.0
+  ]
+ },
+ {
+  "id": "MAT281-05",
+  "course": "MAT281",
+  "topic": "Partial derivatives",
+  "title": "A harmonic function",
+  "q": "Find the constant $k$ for which $u(x,y)=x^3+kxy^2$ satisfies Laplace’s equation $u_{xx}+u_{yy}=0$.",
+  "answer": "-3",
+  "hints": [
+   "Compute $u_{xx}$ and $u_{yy}$ separately.",
+   "$u_{xx}=6x$ and $u_{yy}=2kx$.",
+   "Their sum must vanish for every $x$."
+  ],
+  "solution": [
+   "$u_{xx}=6x$, $u_{yy}=2kx$.",
+   "$6x+2kx=0$ for all $x$ gives $k=-3$, so $u=x^3-3xy^2=\\mathrm{Re}(x+iy)^3$."
+  ],
+  "viz": {
+   "type": "surface",
+   "f": "x^3-3*x*y^2",
+   "range": [
+    -1.5,
+    1.5
+   ]
+  },
+  "verified": true,
+  "reference": [
+   -3.0
+  ]
+ },
+ {
+  "id": "MAT281-06",
+  "course": "MAT281",
+  "topic": "Gradient and directional derivatives",
+  "title": "Gradient in three dimensions",
+  "q": "Find $\\nabla f(1,2,-1)$ for $f(x,y,z)=x^2y+yz^2$.",
+  "answer": "4,2,-4",
+  "hints": [
+   "$\\nabla f = (f_x, f_y, f_z)$.",
+   "$f_x=2xy$, $f_y=x^2+z^2$, $f_z=2yz$.",
+   "Substitute the point into each component."
+  ],
+  "solution": [
+   "$$\\nabla f = (2xy,\\; x^2+z^2,\\; 2yz).$$",
+   "At $(1,2,-1)$: $(4,\\;2,\\;-4)$."
+  ],
+  "format": "three numbers separated by commas",
+  "verified": true,
+  "reference": [
+   4.0,
+   2.0,
+   -4.0
+  ]
+ },
+ {
+  "id": "MAT281-07",
+  "course": "MAT281",
+  "topic": "Gradient and directional derivatives",
+  "title": "Directional derivative",
+  "q": "Find the rate of change of $f(x,y)=x^2+3xy$ at $(1,2)$ in the direction of the vector $(3,4)$.",
+  "answer": "7.2",
+  "hints": [
+   "The direction must be a unit vector.",
+   "$\\hat u=(3,4)/5$ and $\\nabla f=(2x+3y,\\;3x)$.",
+   "$D_{\\hat u}f=\\nabla f\\cdot\\hat u$."
+  ],
+  "solution": [
+   "$\\nabla f(1,2)=(8,3)$, $\\hat u=(0.6,0.8)$.",
+   "$D_{\\hat u}f = 8(0.6)+3(0.8)=7.2.$"
+  ],
+  "viz": {
+   "type": "contour",
+   "f": "x^2+3*x*y",
+   "range": [
+    -3,
+    3
+   ],
+   "point": [
+    1,
+    2
+   ],
+   "dir": [
+    0.6,
+    0.8
+   ]
+  },
+  "verified": true,
+  "reference": [
+   7.2
+  ]
+ },
+ {
+  "id": "MAT281-08",
+  "course": "MAT281",
+  "topic": "Gradient and directional derivatives",
+  "title": "Steepest ascent",
+  "q": "What is the maximum rate of increase of $f(x,y)=xe^{y}+y$ at $(2,0)$?",
+  "answer": "sqrt(10)",
+  "hints": [
+   "The maximum rate of increase is the length of the gradient.",
+   "$\\nabla f=(e^y,\\;xe^y+1)$.",
+   "At $(2,0)$ the gradient is $(1,3)$."
+  ],
+  "solution": [
+   "$\\nabla f(2,0)=(1,3)$.",
+   "Maximum rate $=|\\nabla f|=\\sqrt{1+9}=\\sqrt{10}\\approx3.162$, in the direction of $(1,3)$."
+  ],
+  "verified": true,
+  "reference": [
+   3.1622776601683795
+  ]
+ },
+ {
+  "id": "MAT281-09",
+  "course": "MAT281",
+  "topic": "Gradient and directional derivatives",
+  "title": "Fastest cooling",
+  "q": "The temperature on a plate is $T(x,y)=100-x^2-2y^2$ (°C, with $x,y$ in metres). At $(1,1)$, how fast does the temperature fall if you move in the direction in which it falls fastest? Answer in °C per metre.",
+  "answer": "2*sqrt(5)",
+  "hints": [
+   "Temperature falls fastest in the direction $-\\nabla T$.",
+   "$\\nabla T=(-2x,-4y)=(-2,-4)$ at $(1,1)$.",
+   "The rate is $|\\nabla T|$."
+  ],
+  "solution": [
+   "$\\nabla T(1,1)=(-2,-4)$; the fastest fall is along $(2,4)$, i.e. $(1,2)/\\sqrt5$.",
+   "Rate $=|\\nabla T|=\\sqrt{4+16}=2\\sqrt5\\approx4.47$ °C/m."
+  ],
+  "viz": {
+   "type": "contour",
+   "f": "100-x^2-2*y^2",
+   "range": [
+    -3,
+    3
+   ],
+   "point": [
+    1,
+    1
+   ]
+  },
+  "verified": true,
+  "reference": [
+   4.47213595499958
+  ]
+ },
+ {
+  "id": "MAT281-10",
+  "course": "MAT281",
+  "topic": "Gradient and directional derivatives",
+  "title": "Slope of a level curve",
+  "q": "The level curve of $f(x,y)=x^2-y^2$ passes through $(2,1)$. Find its slope $dy/dx$ there.",
+  "answer": "2",
+  "hints": [
+   "Along a level curve $f$ is constant, so $df=f_x\\,dx+f_y\\,dy=0$.",
+   "$dy/dx=-f_x/f_y$.",
+   "$f_x=2x$, $f_y=-2y$."
+  ],
+  "solution": [
+   "$\\dfrac{dy}{dx}=-\\dfrac{f_x}{f_y}=-\\dfrac{2x}{-2y}=\\dfrac{x}{y}$.",
+   "At $(2,1)$: slope $=2$. (The gradient $(4,-2)$ is perpendicular to the curve.)"
+  ],
+  "viz": {
+   "type": "contour",
+   "f": "x^2-y^2",
+   "range": [
+    -3,
+    3
+   ],
+   "point": [
+    2,
+    1
+   ]
+  },
+  "verified": true,
+  "reference": [
+   2.0
+  ]
+ },
+ {
+  "id": "MAT281-11",
+  "course": "MAT281",
+  "topic": "Chain rule, tangent planes, linear approximation",
+  "title": "Chain rule along a path",
+  "q": "Let $z=x^2y$ with $x=\\cos t$, $y=\\sin t$. Find $dz/dt$ at $t=\\pi/4$.",
+  "answer": "-sqrt(2)/4",
+  "hints": [
+   "$\\dfrac{dz}{dt}=z_x\\dfrac{dx}{dt}+z_y\\dfrac{dy}{dt}$.",
+   "$z_x=2xy$, $z_y=x^2$, $\\dot x=-\\sin t$, $\\dot y=\\cos t$.",
+   "At $t=\\pi/4$, $x=y=1/\\sqrt2$."
+  ],
+  "solution": [
+   "$\\dfrac{dz}{dt}=2xy(-\\sin t)+x^2\\cos t$.",
+   "With $x=y=\\sin t=\\cos t=1/\\sqrt2$: $-2\\cdot\\tfrac12\\cdot\\tfrac1{\\sqrt2}+\\tfrac12\\cdot\\tfrac1{\\sqrt2}=-\\tfrac1{2\\sqrt2}=-\\tfrac{\\sqrt2}{4}\\approx-0.354.$"
+  ],
+  "verified": true,
+  "reference": [
+   -0.3535533905932738
+  ]
+ },
+ {
+  "id": "MAT281-12",
+  "course": "MAT281",
+  "topic": "Chain rule, tangent planes, linear approximation",
+  "title": "Tangent plane",
+  "q": "Find the tangent plane to $z=x^2+y^2$ at $(1,2,5)$, and use it to estimate $z$ at $(1.1,\\,1.9)$.",
+  "answer": "4.8",
+  "hints": [
+   "Tangent plane: $z=z_0+f_x(x-x_0)+f_y(y-y_0)$.",
+   "$f_x=2x=2$, $f_y=2y=4$ at $(1,2)$.",
+   "Put $x-1=0.1$ and $y-2=-0.1$."
+  ],
+  "solution": [
+   "Plane: $z=5+2(x-1)+4(y-2)$.",
+   "At $(1.1,1.9)$: $z\\approx5+0.2-0.4=4.8$ (the exact value is $4.82$)."
+  ],
+  "viz": {
+   "type": "surface",
+   "f": "x^2+y^2",
+   "range": [
+    -2.5,
+    2.5
+   ]
+  },
+  "verified": true,
+  "reference": [
+   4.8
+  ]
+ },
+ {
+  "id": "MAT281-13",
+  "course": "MAT281",
+  "topic": "Chain rule, tangent planes, linear approximation",
+  "title": "Linear approximation",
+  "q": "Use a linear approximation of $f(x,y)=\\sqrt{x^2+y^2}$ at $(3,4)$ to estimate $f(3.02,\\,3.97)$.",
+  "answer": "4.988",
+  "hints": [
+   "$f(3,4)=5$.",
+   "$f_x=x/f=3/5$, $f_y=y/f=4/5$ at $(3,4)$.",
+   "$L=5+\\tfrac35(0.02)+\\tfrac45(-0.03)$."
+  ],
+  "solution": [
+   "$L(x,y)=5+\\tfrac35(x-3)+\\tfrac45(y-4)$.",
+   "$L(3.02,3.97)=5+0.012-0.024=4.988$ (exact: $4.98810\\ldots$)."
+  ],
+  "verified": true,
+  "reference": [
+   4.988
+  ]
+ },
+ {
+  "id": "MAT281-14",
+  "course": "MAT281",
+  "topic": "Chain rule, tangent planes, linear approximation",
+  "title": "Implicit differentiation",
+  "q": "The surface $x^2+y^2+z^2=9$ defines $z$ as a function of $x,y$ near $(1,2,2)$. Find $\\partial z/\\partial x$ there.",
+  "answer": "-1/2",
+  "hints": [
+   "Differentiate both sides with respect to $x$, treating $z$ as $z(x,y)$.",
+   "$2x+2z\\,z_x=0$.",
+   "$z_x=-x/z$."
+  ],
+  "solution": [
+   "$2x+2z\\,\\dfrac{\\partial z}{\\partial x}=0\\Rightarrow\\dfrac{\\partial z}{\\partial x}=-\\dfrac{x}{z}$.",
+   "At $(1,2,2)$: $-\\tfrac12$."
+  ],
+  "verified": true,
+  "reference": [
+   -0.5
+  ]
+ },
+ {
+  "id": "MAT281-15",
+  "course": "MAT281",
+  "topic": "Extrema and Lagrange multipliers",
+  "title": "Minimum of a quadratic",
+  "q": "Find the minimum value of $f(x,y)=x^2+xy+y^2-3x$.",
+  "answer": "-3",
+  "hints": [
+   "Set $f_x=0$ and $f_y=0$.",
+   "$2x+y-3=0$ and $x+2y=0$.",
+   "The critical point is $(2,-1)$; check $D>0$, $f_{xx}>0$."
+  ],
+  "solution": [
+   "Solving $2x+y=3$, $x+2y=0$ gives $(2,-1)$.",
+   "$D=f_{xx}f_{yy}-f_{xy}^2=4-1=3>0$ and $f_{xx}=2>0$: a minimum.",
+   "$f(2,-1)=4-2+1-6=-3$."
+  ],
+  "viz": {
+   "type": "surface",
+   "f": "x^2+x*y+y^2-3*x",
+   "range": [
+    -1,
+    4
+   ]
+  },
+  "verified": true,
+  "reference": [
+   -3.0
+  ]
+ },
+ {
+  "id": "MAT281-16",
+  "course": "MAT281",
+  "topic": "Extrema and Lagrange multipliers",
+  "title": "Classify the critical points",
+  "q": "$f(x,y)=x^3-3x+y^2$ has two critical points. Find the value of $f$ at the local minimum.",
+  "answer": "-2",
+  "hints": [
+   "$f_x=3x^2-3$, $f_y=2y$.",
+   "Critical points: $(1,0)$ and $(-1,0)$.",
+   "Use $D=f_{xx}f_{yy}-f_{xy}^2=6x\\cdot2$."
+  ],
+  "solution": [
+   "At $(1,0)$: $D=12>0$, $f_{xx}=6>0$: local minimum, $f=1-3=-2$.",
+   "At $(-1,0)$: $D=-12<0$: saddle point."
+  ],
+  "viz": {
+   "type": "surface",
+   "f": "x^3-3*x+y^2",
+   "range": [
+    -2,
+    2
+   ]
+  },
+  "verified": true,
+  "reference": [
+   -2.0
+  ]
+ },
+ {
+  "id": "MAT281-17",
+  "course": "MAT281",
+  "topic": "Extrema and Lagrange multipliers",
+  "title": "A function with three critical points",
+  "q": "$f(x,y)=x^4+y^4-4xy+1$. Find its minimum value.",
+  "answer": "-1",
+  "hints": [
+   "$f_x=4x^3-4y=0$ and $f_y=4y^3-4x=0$.",
+   "So $y=x^3$ and $x=y^3=x^9$: $x\\in\\{0,1,-1\\}$.",
+   "Evaluate $f$ at $(1,1)$ and $(-1,-1)$; $(0,0)$ is a saddle."
+  ],
+  "solution": [
+   "Critical points $(0,0)$, $(1,1)$, $(-1,-1)$.",
+   "At $(0,0)$: $D=0\\cdot0-16<0$, a saddle. At $(\\pm1,\\pm1)$: $D=144-16>0$, $f_{xx}=12>0$: minima.",
+   "$f(1,1)=1+1-4+1=-1$."
+  ],
+  "viz": {
+   "type": "surface",
+   "f": "x^4+y^4-4*x*y+1",
+   "range": [
+    -1.6,
+    1.6
+   ]
+  },
+  "verified": true,
+  "reference": [
+   -1.0
+  ]
+ },
+ {
+  "id": "MAT281-18",
+  "course": "MAT281",
+  "topic": "Extrema and Lagrange multipliers",
+  "title": "Lagrange multiplier: fencing",
+  "q": "Maximise $f(x,y)=xy$ subject to $x+2y=10$.",
+  "answer": "25/2",
+  "hints": [
+   "Lagrange: $\\nabla f=\\lambda\\nabla g$ with $g=x+2y$.",
+   "$y=\\lambda$ and $x=2\\lambda$.",
+   "Substitute into the constraint: $4\\lambda=10$."
+  ],
+  "solution": [
+   "$y=\\lambda$, $x=2\\lambda$; $2\\lambda+2\\lambda=10\\Rightarrow\\lambda=2.5$.",
+   "$(x,y)=(5,2.5)$ and $f=12.5$."
+  ],
+  "verified": true,
+  "reference": [
+   12.5
+  ]
+ },
+ {
+  "id": "MAT281-19",
+  "course": "MAT281",
+  "topic": "Extrema and Lagrange multipliers",
+  "title": "Distance to a plane",
+  "q": "Use Lagrange multipliers to find the shortest distance from the origin to the plane $x+2y+2z=9$.",
+  "answer": "3",
+  "hints": [
+   "Minimise $d^2=x^2+y^2+z^2$ (easier than $d$).",
+   "$(2x,2y,2z)=\\lambda(1,2,2)$, so the point is a multiple of $(1,2,2)$.",
+   "Put $(x,y,z)=c(1,2,2)$ into the constraint: $9c=9$."
+  ],
+  "solution": [
+   "The closest point is $(1,2,2)$.",
+   "Distance $=\\sqrt{1+4+4}=3$ (agrees with $|d|/|\\mathbf n|=9/3$)."
+  ],
+  "verified": true,
+  "reference": [
+   3.0
+  ]
+ },
+ {
+  "id": "MAT281-20",
+  "course": "MAT281",
+  "topic": "Extrema and Lagrange multipliers",
+  "title": "Maximum on a sphere",
+  "q": "Find the maximum of $f=x+y+z$ on the sphere $x^2+y^2+z^2=12$.",
+  "answer": "6",
+  "hints": [
+   "$\\nabla f=(1,1,1)=\\lambda(2x,2y,2z)$.",
+   "So $x=y=z$.",
+   "$3x^2=12$ gives $x=\\pm2$."
+  ],
+  "solution": [
+   "$x=y=z=\\pm2$.",
+   "Maximum $f=6$ at $(2,2,2)$; minimum $-6$."
+  ],
+  "verified": true,
+  "reference": [
+   6.0
+  ]
+ },
+ {
+  "id": "MAT281-21",
+  "course": "MAT281",
+  "topic": "Double integrals",
+  "title": "Rectangle",
+  "q": "Evaluate $\\displaystyle\\int_0^1\\!\\!\\int_0^2 (x+y^2)\\,dy\\,dx$.",
+  "answer": "11/3",
+  "hints": [
+   "Do the inner integral in $y$ first, with $x$ constant.",
+   "$\\int_0^2(x+y^2)\\,dy=2x+8/3$.",
+   "Now integrate $2x+8/3$ from 0 to 1."
+  ],
+  "solution": [
+   "Inner: $\\left[xy+\\tfrac{y^3}{3}\\right]_0^2=2x+\\tfrac83$.",
+   "Outer: $\\left[x^2+\\tfrac83x\\right]_0^1=1+\\tfrac83=\\tfrac{11}{3}$."
+  ],
+  "verified": true,
+  "reference": [
+   3.6666666666666665
+  ]
+ },
+ {
+  "id": "MAT281-22",
+  "course": "MAT281",
+  "topic": "Double integrals",
+  "title": "Triangular region",
+  "q": "Evaluate $\\displaystyle\\iint_R xy\\,dA$ where $R$ is the triangle $0\\le y\\le x\\le1$.",
+  "answer": "1/8",
+  "hints": [
+   "Sketch $R$: bounded by $y=0$, $y=x$ and $x=1$.",
+   "Use $\\int_0^1\\int_0^x xy\\,dy\\,dx$.",
+   "Inner integral: $x\\cdot x^2/2$."
+  ],
+  "solution": [
+   "$\\displaystyle\\int_0^1\\int_0^x xy\\,dy\\,dx=\\int_0^1\\frac{x^3}{2}\\,dx=\\frac18$."
+  ],
+  "verified": true,
+  "reference": [
+   0.125
+  ]
+ },
+ {
+  "id": "MAT281-23",
+  "course": "MAT281",
+  "topic": "Double integrals",
+  "title": "Reverse the order",
+  "q": "Evaluate $\\displaystyle\\int_0^1\\!\\!\\int_y^1 e^{x^2}\\,dx\\,dy$. (The inner integral cannot be done directly.)",
+  "answer": "(e-1)/2",
+  "hints": [
+   "Describe the region: $0\\le y\\le x\\le1$.",
+   "Integrate in $y$ first: $\\int_0^1\\int_0^x e^{x^2}\\,dy\\,dx$.",
+   "Inner gives $x e^{x^2}$; substitute $u=x^2$."
+  ],
+  "solution": [
+   "Same region, reversed: $\\displaystyle\\int_0^1\\int_0^x e^{x^2}\\,dy\\,dx=\\int_0^1 xe^{x^2}\\,dx$.",
+   "$=\\tfrac12\\left[e^{x^2}\\right]_0^1=\\tfrac{e-1}{2}\\approx0.859$."
+  ],
+  "verified": true,
+  "reference": [
+   0.8591409142295227
+  ]
+ },
+ {
+  "id": "MAT281-24",
+  "course": "MAT281",
+  "topic": "Double integrals",
+  "title": "Polar coordinates",
+  "q": "Evaluate $\\displaystyle\\iint_D (x^2+y^2)\\,dA$ over the disc $x^2+y^2\\le4$.",
+  "answer": "8*pi",
+  "hints": [
+   "Use polar coordinates; remember $dA=r\\,dr\\,d\\theta$.",
+   "The integrand is $r^2$, so you integrate $r^3$.",
+   "$\\int_0^{2\\pi}\\int_0^2 r^3\\,dr\\,d\\theta$."
+  ],
+  "solution": [
+   "$\\displaystyle\\int_0^{2\\pi}\\int_0^2 r^2\\cdot r\\,dr\\,d\\theta=2\\pi\\cdot\\frac{2^4}{4}=8\\pi\\approx25.13$."
+  ],
+  "verified": true,
+  "reference": [
+   25.132741228718345
+  ]
+ },
+ {
+  "id": "MAT281-25",
+  "course": "MAT281",
+  "topic": "Double integrals",
+  "title": "Area between curves",
+  "q": "Use a double integral to find the area between $y=x^2$ and $y=x$.",
+  "answer": "1/6",
+  "hints": [
+   "The curves meet at $x=0$ and $x=1$.",
+   "Area $=\\int_0^1\\int_{x^2}^{x}dy\\,dx$.",
+   "Inner integral: $x-x^2$."
+  ],
+  "solution": [
+   "$\\displaystyle\\int_0^1\\!(x-x^2)\\,dx=\\tfrac12-\\tfrac13=\\tfrac16$."
+  ],
+  "verified": true,
+  "reference": [
+   0.16666666666666666
+  ]
+ },
+ {
+  "id": "MAT281-26",
+  "course": "MAT281",
+  "topic": "Vector fields",
+  "title": "Work by a conservative force",
+  "q": "Find $\\displaystyle\\int_C\\mathbf F\\cdot d\\mathbf r$ for $\\mathbf F=(2xy+z,\\;x^2,\\;x)$ along any path $C$ from $(0,0,0)$ to $(1,2,3)$.",
+  "answer": "5",
+  "hints": [
+   "Check $\\nabla\\times\\mathbf F=\\mathbf0$; then $\\mathbf F=\\nabla\\varphi$.",
+   "Try $\\varphi=x^2y+xz$.",
+   "The integral equals $\\varphi(\\text{end})-\\varphi(\\text{start})$."
+  ],
+  "solution": [
+   "$\\varphi=x^2y+xz$ satisfies $\\nabla\\varphi=(2xy+z,\\,x^2,\\,x)$.",
+   "$\\varphi(1,2,3)-\\varphi(0,0,0)=2+3=5$, for every path."
+  ],
+  "verified": true,
+  "reference": [
+   5.0
+  ]
+ },
+ {
+  "id": "MAT281-27",
+  "course": "MAT281",
+  "topic": "Triple integrals and other coordinates",
+  "title": "Volume under a paraboloid",
+  "q": "Find the volume of the solid under $z=4-x^2-y^2$ and above the plane $z=0$.",
+  "answer": "8*pi",
+  "hints": [
+   "The base is the disc where $4-x^2-y^2\\ge0$: radius 2.",
+   "Use polar coordinates: height $4-r^2$.",
+   "$\\int_0^{2\\pi}\\int_0^2(4-r^2)\\,r\\,dr\\,d\\theta$."
+  ],
+  "solution": [
+   "$\\displaystyle\\int_0^{2\\pi}\\int_0^2(4r-r^3)\\,dr\\,d\\theta=2\\pi(8-4)=8\\pi\\approx25.13$."
+  ],
+  "viz": {
+   "type": "surface",
+   "f": "(4-x^2-y^2+abs(4-x^2-y^2))/2",
+   "range": [
+    -2.5,
+    2.5
+   ]
+  },
+  "verified": true,
+  "reference": [
+   25.132741228718345
+  ]
+ },
+ {
+  "id": "MAT281-28",
+  "course": "MAT281",
+  "topic": "Triple integrals and other coordinates",
+  "title": "Mass of a ball (spherical coordinates)",
+  "q": "A ball of radius 1 has density equal to the distance from its centre, $\\rho=r$. Find its mass.",
+  "answer": "pi",
+  "hints": [
+   "In spherical coordinates $dV=r^2\\sin\\phi\\,dr\\,d\\phi\\,d\\theta$.",
+   "Mass $=\\int_0^{2\\pi}\\int_0^{\\pi}\\int_0^1 r\\cdot r^2\\sin\\phi\\,dr\\,d\\phi\\,d\\theta$.",
+   "The angular part gives $4\\pi$."
+  ],
+  "solution": [
+   "$\\displaystyle M=\\int_0^{2\\pi}\\!d\\theta\\int_0^{\\pi}\\!\\sin\\phi\\,d\\phi\\int_0^1\\! r^3\\,dr=2\\pi\\cdot2\\cdot\\tfrac14=\\pi$."
+  ],
+  "verified": true,
+  "reference": [
+   3.141592653589793
+  ]
+ },
+ {
+  "id": "MAT281-29",
+  "course": "MAT281",
+  "topic": "Vector fields",
+  "title": "Divergence",
+  "q": "Find $\\nabla\\cdot\\mathbf F$ at $(1,1,1)$ for $\\mathbf F=(x^2y,\\;yz,\\;xz^2)$.",
+  "answer": "5",
+  "hints": [
+   "$\\nabla\\cdot\\mathbf F=\\partial_xF_1+\\partial_yF_2+\\partial_zF_3$.",
+   "$2xy+z+2xz$.",
+   "Substitute $(1,1,1)$."
+  ],
+  "solution": [
+   "$\\nabla\\cdot\\mathbf F=2xy+z+2xz$.",
+   "At $(1,1,1)$: $2+1+2=5$. Positive divergence: a net outflow (a source) there."
+  ],
+  "verified": true,
+  "reference": [
+   5.0
+  ]
+ },
+ {
+  "id": "MAT281-30",
+  "course": "MAT281",
+  "topic": "Vector fields",
+  "title": "Green’s theorem",
+  "q": "Evaluate $\\displaystyle\\oint_C (x^2-y)\\,dx+(x+y^2)\\,dy$ anticlockwise around the circle $x^2+y^2=4$.",
+  "answer": "8*pi",
+  "hints": [
+   "Green: $\\oint P\\,dx+Q\\,dy=\\iint(Q_x-P_y)\\,dA$.",
+   "$Q_x-P_y=1-(-1)=2$.",
+   "Multiply by the area of the disc."
+  ],
+  "solution": [
+   "$Q_x-P_y=2$, constant.",
+   "$\\oint=2\\times\\pi\\cdot2^2=8\\pi\\approx25.13$."
+  ],
+  "viz": {
+   "type": "field",
+   "P": "x^2-y",
+   "Q": "x+y^2",
+   "range": [
+    -3,
+    3
+   ],
+   "circle": 2
+  },
+  "verified": true,
+  "reference": [
+   25.132741228718345
+  ]
+ }
+]
