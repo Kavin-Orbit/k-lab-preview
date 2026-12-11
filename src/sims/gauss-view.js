@@ -41,13 +41,14 @@ export function mount(root, saved) {
     res = { flux, ideal, f3, ideal3, nEnc: enc.length };
   }
   const { ctx, fit } = api;
+  const fv = v => { const a = Math.abs(v); return a === 0 ? '0 V' : (a >= 0.01 && a < 1e5 ? v.toPrecision(4) : v.toExponential(2)) + ' V'; };
   const view = () => { const { w, h } = fit.get(), sc = Math.min(w, h) / (2 * EXT); return { w, h, sc, X: x => w / 2 + x * sc, Y: y => h / 2 - y * sc }; };
   function draw() {
     const { w, h, dpr } = fit.get(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); const { sc, X, Y } = view();
     ctx.strokeStyle = 'rgba(90,169,255,.75)'; ctx.lineWidth = 1.1;
     for (const L of lines) { ctx.beginPath(); L.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke(); }
     ctx.setLineDash([6, 5]); ctx.strokeStyle = '#E8EAED'; ctx.lineWidth = 1.6; ctx.beginPath();
-    if (P.square) ctx.rect(X(P.cx - P.R), Y(P.cy + P.R), 2 * P.R * sc, 2 * P.R * sc); else ctx.arc(X(P.cx), Y(P.cy), P.R * sc, 0, 7);
+    if (P.square) ctx.rect(X(P.cx - P.R), Y(P.cy + P.R), 2 * P.R * sc, 2 * P.R * sc); else { ctx.arc(X(P.cx), Y(P.cy), P.R * sc, 0, 2 * Math.PI); ctx.closePath(); }
     ctx.stroke(); ctx.setLineDash([]);
     charges().forEach((c, i) => { const pos = c.q > 0; ctx.fillStyle = pos ? '#FFB454' : '#5AA9FF'; ctx.beginPath(); ctx.arc(X(c.x), Y(c.y), 11, 0, 7); ctx.fill();
       ctx.fillStyle = '#0A0B0D'; ctx.font = '600 13px Plex, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(pos ? '+' : '−', X(c.x), Y(c.y) + 4.5);
@@ -56,7 +57,7 @@ export function mount(root, saved) {
   function showRes() {
     if (!res) return; const rel = res.ideal === 0 ? Math.abs(res.flux) / (Math.abs(P.q1) * nC / ES.EPS0 || 1) : Math.abs(res.flux - res.ideal) / Math.abs(res.ideal);
     const rel3 = res.ideal3 === 0 ? Math.abs(res.f3) / (Math.abs(P.q1) * nC / ES.EPS0 || 1) : Math.abs(res.f3 - res.ideal3) / Math.abs(res.ideal3);
-    api.readouts([['Flux Φ (2D)', res.flux.toExponential(3) + ' V'], ['λ_enc / ε₀', res.ideal.toExponential(3) + ' V'], [res.ideal === 0 ? '|Φ| (should be ≈ 0)' : 'Difference', fmtE(rel, 1), rel < 0.005 ? 'ok' : 'warn'],
+    api.readouts([['Flux Φ (2D)', fv(res.flux)], ['λ_enc / ε₀', fv(res.ideal)], [res.ideal === 0 ? '|Φ| (should be ≈ 0)' : 'Difference', fmtE(rel, 1), rel < 0.005 ? 'ok' : 'warn'],
       ['Charges inside', String(res.nEnc)], ['3D sphere: Φ vs Q/ε₀', fmtE(rel3, 1), rel3 < 0.005 ? 'ok' : 'warn']]);
   }
   // dragging charges or the surface
