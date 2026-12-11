@@ -194,3 +194,28 @@ textarea.nbin{font:15px/1.5 var(--sans);resize:vertical}
 .dbar{flex:1;height:6px;background:#1A1F27;border-radius:3px;overflow:hidden;margin:0 8px}.dbar i{display:block;height:100%;background:#4ADE80}
 .dapod{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:start;margin-bottom:12px}.dapod img{width:100%;border-radius:8px}
 @media (max-width:600px){.dapod{grid-template-columns:1fr}}
+/* CR-06 colour themes. Pictures (stages, card pictures, graphs, game boards) keep dark backgrounds in every theme. */
+:root[data-theme=midnight]{--bg:#0B1426;--s1:#111D33;--s2:#1A2944;--line:#253553;--tx:#E6ECF5;--mu:#97A5BC;--dim:#6B7A94}
+:root[data-theme=midnight] #nav{background:rgba(11,20,38,.94)}
+:root[data-theme=light]{--bg:#F3F4F6;--s1:#FFFFFF;--s2:#E8EBF0;--line:#D9DEE5;--tx:#14171C;--mu:#525B68;--dim:#7A8390;--blue:#1C63C4;--amber:#9A5800;--green:#15803D;--red:#C62828}
+:root[data-theme=light] #nav{background:rgba(255,255,255,.95)}
+:root[data-theme=light] .btn:not(.g){color:#FFFFFF}
+:root[data-theme=light] .panel,:root[data-theme=light] .card,:root[data-theme=light] .ro,:root[data-theme=light] details.fold{box-shadow:0 1px 2px rgba(20,23,28,.06),0 0 0 1px #E3E7EC}
+:root[data-theme=light] canvas{background:#0B0D10;border-radius:8px}
+:root[data-theme=light] .overlay{background:rgba(20,23,28,.55)}
+:root[data-theme=light] .banner{background:rgba(154,88,0,.08)}
+/* colours fixed in the code: darker, readable versions on a light page (not inside the dark pictures) */
+:root[data-theme=light] [style*="color:#FFB454"]:not(.stage *),:root[data-theme=light] [style*="color: #FFB454"]:not(.stage *){color:#9A5800!important}
+:root[data-theme=light] [style*="color:#4ADE80"]:not(.stage *){color:#15803D!important}
+:root[data-theme=light] [style*="color:#FF7A7A"]:not(.stage *),:root[data-theme=light] [style*="color:#F87171"]:not(.stage *){color:#C62828!important}
+:root[data-theme=light] [style*="#1D2229"]{border-color:var(--line)!important}
+:root:is([data-theme=light],[data-theme=midnight]) .drow,:root:is([data-theme=light],[data-theme=midnight]) .calcrow,:root:is([data-theme=light],[data-theme=midnight]) .nbt td,:root:is([data-theme=light],[data-theme=midnight]) .nbt th{border-color:var(--line)}
+:root:is([data-theme=light],[data-theme=midnight]) .nbin{background:var(--s1);border-color:var(--line);color:var(--tx)}
+:root:is([data-theme=light],[data-theme=midnight]) .fuel,:root:is([data-theme=light],[data-theme=midnight]) .dbar{background:var(--s2)}
+:root[data-theme=light] .nbt th{color:var(--mu)} :root[data-theme=light] .nbt tr.muted td{color:var(--dim)} :root[data-theme=light] .nbleg{color:var(--mu)}
+:root[data-theme=light] .bad{color:#C62828} :root[data-theme=light] .dnote-sign{color:#9A5800}
+:root[data-theme=light] .guide .gtry{background:rgba(154,88,0,.07);border-left-color:#C77700}
+:root[data-theme=light] input[type=range]{accent-color:#1C63C4}
+:root[data-theme=light] .stage,:root[data-theme=light] .card .thumb{--bg:#0A0B0D;--s1:#101215;--s2:#1C2027;--line:#2A303A;--tx:#E8EAED;--mu:#8B93A0;--dim:#5D6470;--blue:#5AA9FF;--amber:#FFB454;--green:#4ADE80;--red:#F87171;color:#E8EAED}
+:root[data-theme=midnight] .stage{--s2:#1C2027;--mu:#8B93A0}
+.brand{color:var(--tx)} :root[data-theme=light] .brand svg rect{stroke:#1C63C4} :root[data-theme=light] .brand svg text:first-of-type{fill:#1C63C4}

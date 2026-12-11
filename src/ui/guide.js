@@ -1,6 +1,7 @@
 // CR-05 · ⓘ "What is this page?" button on every screen, the card it opens, and showing each card once automatically.
 import { GUIDE, guideKey } from '../data/guide.js';
-import { esc } from './util.js';
+import { esc, toast } from './util.js';
+import { THEMES, getTheme, nextTheme } from './theme.js';
 
 const SEEN = 'klab.guideSeen';
 const seen = () => { try { return JSON.parse(localStorage.getItem(SEEN) || '{}'); } catch (e) { return {}; } };
@@ -25,6 +26,8 @@ export function openGuide(key) {
   document.body.appendChild(o); open = o; o.querySelector('button[data-x]').focus();
 }
 
+function paint(tb) { const t = THEMES.find(x => x.id === getTheme()); if (tb.dataset.t === t.id) return; tb.dataset.t = t.id; tb.textContent = t.icon; tb.title = 'Colours: ' + t.name + ' (tap to change)'; tb.setAttribute('aria-label', 'Colour theme: ' + t.name + '. Tap to change.'); }
+
 /** Keeps an ⓘ button in each screen's header and shows a screen's card the first time it is visited. */
 export function installGuide(main) {
   let lastKey = null, timer = 0;
@@ -36,6 +39,10 @@ export function installGuide(main) {
     let b = wrap.querySelector('.gbtn');
     if (!b) { b = document.createElement('button'); b.className = 'btn g sm gbtn'; b.setAttribute('aria-label', 'What is this page?'); b.title = 'What is this page?'; b.textContent = 'ⓘ'; wrap.prepend(b); }
     b.onclick = () => openGuide(guideKey(location.hash));
+    let tb = wrap.querySelector('.tbtn'); const onSky = /^#\/?sky/.test(location.hash);
+    if (!tb && !onSky) { tb = document.createElement('button'); tb.className = 'btn g sm gbtn tbtn'; wrap.prepend(tb);
+      tb.onclick = () => { const n = nextTheme(); paint(tb); toast('Colours: ' + n.name); }; }
+    if (tb) paint(tb);
     if (key !== lastKey) {
       lastKey = key; clearTimeout(timer);
       if (key !== 'start' && GUIDE[key] && !seen()[key]) timer = setTimeout(() => { if (guideKey(location.hash) === key && !document.querySelector('.overlay')) openGuide(key); }, 700);

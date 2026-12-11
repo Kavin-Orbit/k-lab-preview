@@ -3,6 +3,7 @@ import { $, esc, toast } from './ui/util.js';
 import * as store from './store.js';
 import { captureAll } from './ui/capture.js';
 import { installGuide, resetSeen } from './ui/guide.js';
+import { THEMES, getTheme, setTheme, applyTheme } from './ui/theme.js';
 import { START } from './data/guide.js';
 export const VERSION = '2.0.0-m5';
 
@@ -11,7 +12,7 @@ const NAV = [['home', 'HOME', '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="non
   ['play', 'PLAY', '<path d="M4 15a8 8 0 0 1 16 0M12 15l4-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/>'],
   ['study', 'STUDY', '<path d="M5 5h14M5 5l7 7-7 7h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'],
   ['sky', 'SKY', '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>']];
-const LOGO = '<svg viewBox="0 0 100 100" width="40" height="40"><rect x="3" y="3" width="94" height="94" rx="14" fill="none" stroke="#5AA9FF" stroke-width="5"/><text x="14" y="27" font-family="PlexMono" font-size="15" fill="#5AA9FF">16</text><text x="50" y="74" font-family="Plex" font-weight="600" font-size="52" fill="#E8EAED" text-anchor="middle">K</text></svg>';
+const LOGO = '<svg viewBox="0 0 100 100" width="40" height="40"><rect x="3" y="3" width="94" height="94" rx="14" fill="none" stroke="#5AA9FF" stroke-width="5"/><text x="14" y="27" font-family="PlexMono" font-size="15" fill="#5AA9FF">16</text><text x="50" y="74" font-family="Plex" font-weight="600" font-size="52" fill="currentColor" text-anchor="middle">K</text></svg>';
 
 const SIMS = [
   { id: 'kepler', code: 'SIM-01 · PHY111', name: 'Kepler orbits', meta: 'Verlet · T²/a³ = 4π²/μ', live: true },
@@ -82,11 +83,13 @@ const VIEWS = {
       <div class="panel"><div class="t" style="font-weight:500">Stored only on this device</div><p class="small muted">No account, no tracking, no sharing. ${n} saved experiment${n === 1 ? '' : 's'}. Persistent storage: ${persisted ? '<span style="color:var(--green)">granted</span>' : 'not granted by this browser (install K-Lab to the home screen and keep backups)'}.</p></div>
       <div class="panel"><div style="font-weight:500">Backup and restore</div><p class="small muted">Download one file with everything. Restore it on this or another device (phone ↔ laptop). Restoring replaces the data on this device.</p>
         <div class="row"><button class="btn" id="bk">Download backup</button><label class="btn g">Restore from file<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
+      <div class="panel"><div style="font-weight:500">Colours</div><p class="small muted">Pictures, graphs, game boards and the Sky screen always stay dark (bright screens spoil night vision).</p><div class="row" style="gap:6px;flex-wrap:wrap" id="themes">${THEMES.map(t => `<button class="btn ${t.id === getTheme() ? '' : 'g'}" data-theme="${t.id}">${t.icon} ${t.name}</button>`).join('')}</div></div>
       <div class="panel"><div style="font-weight:500">Help</div><p class="small muted">Every screen has an ⓘ button that explains it. Each explanation also opens by itself the first time you visit a screen.</p><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn g" href="#/start">Tour of the whole app</a><button class="btn g" id="bGuides">Show page explanations again</button></div></div>
       <div class="panel"><label class="row" style="min-height:44px;justify-content:space-between"><span>Reduce motion</span><input type="checkbox" id="rm" ${localStorage.getItem('klab.rm') === '1' ? 'checked' : ''}></label>
         <div class="row" style="min-height:44px;justify-content:space-between"><span>Offline copy</span><b id="offst" class="small" style="color:var(--mu)">checking…</b></div>
         <label class="row" style="min-height:44px;justify-content:space-between"><span>Show performance meter (frames per second)</span><input type="checkbox" id="fpsT" ${localStorage.getItem('klab.fps') === '1' ? 'checked' : ''}></label></div>
       <div class="panel small muted">K-Lab ${VERSION} · Milestone ${VERSION.split("-m")[1] || ""} preview</div></div>`;
+    root.querySelectorAll('#themes [data-theme]').forEach(b => b.onclick = () => { setTheme(b.dataset.theme); root.querySelectorAll('#themes [data-theme]').forEach(x => x.classList.toggle('g', x !== b)); });
     $('#bGuides', root).onclick = () => { resetSeen(); toast('Each screen will explain itself again on your next visit'); };
     $('#bk', root).onclick = async () => { const b = await store.exportBackup(VERSION), blob = new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = u; a.download = `k-lab-backup-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); localStorage.setItem('klab.lastBackup', Date.now()); toast('Backup downloaded'); };
@@ -115,7 +118,7 @@ async function placeLabel(p) {
   return null;
 }
 async function route() {
-  const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/'); const main = $('#main');
+  const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/'); const main = $('#main'); applyTheme(parts[0] === 'sky');
   placeLabel(parts).then(l => { if (l) import('./dashboard.js').then(D => D.remember(location.hash, l)); });
   if (unmount) { try { unmount(); } catch (e) { } unmount = null; }
   const sec = parts[0] === 'settings' || parts[0] === 'start' ? 'home' : parts[0];
