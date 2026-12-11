@@ -1,0 +1,50 @@
+[
+ {
+  "module": "AI tutor",
+  "name": "Same input gives identical text (deterministic)",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "AI tutor",
+  "name": "Socratic mode forbids giving the final answer",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "AI tutor",
+  "name": "Every mode has its own rule text",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "AI tutor",
+  "name": "Course, topic and all context lines included",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "AI tutor",
+  "name": "Unicode and maths symbols preserved exactly",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "AI tutor",
+  "name": "Empty question handled with a prompt to ask",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "AI tutor",
+  "name": "No personal data beyond what is shown (no name, no device data)",
+  "pass": true,
+  "value": ""
+ },
+ {
+  "module": "AI tutor",
+  "name": "Long request (>6,000 encoded chars) still builds intact for copy fallback",
+  "pass": true,
+  "value": ""
+ }
+]

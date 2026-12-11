@@ -49,12 +49,14 @@ const VIEWS = {
       <div class="panel"><div class="t" style="font-weight:500">Stored only on this device</div><p class="small muted">No account, no tracking, no sharing. ${n} saved experiment${n === 1 ? '' : 's'}. Persistent storage: ${persisted ? '<span style="color:var(--green)">granted</span>' : 'not granted by this browser (install K-Lab to the home screen and keep backups)'}.</p></div>
       <div class="panel"><div style="font-weight:500">Backup and restore</div><p class="small muted">Download one file with everything. Restore it on this or another device (phone ↔ laptop). Restoring replaces the data on this device.</p>
         <div class="row"><button class="btn" id="bk">Download backup</button><label class="btn g">Restore from file<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
-      <div class="panel"><label class="row" style="min-height:44px;justify-content:space-between"><span>Reduce motion</span><input type="checkbox" id="rm" ${localStorage.getItem('klab.rm') === '1' ? 'checked' : ''}></label></div>
+      <div class="panel"><label class="row" style="min-height:44px;justify-content:space-between"><span>Reduce motion</span><input type="checkbox" id="rm" ${localStorage.getItem('klab.rm') === '1' ? 'checked' : ''}></label>
+        <label class="row" style="min-height:44px;justify-content:space-between"><span>Show performance meter (frames per second)</span><input type="checkbox" id="fpsT" ${localStorage.getItem('klab.fps') === '1' ? 'checked' : ''}></label></div>
       <div class="panel small muted">K-Lab ${VERSION} · Milestone 1 preview</div></div>`;
     $('#bk', root).onclick = async () => { const b = await store.exportBackup(VERSION), blob = new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = u; a.download = `k-lab-backup-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); localStorage.setItem('klab.lastBackup', Date.now()); toast('Backup downloaded'); };
     $('#rs', root).onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader();
       r.onload = async () => { try { const c = await store.restoreBackup(JSON.parse(r.result)); toast(`Restored: ${c.experiments} experiments, ${c.notes} notes`); route(); } catch (err) { toast(err.message || 'Could not read that file'); } }; r.readAsText(f); };
+    $('#fpsT', root).onchange = e => { localStorage.setItem('klab.fps', e.target.checked ? '1' : '0'); fpsMeter(e.target.checked); };
     $('#rm', root).onchange = e => { localStorage.setItem('klab.rm', e.target.checked ? '1' : '0'); document.documentElement.classList.toggle('reduced', e.target.checked); };
   }
 };
@@ -79,6 +81,18 @@ async function route() {
 document.getElementById('nav').innerHTML = `<div class="brand">${LOGO}</div>` + NAV.map(([k, l, svg]) => `<a href="#/${k}" data-k="${k}"><svg viewBox="0 0 24 24">${svg}</svg>${l}</a>`).join('');
 if (localStorage.getItem('klab.rm') === '1') document.documentElement.classList.add('reduced');
 window.addEventListener('hashchange', route); route();
+// Performance meter (spec 3.1 acceptance): average and minimum frames per second over the last 10 seconds.
+let fpsRaf = 0;
+function fpsMeter(on) {
+  cancelAnimationFrame(fpsRaf); let el = document.getElementById('fps'); if (!on) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'fps'; el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:8px;z-index:80;background:rgba(16,18,21,.9);border-radius:8px;padding:6px 9px;font:500 11.5px PlexMono,monospace;color:#E8EAED;pointer-events:none'; document.body.appendChild(el); }
+  let last = performance.now(), secs = [], count = 0, secStart = last;
+  const tick = t => { count++; if (t - secStart >= 1000) { secs.push(count * 1000 / (t - secStart)); if (secs.length > 10) secs.shift(); count = 0; secStart = t;
+      const avg = secs.reduce((x, y) => x + y, 0) / secs.length, mn = Math.min(...secs); el.innerHTML = `${avg.toFixed(0)} fps avg · ${mn.toFixed(0)} min <span style="color:#8B93A0">(10 s)</span>`; el.style.color = mn >= 45 ? '#4ADE80' : mn >= 30 ? '#FFB454' : '#F87171'; }
+    fpsRaf = requestAnimationFrame(tick); };
+  fpsRaf = requestAnimationFrame(tick);
+}
+if (localStorage.getItem('klab.fps') === '1') fpsMeter(true);
 store.requestPersistence();
 const lb = +localStorage.getItem('klab.lastBackup') || 0;
 if (lb && Date.now() - lb > 14 * 864e5) setTimeout(() => toast('It has been 14 days since your last backup. Settings → Download backup.', 5000), 1500);

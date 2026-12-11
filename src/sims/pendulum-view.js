@@ -4,6 +4,7 @@ import { derivs, energy, bob2 } from '../engine/pendulum.js';
 import { $, tex, expandEq, fitCanvas, fmtE, toast, ICON } from '../ui/util.js';
 import { plot } from '../ui/plot.js';
 import * as store from '../store.js';
+import { openTutor } from '../ui/tutor-sheet.js';
 
 const DT = 0.001;
 const DEFAULTS = { th1: 120, th2: -10, m1: 1, m2: 1, l1: 1, l2: 1, g: 9.81, twin: true, dth: 0.001, speed: 1 };
@@ -12,7 +13,7 @@ const LAG = String.raw`\mathcal{L}=\tfrac12(m_1+m_2)l_1^2\dot\theta_1^2+\tfrac12
 export function mount(root, saved) {
   const P = { ...DEFAULTS, ...(saved || {}) };
   root.innerHTML = `
-  <div class="top"><div><div class="code">SIM-02 · Deterministic chaos</div><h1 class="h1">Double pendulum</h1></div></div>
+  <div class="top"><div><div class="code">SIM-02 · Deterministic chaos</div><h1 class="h1">Double pendulum</h1></div><button class="btn g sm" id="bTutor">Ask tutor</button></div>
   <div class="ws">
     <div class="stage" id="stage"><canvas id="cv"></canvas>
       <div class="hud"><span id="hudL"></span><span id="hudR">t = 0.00 s</span></div>
@@ -108,6 +109,7 @@ export function mount(root, saved) {
     try { await store.put('experiments', { id: 'dp-' + Date.now(), sim: 'pendulum', createdAt: Date.now(), params: { ...P }, result: { t: S.t, maxdE: S.maxdE, tdiv: S.tdiv } }); toast('Experiment saved'); }
     catch (e) { toast('Could not save: ' + e.message); }
   };
+  $('#bTutor', root).onclick = () => openTutor({ course: 'PHY111 Introductory Mechanics and Relativity', topic: 'the double pendulum and deterministic chaos', context: () => [['Start angles', `θ1 = ${P.th1}°, θ2 = ${P.th2}° (from the downward vertical, released from rest)`], ['Masses', `m1 = ${P.m1} kg, m2 = ${P.m2} kg`], ['Rod lengths', `l1 = ${P.l1} m, l2 = ${P.l2} m`], ['g', P.g + ' m/s²'], ['Integrator', 'RK4, dt = 1 ms'], ['Twin run', P.twin ? `second pendulum offset by 0.001 rad; trajectories diverged at t = ${S.tdiv ? S.tdiv.toFixed(2) + ' s' : '(not yet)'}` : 'off']] });
   readouts();
   return () => { cancelAnimationFrame(raf); fit.stop(); };
 }
