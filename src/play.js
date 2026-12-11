@@ -42,7 +42,7 @@ function level(root, L, P) {
       <div class="stage" id="ssStage" style="aspect-ratio:auto;height:min(72vh,620px)"><canvas id="cv" style="width:100%;height:100%"></canvas>
         <div class="hud"><span id="hudL"></span><span id="hudR"></span></div></div>
       <div class="side grid">
-        <div class="panel"><div class="code" style="margin-bottom:4px">MISSION</div><div>${esc(L.brief)}</div>${prev ? `<div class="small muted" style="margin-top:6px">Your best: <span style="color:#FFB454">${starStr(prev.stars)}</span> ${(prev.dv * KMS).toFixed(2)} km/s</div>` : ''}</div>
+        <div class="panel"><div class="code" style="margin-bottom:4px">MISSION</div><div>${esc(L.brief)}</div><div class="small muted" style="margin-top:6px">Stars are for saving fuel: ★★★ if you use no more than 10% above the computer’s best.</div>${prev ? `<div class="small muted" style="margin-top:6px">Your best: <span style="color:#FFB454">${starStr(prev.stars)}</span> ${(prev.dv * KMS).toFixed(2)} km/s</div>` : ''}</div>
         <div class="panel">
           ${L.waitMax ? ctrl('wait', 'Wait before launch', 0, Math.round(L.waitMax * DAYS), 1) : ''}
           ${ctrl('angle', 'Direction', -180, 180, STEP.angle)}

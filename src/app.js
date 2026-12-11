@@ -15,22 +15,22 @@ const NAV = [['home', 'HOME', '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="non
 const LOGO = '<svg viewBox="0 0 100 100" width="40" height="40"><rect x="3" y="3" width="94" height="94" rx="14" fill="none" stroke="#5AA9FF" stroke-width="5"/><text x="14" y="27" font-family="PlexMono" font-size="15" fill="#5AA9FF">16</text><text x="50" y="74" font-family="Plex" font-weight="600" font-size="52" fill="currentColor" text-anchor="middle">K</text></svg>';
 
 const SIMS = [
-  { id: 'kepler', code: 'SIM-01 · PHY111', name: 'Kepler orbits', meta: 'Verlet · T²/a³ = 4π²/μ', live: true },
-  { id: 'pendulum', code: 'SIM-02 · CHAOS', name: 'Double pendulum', meta: 'RK4 · phase space · twins', live: true },
-  { id: 'gauss', code: 'SIM-03 · PHY112', name: 'Field lines & Gauss', meta: 'Live flux · 2D and 3D check', live: true },
-  { id: 'spacetime', code: 'SIM-04 · PHY111', name: 'Spacetime & Lorentz', meta: 'Minkowski · simultaneity · muon', live: true },
-  { id: 'projectile', code: 'SIM-05 · PHY111', name: 'Theory vs Reality', meta: 'Air drag · best angle', live: true },
-  { id: 'slit', code: 'SIM-06 · PHY212', name: 'Double slit', meta: 'Fraunhofer · envelope', live: true, adv: true }];
+  { id: 'kepler', code: 'PHY111', name: 'Kepler orbits', meta: 'Launch a planet and test Kepler’s three laws', live: true },
+  { id: 'pendulum', code: 'CHAOS', name: 'Double pendulum', meta: 'See how a tiny change grows into chaos', live: true },
+  { id: 'gauss', code: 'PHY112', name: 'Field lines & Gauss', meta: 'Move charges and watch Gauss’s law hold', live: true },
+  { id: 'spacetime', code: 'PHY111', name: 'Spacetime & Lorentz', meta: 'Moving clocks, time dilation and the muon puzzle', live: true },
+  { id: 'projectile', code: 'PHY111', name: 'Theory vs Reality', meta: 'How air drag changes a ball’s flight', live: true },
+  { id: 'slit', code: 'PHY212', name: 'Double slit', meta: 'Light makes bright and dark fringes', live: true, adv: true }];
 const QUANTUM = [
-  { id: 'box', code: 'SIM-07 · PHY310', adv: true, name: 'Particle in a box', meta: 'Exact states · superposition', live: true },
-  { id: 'tunnel', code: 'SIM-08 · PHY310', adv: true, name: 'Quantum tunnelling', meta: 'Crank–Nicolson · background', live: true }];
+  { id: 'box', code: 'PHY310', adv: true, name: 'Particle in a box', meta: 'Why a trapped electron has fixed energies', live: true },
+  { id: 'tunnel', code: 'PHY310', adv: true, name: 'Quantum tunnelling', meta: 'A wave that passes through a wall', live: true }];
 const COMPUTE = [
-  { id: 'methods', code: 'SIM-09 · COMPUTATIONAL', name: 'Numerical methods compared', meta: 'Euler · Verlet · RK4', live: true },
-  { id: 'montecarlo', code: 'SIM-10 · COMPUTATIONAL', name: 'Monte Carlo', meta: 'π estimate · random walk', live: true },
-  { id: 'fourier', code: 'SIM-11 · COMPUTATIONAL', name: 'Fourier series', meta: 'Harmonics · spectrum · Gibbs', live: true }];
+  { id: 'methods', code: 'COMPUTATIONAL', name: 'Numerical methods compared', meta: 'Which way of computing motion stays accurate', live: true },
+  { id: 'montecarlo', code: 'COMPUTATIONAL', name: 'Monte Carlo', meta: 'Estimate π with random numbers', live: true },
+  { id: 'fourier', code: 'COMPUTATIONAL', name: 'Fourier series', meta: 'Build any wave from sine waves', live: true }];
 const EXPER = [
-  { id: 'fitlab', code: 'EXP-01 · PHY121/122', name: 'Data & curve fitting', meta: 'Table · weighted fits · χ² · theory', live: true },
-  { id: 'uncert', code: 'EXP-02 · PHY121/122', name: 'Uncertainty calculator', meta: 'Propagation · Monte Carlo · sig. figs', live: true }];
+  { id: 'fitlab', code: 'PHY121/122 LAB', name: 'Data & curve fitting', meta: 'Fit a line or curve to your lab readings', live: true },
+  { id: 'uncert', code: 'PHY121/122 LAB', name: 'Uncertainty calculator', meta: 'Work out the error in a calculated result', live: true }];
 const MODS = { fitlab: () => import('./sims/fitlab-view.js'), uncert: () => import('./sims/uncert-view.js'), methods: () => import('./sims/methods-view.js'), montecarlo: () => import('./sims/montecarlo-view.js'), fourier: () => import('./sims/fourier-view.js'), kepler: () => import('./sims/kepler-view.js'), pendulum: () => import('./sims/pendulum-view.js'), gauss: () => import('./sims/gauss-view.js'), spacetime: () => import('./sims/spacetime-view.js'),
   projectile: () => import('./sims/projectile-view.js'), slit: () => import('./sims/slit-view.js'), box: () => import('./sims/box-view.js'), tunnel: () => import('./sims/tunnel-view.js') };
 const SIMNAME = Object.fromEntries([...SIMS, ...QUANTUM, ...COMPUTE, ...EXPER].map(s => [s.id, s.name]));
@@ -52,6 +52,9 @@ function thumb(id) {
   if (id === 'uncert') return S(`${[...Array(30)].map((_, k) => { const z = (k - 14.5) / 5, hh = 80 * Math.exp(-z * z / 2); return `<rect x="${45 + k * 5}" y="${100 - hh}" width="4" height="${hh}" fill="rgba(90,169,255,.6)"/>`; }).join('')}<text x="120" y="22" text-anchor="middle" font-family="PlexMono" font-size="13" fill="#E8EAED">9.81 ± 0.08</text>`);
   return S(`<text x="120" y="64" text-anchor="middle" font-family="PlexMono" font-size="11" fill="#5D6470">IN DEVELOPMENT</text>`);
 }
+const XICON = Object.fromEntries([...NAV.map(([k, l, svg]) => [k, `<svg viewBox="0 0 24 24">${svg}</svg>`]),
+  ['book', '<svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z M8 17h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'],
+  ['start', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>']]);
 const simCard = s => `<a class="card" ${s.live ? `href="#/lab/${s.id}"` : 'aria-disabled="true" style="opacity:.55;pointer-events:none"'}><div class="code">${s.code}${s.adv ? ' <span class="badge adv">ADVANCED EXPLORATION</span>' : ''}</div><div class="thumb">${thumb(s.id)}</div><div class="t">${s.name}</div><div class="m">${s.meta}</div></a>`;
 
 const VIEWS = {
@@ -61,9 +64,13 @@ const VIEWS = {
       <div class="cards">${START.areas.map(([h, t, d]) => `<a class="card" href="${h}"><div class="t">${esc(t)}</div><div class="m" style="white-space:normal">${esc(d)}</div></a>`).join('')}</div>
       <div class="h2">GOOD TO KNOW</div><div class="panel" style="max-width:760px"><ul class="startlist">${START.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
       <div class="row" style="margin-top:14px"><a class="btn" href="#/">Go to Home</a></div>`; },
-  home: async root => { const D = await import('./dashboard.js'); D.render(root, { VERSION, SIMNAME, cardsHTML: `<div class="h2">SIMULATION LAB</div><div class="cards">${SIMS.slice(0, 4).map(simCard).join('')}</div>
-      <div class="h2">QUANTUM WORLD</div><div class="cards">${QUANTUM.map(simCard).join('')}</div>
-      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/start"><div class="t">Start here</div><div class="m">A one-page tour of K-Lab</div></a><a class="card" href="#/sky"><div class="t">Tonight’s sky</div><div class="m">Planets, Moon, stars · ISS passes</div></a><a class="card" href="#/notebook"><div class="t">Lab Notebook</div><div class="m">Notes, Compare, Export, Insights</div></a><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a><a class="card" href="#/play/slingshot"><div class="t">Slingshot</div><div class="m">Gravity-assist missions · 10 levels</div></a><a class="card" href="#/play/photon"><div class="t">Photon</div><div class="m">Light puzzles · 15 levels</div></a></div>` }); },
+  home: async root => { const D = await import('./dashboard.js'); D.render(root, { VERSION, SIMNAME, cardsHTML: `<div class="h2">EXPLORE</div><div class="explore">${[
+      ['#/lab', 'lab', 'Lab', '13 simulations · orbits, chaos, fields, light, quantum, lab tools'],
+      ['#/study', 'study', 'Study', '5 courses · 170 problems · 70 formulas · maths tools'],
+      ['#/play', 'play', 'Play', 'Slingshot and Photon · 25 levels'],
+      ['#/sky', 'sky', 'Sky', 'Tonight’s sky · planets · ISS passes'],
+      ['#/notebook', 'book', 'Notebook', 'Notes · saved experiments · Compare · Insights'],
+      ['#/start', 'start', 'Start here', 'A one-page tour of K-Lab']].map(([h, ic, t, m]) => `<a class="xtile" href="${h}"><span class="xic">${XICON[ic]}</span><span><span class="t">${t}</span><span class="m">${m}</span></span></a>`).join('')}</div>` }); },
   lab: async root => { root.innerHTML = `<div class="top"><div><div class="code">PHYSICS LAB</div><h1 class="h1">Simulations</h1></div></div>
       <p class="lead">Every simulation runs a stated mathematical model with live accuracy checks. Open the model card on any simulation to see the equations, method and tests.</p>
       <a class="panel row" href="#/notebook" style="text-decoration:none;color:inherit;justify-content:space-between;margin-bottom:8px"><div><div class="code">LAB NOTEBOOK</div><div style="font:500 17px var(--sans)">Notes with maths, a calculator, Compare, Export and Insights</div></div><span class="btn g sm">Open</span></a>

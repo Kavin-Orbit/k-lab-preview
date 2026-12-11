@@ -6,7 +6,7 @@
 @font-face{font-family:PlexMono;src:url(../vendor/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 
 :root{
-  --bg:#0A0B0D; --s1:#101215; --s2:#15181D; --line:#1D2229; --tx:#E8EAED; --mu:#8B93A0; --dim:#5D6470;
+  --bg:#0A0B0D; --s1:#101215; --s2:#15181D; --line:#1D2229; --tx:#E8EAED; --mu:#9DA5B1; --dim:#6E7683;
   --blue:#5AA9FF; --amber:#FFB454; --green:#4ADE80; --red:#F87171;
   --mono:PlexMono,ui-monospace,Menlo,monospace; --sans:Plex,-apple-system,"Segoe UI",Roboto,sans-serif;
   --r:12px; --sb:env(safe-area-inset-bottom,0px); --st:env(safe-area-inset-top,0px);
@@ -25,7 +25,7 @@ a{color:var(--blue)}
 #shell{display:grid;min-height:100%;grid-template-columns:1fr;grid-template-rows:1fr auto}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;background:rgba(12,13,16,.94);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 4px calc(8px + var(--sb))}
-#nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--dim);font:500 10.5px var(--mono);letter-spacing:1px;min-height:44px;justify-content:center}
+#nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--mu);font:500 11px var(--mono);letter-spacing:1px;min-height:44px;justify-content:center}
 #nav a.on{color:var(--blue)} #nav svg{width:22px;height:22px}
 #main{padding:calc(var(--st) + 14px) 16px calc(92px + var(--sb));max-width:1400px;width:100%;margin:0 auto}
 .brand{display:none}
@@ -39,7 +39,7 @@ a{color:var(--blue)}
 }
 
 /* ---------- type ---------- */
-.code{font:500 11px var(--mono);letter-spacing:1.4px;color:var(--mu)}
+.code{font:500 12px var(--mono);letter-spacing:1.2px;color:var(--mu)}
 .h1{font:500 28px/1.2 var(--sans);letter-spacing:-.3px;margin:4px 0 0}
 .h2{font:500 13px var(--mono);letter-spacing:1.3px;color:var(--mu);margin:26px 2px 10px}
 .lead{color:var(--mu);font-size:15px;max-width:64ch}
@@ -54,7 +54,7 @@ a{color:var(--blue)}
 .card{background:var(--s1);border-radius:var(--r);padding:14px;text-decoration:none;color:inherit;display:block;transition:transform .35s var(--ease-spring),background .2s}
 .card:hover{background:var(--s2)} .card:active{transform:scale(.985)}
 .card .thumb{height:118px;border-radius:8px;margin:8px 0 10px;background:#0C0E11;overflow:hidden}
-.card .t{font:500 16px var(--sans)} .card .m{font:400 12px var(--mono);color:var(--mu);margin-top:3px}
+.card .t{font:500 16px var(--sans)} .card .m{font:400 13.5px/1.4 var(--sans);color:var(--mu);margin-top:4px}
 .badge{display:inline-block;font:500 10.5px var(--mono);letter-spacing:1px;padding:3px 7px;border-radius:5px;background:var(--s2);color:var(--mu)}
 .badge.adv{color:var(--amber);background:rgba(255,180,84,.1)} .badge.ok{color:var(--green);background:rgba(74,222,128,.1)}
 .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;font:500 14.5px var(--sans);background:var(--blue);color:#06121F}
@@ -72,7 +72,7 @@ a{color:var(--blue)}
 .iconbtn svg{width:20px;height:20px}
 .readouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .ro{background:var(--s1);border-radius:10px;padding:10px 12px}
-.ro .k{font:500 11px var(--mono);color:var(--mu)} .ro .v{font:500 18px var(--mono);font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ro .k{font:500 12px var(--mono);color:var(--mu)} .ro .v{font:500 18px var(--mono);font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ro.ok .v{color:var(--green)} .ro.warn .v{color:var(--amber)}
 .ctrl{margin:10px 0 14px}
 .ctrl .lab{display:flex;justify-content:space-between;font:500 12.5px var(--mono);color:var(--mu)} .ctrl .lab b{color:var(--tx);font-weight:500}
@@ -195,9 +195,9 @@ textarea.nbin{font:15px/1.5 var(--sans);resize:vertical}
 .dapod{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:start;margin-bottom:12px}.dapod img{width:100%;border-radius:8px}
 @media (max-width:600px){.dapod{grid-template-columns:1fr}}
 /* CR-06 colour themes. Pictures (stages, card pictures, graphs, game boards) keep dark backgrounds in every theme. */
-:root[data-theme=midnight]{--bg:#0B1426;--s1:#111D33;--s2:#1A2944;--line:#253553;--tx:#E6ECF5;--mu:#97A5BC;--dim:#6B7A94}
+:root[data-theme=midnight]{--bg:#0B1426;--s1:#111D33;--s2:#1A2944;--line:#253553;--tx:#E6ECF5;--mu:#A3B0C5;--dim:#7686A0}
 :root[data-theme=midnight] #nav{background:rgba(11,20,38,.94)}
-:root[data-theme=light]{--bg:#F3F4F6;--s1:#FFFFFF;--s2:#E8EBF0;--line:#D9DEE5;--tx:#14171C;--mu:#525B68;--dim:#7A8390;--blue:#1C63C4;--amber:#9A5800;--green:#15803D;--red:#C62828}
+:root[data-theme=light]{--bg:#F3F4F6;--s1:#FFFFFF;--s2:#E8EBF0;--line:#D9DEE5;--tx:#14171C;--mu:#4E5764;--dim:#646D79;--blue:#1C63C4;--amber:#9A5800;--green:#15803D;--red:#C62828}
 :root[data-theme=light] #nav{background:rgba(255,255,255,.95)}
 :root[data-theme=light] .btn:not(.g){color:#FFFFFF}
 :root[data-theme=light] .panel,:root[data-theme=light] .card,:root[data-theme=light] .ro,:root[data-theme=light] details.fold{box-shadow:0 1px 2px rgba(20,23,28,.06),0 0 0 1px #E3E7EC}
@@ -224,3 +224,28 @@ body.sky-dark{--bg:#0A0B0D;--s1:#101215;--s2:#15181D;--line:#1D2229;--tx:#E8EAED
 body.sky-dark #nav{background:rgba(12,13,16,.94)}
 body.sky-dark .panel,body.sky-dark .ro,body.sky-dark details.fold{box-shadow:none}
 body.sky-dark canvas{background:transparent}
+/* A1: on phones held upright, the picture stays pinned at the top while the controls scroll underneath it */
+@media (max-width:899px) and (orientation:portrait){
+  .ws .stage{position:sticky;top:var(--st);z-index:6;height:44vh!important;box-shadow:0 10px 18px rgba(0,0,0,.45)}
+  #ssStage{height:min(calc(100vw - 32px),46vh)!important}
+  #phStage{height:auto!important}
+  #skyStage{position:relative!important;height:calc(100vw - 16px)!important;box-shadow:none}
+}
+/* A2: a long equation row scrolls sideways instead of being cut off */
+.eqrow,.eqrow .eq{min-width:0;max-width:100%}
+.eqrow .eq{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+/* A3–A5 header buttons, labels and the first-visit banner */
+.topbtns .bl,.iconbtn .bl{display:none}
+@media (min-width:700px){.topbtns .bl{display:inline;margin-left:6px;font-size:13px}.topbtns .gbtn{padding-left:12px;padding-right:12px;min-width:auto}}
+@media (min-width:900px){.iconbtn.withlbl{width:auto;padding:0 12px;gap:6px}.iconbtn.withlbl .bl{display:inline;font:500 12.5px var(--sans)}}
+.gbanner{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:8px 10px 8px 12px;margin:-4px 0 14px}
+.gbanner .gbi{color:var(--blue);font-size:18px}.gbanner .gbt{flex:1;font-size:13.5px;line-height:1.45;color:var(--mu)}.gbanner .gbt b{color:var(--tx)}
+.gbanner .gbb{display:flex;gap:6px;flex-shrink:0}
+@media (max-width:560px){.gbanner{flex-wrap:wrap}.gbanner .gbb{width:100%;justify-content:flex-end}}
+@media (max-width:560px){.top{flex-wrap:wrap;row-gap:10px}.top>div:first-child{flex:1 1 auto;min-width:0}.topbtns{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}}
+/* A7 Explore tiles on Home */
+.explore{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.xtile{display:flex;align-items:center;gap:14px;background:var(--s1);border-radius:var(--r);padding:16px;text-decoration:none;color:inherit;min-height:76px;transition:background .2s}
+.xtile:hover{background:var(--s2)} .xtile .xic{width:40px;height:40px;border-radius:10px;background:var(--s2);display:flex;align-items:center;justify-content:center;color:var(--blue);flex-shrink:0}
+.xtile .xic svg{width:22px;height:22px} .xtile .t{display:block;font:500 17px var(--sans)} .xtile .m{display:block;font-size:13px;color:var(--mu);margin-top:2px;line-height:1.35}
+:root[data-theme=light] .xtile{box-shadow:0 1px 2px rgba(20,23,28,.06),0 0 0 1px #E3E7EC}

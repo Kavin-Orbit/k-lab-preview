@@ -5,6 +5,7 @@ import { $, tex, expandEq, fitCanvas, fmtE, toast, ICON } from '../ui/util.js';
 import { plot } from '../ui/plot.js';
 import * as store from '../store.js';
 import { openTutor } from '../ui/tutor-sheet.js';
+import { captureAll } from '../ui/capture.js';
 
 const { AU, YEAR, MU_SUN } = CONST;
 const DEFAULTS = { M: 1, r0: 0.76, v0: 40.71, phi: 0, speed: 1, areas: true };
@@ -16,7 +17,7 @@ export function mount(root, saved) {
   <div class="ws">
     <div class="stage" id="stage"><canvas id="cv"></canvas>
       <div class="hud"><span id="hudL">Equal areas in equal times</span><span id="hudR">t = 0.000 yr</span></div>
-      <div class="ctl"><button class="iconbtn" id="bSave" aria-label="Save experiment">${ICON.save}</button><button class="iconbtn" id="bReset" aria-label="Reset">${ICON.reset}</button><button class="iconbtn" id="bPlay" aria-label="Play or pause">${ICON.pause}</button></div></div>
+      <div class="ctl"><button class="iconbtn" id="bSave" aria-label="Save experiment">${ICON.save}</button><button class="iconbtn" id="bCmp" aria-label="Compare what is on screen now with a saved experiment">${ICON.compare}</button><button class="iconbtn" id="bReset" aria-label="Reset">${ICON.reset}</button><button class="iconbtn" id="bPlay" aria-label="Play or pause">${ICON.pause}</button></div></div>
     <div class="side grid">
       <div class="readouts" id="ro"></div>
       <details class="fold desk-open" open><summary>PARAMETERS</summary><div class="body" id="ctrls"></div></details>
@@ -142,6 +143,10 @@ export function mount(root, saved) {
     try { await store.put('experiments', { id: 'kep-' + Date.now(), sim: 'kepler', createdAt: Date.now(), params: { ...P },
       result: { a_AU: S.el.a / AU, e: S.el.e, T_yr: S.T / YEAR, maxdE: S.maxdE } }); toast('Experiment saved'); }
     catch (e) { toast('Could not save: ' + e.message); }
+  };
+  $('#bCmp', root).onclick = () => {
+    try { sessionStorage.setItem('klab.live', JSON.stringify({ id: 'live', sim: 'kepler', createdAt: Date.now(), params: { ...P }, result: S.bound ? { a_AU: S.el.a / AU, e: S.el.e, T_yr: S.T / YEAR, maxdE: S.maxdE } : { maxdE: S.maxdE }, ...captureAll(root) })); location.hash = '#/notebook/compare/live'; }
+    catch (e) { toast('Could not take a snapshot: ' + e.message); }
   };
   $('#bTutor', root).onclick = () => openTutor({ course: 'PHY111 Introductory Mechanics and Relativity', topic: 'Kepler orbits and gravitation', context: () => S.bound ? [['Central mass', P.M.toFixed(2) + ' solar masses'], ['Semi-major axis a', (S.el.a / AU).toFixed(4) + ' AU'], ['Eccentricity e', S.el.e.toFixed(4)], ['Period T', (S.T / YEAR).toFixed(4) + ' yr'], ['Perihelion', (S.el.a * (1 - S.el.e) / AU).toFixed(4) + ' AU'], ['Aphelion', (S.el.a * (1 + S.el.e) / AU).toFixed(4) + ' AU'], ['Current speed', (Math.hypot(S.v[0], S.v[1]) / 1000).toFixed(2) + ' km/s'], ['Integrator', 'velocity Verlet, dt = T/20000']] : [['Central mass', P.M.toFixed(2) + ' solar masses'], ['Orbit', 'unbound (escape), e = ' + S.el.e.toFixed(4)], ['Launch speed', P.v0 + ' km/s at ' + P.r0 + ' AU']] });
   readouts();

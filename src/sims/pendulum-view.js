@@ -5,6 +5,7 @@ import { $, tex, expandEq, fitCanvas, fmtE, toast, ICON } from '../ui/util.js';
 import { plot } from '../ui/plot.js';
 import * as store from '../store.js';
 import { openTutor } from '../ui/tutor-sheet.js';
+import { captureAll } from '../ui/capture.js';
 
 const DT = 0.001;
 const DEFAULTS = { th1: 120, th2: -10, m1: 1, m2: 1, l1: 1, l2: 1, g: 9.81, twin: true, dth: 0.001, speed: 1 };
@@ -17,7 +18,7 @@ export function mount(root, saved) {
   <div class="ws">
     <div class="stage" id="stage"><canvas id="cv"></canvas>
       <div class="hud"><span id="hudL"></span><span id="hudR">t = 0.00 s</span></div>
-      <div class="ctl"><button class="iconbtn" id="bSave" aria-label="Save experiment">${ICON.save}</button><button class="iconbtn" id="bReset" aria-label="Reset">${ICON.reset}</button><button class="iconbtn" id="bPlay" aria-label="Play or pause">${ICON.pause}</button></div></div>
+      <div class="ctl"><button class="iconbtn" id="bSave" aria-label="Save experiment">${ICON.save}</button><button class="iconbtn" id="bCmp" aria-label="Compare what is on screen now with a saved experiment">${ICON.compare}</button><button class="iconbtn" id="bReset" aria-label="Reset">${ICON.reset}</button><button class="iconbtn" id="bPlay" aria-label="Play or pause">${ICON.pause}</button></div></div>
     <div class="side grid">
       <div class="readouts" id="ro"></div>
       <details class="fold desk-open" open><summary>PARAMETERS</summary><div class="body" id="ctrls"></div></details>
@@ -109,6 +110,10 @@ export function mount(root, saved) {
   $('#bSave', root).onclick = async () => {
     try { await store.put('experiments', { id: 'dp-' + Date.now(), sim: 'pendulum', createdAt: Date.now(), params: { ...P }, result: { t: S.t, maxdE: S.maxdE, tdiv: S.tdiv } }); toast('Experiment saved'); }
     catch (e) { toast('Could not save: ' + e.message); }
+  };
+  $('#bCmp', root).onclick = () => {
+    try { sessionStorage.setItem('klab.live', JSON.stringify({ id: 'live', sim: 'pendulum', createdAt: Date.now(), params: { ...P }, result: { t: S.t, maxdE: S.maxdE, tdiv: S.tdiv }, ...captureAll(root) })); location.hash = '#/notebook/compare/live'; }
+    catch (e) { toast('Could not take a snapshot: ' + e.message); }
   };
   $('#bTutor', root).onclick = () => openTutor({ course: 'PHY111 Introductory Mechanics and Relativity', topic: 'the double pendulum and deterministic chaos', context: () => [['Start angles', `θ1 = ${P.th1}°, θ2 = ${P.th2}° (from the downward vertical, released from rest)`], ['Masses', `m1 = ${P.m1} kg, m2 = ${P.m2} kg`], ['Rod lengths', `l1 = ${P.l1} m, l2 = ${P.l2} m`], ['g', P.g + ' m/s²'], ['Integrator', 'RK4, dt = 1 ms'], ['Twin run', P.twin ? `second pendulum offset by 0.001 rad; trajectories diverged at t = ${S.tdiv ? S.tdiv.toFixed(2) + ' s' : '(not yet)'}` : 'off']] });
   readouts();

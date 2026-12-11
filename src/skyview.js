@@ -25,7 +25,7 @@ export function mount(root) {
         <div class="ctrl"><div class="lab"><span>Time</span><b id="tLab"></b></div><input type="range" id="tSlide" min="-12" max="36" step="0.25" value="0"></div>
         <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn g sm" id="bNow">Now</button><button class="btn g sm" data-site="Ahmedabad">Ahmedabad</button><button class="btn g sm" data-site="Mumbai">Mumbai</button><button class="btn g sm" id="bGeo">Use my location</button></div>
         <label class="row small" style="min-height:44px;margin-top:6px"><input type="checkbox" id="cLines" checked> Constellation lines and names</label>
-        <label class="row small" style="min-height:40px"><input type="checkbox" id="cRefr" checked> Include atmospheric refraction</label></div></details></div>
+        <label class="row small" style="min-height:40px"><input type="checkbox" id="cRefr" checked> Include atmospheric refraction</label><div class="small muted" style="margin:-2px 0 4px 28px">The air bends starlight slightly, lifting objects near the horizon by up to about half a degree, so you see them a little higher than they really are.</div></div></details></div>
     <div class="graphs grid" style="grid-column:1/-1">
       <div class="panel"><div class="code" style="margin-bottom:8px">TONIGHT’S OBSERVING LIST</div><div id="tonight"></div></div>
       <div class="panel"><div class="code" style="margin-bottom:8px">ISS — VISIBLE PASSES, NEXT 5 DAYS</div><div id="issList"></div></div>
