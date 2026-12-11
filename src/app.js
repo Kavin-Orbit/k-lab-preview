@@ -81,16 +81,33 @@ async function route() {
 document.getElementById('nav').innerHTML = `<div class="brand">${LOGO}</div>` + NAV.map(([k, l, svg]) => `<a href="#/${k}" data-k="${k}"><svg viewBox="0 0 24 24">${svg}</svg>${l}</a>`).join('');
 if (localStorage.getItem('klab.rm') === '1') document.documentElement.classList.add('reduced');
 window.addEventListener('hashchange', route); route();
-// Performance meter (spec 3.1 acceptance): average and minimum frames per second over the last 10 seconds.
+// Performance meter (spec 3.1 acceptance). Runs a 30-second test per screen, excludes time when the page is hidden or
+// unfocused (browsers pause drawing then), and reports average fps, lowest 1-second fps and the longest frame gap.
 let fpsRaf = 0;
 function fpsMeter(on) {
   cancelAnimationFrame(fpsRaf); let el = document.getElementById('fps'); if (!on) { if (el) el.remove(); return; }
-  if (!el) { el = document.createElement('div'); el.id = 'fps'; el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:8px;z-index:80;background:rgba(16,18,21,.9);border-radius:8px;padding:6px 9px;font:500 11.5px PlexMono,monospace;color:#E8EAED;pointer-events:none'; document.body.appendChild(el); }
-  let last = performance.now(), secs = [], count = 0, secStart = last;
-  const tick = t => { count++; if (t - secStart >= 1000) { secs.push(count * 1000 / (t - secStart)); if (secs.length > 10) secs.shift(); count = 0; secStart = t;
-      const avg = secs.reduce((x, y) => x + y, 0) / secs.length, mn = Math.min(...secs); el.innerHTML = `${avg.toFixed(0)} fps avg · ${mn.toFixed(0)} min <span style="color:#8B93A0">(10 s)</span>`; el.style.color = mn >= 45 ? '#4ADE80' : mn >= 30 ? '#FFB454' : '#F87171'; }
-    fpsRaf = requestAnimationFrame(tick); };
-  fpsRaf = requestAnimationFrame(tick);
+  if (!el) { el = document.createElement('div'); el.id = 'fps'; el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:8px;z-index:80;background:rgba(16,18,21,.94);border-radius:8px;padding:6px 9px;font:500 11.5px PlexMono,monospace;color:#E8EAED;pointer-events:none;text-align:right;line-height:1.5'; document.body.appendChild(el); }
+  const DUR = 30000; let secs = [], frames = 0, secStart = 0, prev = 0, gap = 0, active = 0, done = false, paused = false;
+  const pause = () => { paused = true; prev = 0; secStart = 0; frames = 0; };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  window.addEventListener('blur', pause); window.addEventListener('focus', () => { paused = false; });
+  window.addEventListener('hashchange', () => { secs = []; gap = 0; active = 0; done = false; pause(); paused = !document.hasFocus(); });
+  const show = () => {
+    if (!secs.length) { el.textContent = paused ? 'Performance test paused (page not in focus)' : 'Measuring…'; el.style.color = '#8B93A0'; return; }
+    const avg = secs.reduce((x, y) => x + y, 0) / secs.length, mn = Math.min(...secs);
+    el.innerHTML = `${done ? 'TEST COMPLETE · ' : ''}${avg.toFixed(0)} fps avg · ${mn.toFixed(0)} min<br><span style="color:#8B93A0">longest frame ${gap.toFixed(0)} ms · ${(active / 1000).toFixed(0)}/30 s</span>`;
+    el.style.color = mn >= 45 ? '#4ADE80' : mn >= 30 ? '#FFB454' : '#F87171';
+  };
+  const tick = t => {
+    if (!done && !paused && document.hasFocus() && !document.hidden) {
+      if (prev) { const d = t - prev; if (d < 1000) { gap = Math.max(gap, d); active += d; } }   // gaps ≥ 1 s mean the browser suspended drawing
+      prev = t; if (!secStart) secStart = t; frames++;
+      if (t - secStart >= 1000) { secs.push(frames * 1000 / (t - secStart)); frames = 0; secStart = t; show(); }
+      if (active >= DUR) { done = true; show(); }
+    } else if (!done) { prev = 0; secStart = 0; frames = 0; show(); }
+    fpsRaf = requestAnimationFrame(tick);
+  };
+  show(); fpsRaf = requestAnimationFrame(tick);
 }
 if (localStorage.getItem('klab.fps') === '1') fpsMeter(true);
 store.requestPersistence();
