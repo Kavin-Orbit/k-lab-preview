@@ -29,21 +29,27 @@ export function mount(root, saved) {
   }
   let firstFrame = true;
   const { ctx, fit } = api;
+  // Points accumulate on a fixed off-screen layer (unit square → 900 px) that is redrawn into the canvas every frame,
+  // so the picture always fits the current canvas size and never sits under the captions.
+  const layer = document.createElement('canvas'); layer.width = layer.height = 900; const lc = layer.getContext('2d');
   function stepPi() {
-    const N = Math.pow(10, P.lmax); if (st.n >= N) return;
-    const batch = Math.min(N - st.n, Math.max(200, Math.ceil(st.n * 0.04))), { w, h, dpr } = fit.get(), S = Math.min(w, h) - 40, ox = (w - S) / 2, oy = (h - S) / 2;
-    if (w < 80 || h < 80) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (firstFrame) { ctx.clearRect(0, 0, w, h); ctx.strokeStyle = '#8B93A0'; ctx.strokeRect(ox, oy, S, S); ctx.beginPath(); ctx.arc(ox, oy + S, S, -Math.PI / 2, 0); ctx.stroke(); firstFrame = false; }
-    const drawN = st.n < 60000;
-    for (let i = 0; i < batch; i++) { const x = st.rng.float(), y = st.rng.float(), inn = x * x + y * y < 1; if (inn) st.inside++;
-      if (drawN && i % Math.max(1, Math.floor(batch / 3000)) === 0) { ctx.fillStyle = inn ? 'rgba(90,169,255,.8)' : 'rgba(255,180,84,.8)'; ctx.fillRect(ox + x * S, oy + (1 - y) * S, 1.6, 1.6); } }
-    st.n += batch; st.est = 4 * st.inside / st.n; st.hist.push([Math.log10(st.n), Math.log10(Math.abs(st.est - Math.PI) + 1e-12)]);
+    const N = Math.pow(10, P.lmax);
+    if (firstFrame) { lc.clearRect(0, 0, 900, 900); firstFrame = false; }
+    if (st.n < N) {
+      const batch = Math.min(N - st.n, Math.max(200, Math.ceil(st.n * 0.04))), keep = Math.max(1, Math.floor(batch / 3000));
+      for (let i = 0; i < batch; i++) { const x = st.rng.float(), y = st.rng.float(), inn = x * x + y * y < 1; if (inn) st.inside++;
+        if (st.n < 200000 && i % keep === 0) { lc.fillStyle = inn ? 'rgba(90,169,255,.85)' : 'rgba(255,180,84,.85)'; lc.fillRect(x * 900, (1 - y) * 900, 2.4, 2.4); } }
+      st.n += batch; st.est = 4 * st.inside / st.n; st.hist.push([Math.log10(st.n), Math.log10(Math.abs(st.est - Math.PI) + 1e-12)]);
+    }
+    const { w, h, dpr } = fit.get(); if (w < 80 || h < 80) return;
+    const top = 40, bot = 60, S = Math.max(10, Math.min(w - 32, h - top - bot)), ox = (w - S) / 2, oy = top + (h - top - bot - S) / 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); ctx.imageSmoothingEnabled = true; ctx.drawImage(layer, ox, oy, S, S);
+    ctx.strokeStyle = '#8B93A0'; ctx.lineWidth = 1; ctx.strokeRect(ox, oy, S, S); ctx.beginPath(); ctx.arc(ox, oy + S, S, -Math.PI / 2, 0); ctx.stroke();
   }
   function stepWalk() {
     if (st.s >= 1000) return; const { w, h, dpr } = fit.get(); if (w < 80) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
     for (let k = 0; k < 4; k++) { let sum = 0; for (let i = 0; i < P.walkers; i++) { const r = st.rng() >>> 30; if (r === 0) st.x[i]++; else if (r === 1) st.x[i]--; else if (r === 2) st.y[i]++; else st.y[i]--; sum += st.x[i] ** 2 + st.y[i] ** 2; } st.s++; st.msd.push(sum / P.walkers); }
-    const sc = Math.min(w, h) / (2 * 3.2 * Math.sqrt(Math.max(st.s, 25))); ctx.fillStyle = 'rgba(90,169,255,.65)';
+    const sc = Math.min(w, h - 50) / (2 * 3.2 * Math.sqrt(Math.max(st.s, 25))); ctx.fillStyle = 'rgba(90,169,255,.65)';
     for (let i = 0; i < P.walkers; i++) ctx.fillRect(w / 2 + st.x[i] * sc - 1, h / 2 - st.y[i] * sc - 1, 2.2, 2.2);
     ctx.setLineDash([5, 5]); ctx.strokeStyle = '#FFB454'; ctx.beginPath(); ctx.arc(w / 2, h / 2, Math.sqrt(st.s) * sc, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
   }
@@ -52,7 +58,7 @@ export function mount(root, saved) {
     if (ts - lastUI < 200) return; lastUI = ts;
     if (P.mode === 'pi') {
       const err = st.est - Math.PI, sig = st.n ? piSigma(st.n) : 0, within = Math.abs(err) <= 1.96 * sig;
-      api.setHUD('Blue: inside the quarter circle · Amber: outside', `N = ${st.n.toLocaleString()}`);
+      api.setHUD('Blue: inside the circle · Amber: outside', `N = ${st.n.toLocaleString('en-IN')}`);
       api.readouts([['Estimate of π', st.n ? st.est.toFixed(6) : '—'], ['Error', st.n ? err.toExponential(2) : '—'], ['Expected σ (1/√N)', st.n ? sig.toExponential(2) : '—'], ['Within ±1.96σ?', st.n ? (within ? 'yes' : 'no (happens 5% of the time)') : '—', st.n ? (within ? 'ok' : 'warn') : ''], ['Seed', `#${P.seed}`]]);
       const xs = st.hist.map(r => r[0]); plot(api.g1, [{ x: xs, y: st.hist.map(r => r[1]), color: '#5AA9FF', dots: true }, { x: xs, y: xs.map(l => Math.log10(piSigma(Math.pow(10, l)))), color: '#FFB454' }], { title: 'Error |estimate − π| vs N (log–log). Amber: expected σ ∝ 1/√N', xlabel: 'log₁₀ N', yfmt: v => '10^' + v.toFixed(1) });
     } else {

@@ -76,12 +76,14 @@ const VIEWS = {
       <div class="panel"><div style="font-weight:500">Backup and restore</div><p class="small muted">Download one file with everything. Restore it on this or another device (phone ↔ laptop). Restoring replaces the data on this device.</p>
         <div class="row"><button class="btn" id="bk">Download backup</button><label class="btn g">Restore from file<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
       <div class="panel"><label class="row" style="min-height:44px;justify-content:space-between"><span>Reduce motion</span><input type="checkbox" id="rm" ${localStorage.getItem('klab.rm') === '1' ? 'checked' : ''}></label>
+        <div class="row" style="min-height:44px;justify-content:space-between"><span>Offline copy</span><b id="offst" class="small" style="color:var(--mu)">checking…</b></div>
         <label class="row" style="min-height:44px;justify-content:space-between"><span>Show performance meter (frames per second)</span><input type="checkbox" id="fpsT" ${localStorage.getItem('klab.fps') === '1' ? 'checked' : ''}></label></div>
       <div class="panel small muted">K-Lab ${VERSION} · Milestone 1 preview</div></div>`;
     $('#bk', root).onclick = async () => { const b = await store.exportBackup(VERSION), blob = new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = u; a.download = `k-lab-backup-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); localStorage.setItem('klab.lastBackup', Date.now()); toast('Backup downloaded'); };
     $('#rs', root).onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader();
       r.onload = async () => { try { const c = await store.restoreBackup(JSON.parse(r.result)); toast(`Restored: ${c.experiments} experiments, ${c.notes} notes`); route(); } catch (err) { toast(err.message || 'Could not read that file'); } }; r.readAsText(f); };
+    offlineStatus($('#offst', root));
     $('#fpsT', root).onchange = e => { localStorage.setItem('klab.fps', e.target.checked ? '1' : '0'); fpsMeter(e.target.checked); };
     $('#rm', root).onchange = e => { localStorage.setItem('klab.rm', e.target.checked ? '1' : '0'); document.documentElement.classList.toggle('reduced', e.target.checked); };
   }
@@ -109,11 +111,20 @@ document.getElementById('nav').innerHTML = `<div class="brand">${LOGO}</div>` + 
 if (localStorage.getItem('klab.rm') === '1') document.documentElement.classList.add('reduced');
 window.addEventListener('hashchange', route); route();
 // Performance meter (spec 3.1 acceptance). Runs a 30-second test per screen, excludes time when the page is hidden or
+// Shows whether this page is controlled by the offline worker and how many files are stored.
+function offlineStatus(el) {
+  if (!el) return; const sw = navigator.serviceWorker;
+  if (!sw) { el.textContent = 'not supported in this browser'; return; }
+  if (!sw.controller) { el.textContent = 'not ready yet — reload the app once while online'; el.style.color = 'var(--amber)'; return; }
+  const h = ev => { if (ev.data && ev.data.type === 'status') { sw.removeEventListener('message', h); const ok = ev.data.files >= ev.data.expected;
+    el.textContent = ok ? `ready · ${ev.data.files} files stored` : `downloading · ${ev.data.files} of ${ev.data.expected} files`; el.style.color = ok ? 'var(--green)' : 'var(--amber)'; } };
+  sw.addEventListener('message', h); sw.controller.postMessage('status');
+}
 // unfocused (browsers pause drawing then), and reports average fps, lowest 1-second fps and the longest frame gap.
 let fpsRaf = 0;
 function fpsMeter(on) {
   cancelAnimationFrame(fpsRaf); let el = document.getElementById('fps'); if (!on) { if (el) el.remove(); return; }
-  if (!el) { el = document.createElement('div'); el.id = 'fps'; el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:8px;z-index:80;background:rgba(16,18,21,.94);border-radius:8px;padding:6px 9px;font:500 11.5px PlexMono,monospace;color:#E8EAED;pointer-events:none;text-align:right;line-height:1.5'; document.body.appendChild(el); }
+  if (!el) { el = document.createElement('div'); el.id = 'fps'; el.className = 'fpsm'; document.body.appendChild(el); }
   const DUR = 30000; let secs = [], frames = 0, secStart = 0, prev = 0, gap = 0, active = 0, done = false, paused = false;
   const pause = () => { paused = true; prev = 0; secStart = 0; frames = 0; };
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
@@ -122,7 +133,8 @@ function fpsMeter(on) {
   const show = () => {
     if (!secs.length) { el.textContent = paused ? 'Performance test paused (page not in focus)' : 'Measuring…'; el.style.color = '#8B93A0'; return; }
     const avg = secs.reduce((x, y) => x + y, 0) / secs.length, mn = Math.min(...secs);
-    el.innerHTML = `${done ? 'TEST COMPLETE · ' : ''}${avg.toFixed(0)} fps avg · ${mn.toFixed(0)} min<br><span style="color:#8B93A0">longest frame ${gap.toFixed(0)} ms · ${(active / 1000).toFixed(0)}/30 s</span>`;
+    el.innerHTML = `<button aria-label="Turn off performance meter" title="Turn off">×</button>${done ? 'TEST COMPLETE · ' : ''}${avg.toFixed(0)} fps avg · ${mn.toFixed(0)} min<br><span style="color:#8B93A0">longest frame ${gap.toFixed(0)} ms · ${(active / 1000).toFixed(0)}/30 s</span>`;
+    el.firstChild.onclick = () => { localStorage.setItem('klab.fps', '0'); fpsMeter(false); const t = document.getElementById('fpsT'); if (t) t.checked = false; };
     el.style.color = mn >= 45 ? '#4ADE80' : mn >= 30 ? '#FFB454' : '#F87171';
   };
   const tick = t => {
@@ -140,6 +152,6 @@ if (localStorage.getItem('klab.fps') === '1') fpsMeter(true);
 store.requestPersistence();
 const lb = +localStorage.getItem('klab.lastBackup') || 0;
 if (lb && Date.now() - lb > 14 * 864e5) setTimeout(() => toast('It has been 14 days since your last backup. Settings → Download backup.', 5000), 1500);
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => { });
 const off = () => { let b = document.getElementById('offl'); if (!navigator.onLine) { if (!b) { b = document.createElement('div'); b.id = 'offl'; b.className = 'banner'; b.textContent = 'Offline: simulations work normally. ISS updates and the AI tutor need internet.'; document.getElementById('main').prepend(b); } } else if (b) b.remove(); };
 window.addEventListener('online', off); window.addEventListener('offline', off);

@@ -127,3 +127,6 @@ details.fold>.body{padding:0 16px 16px}
 .res{font:500 15px var(--mono)} .res b{color:var(--blue);font-weight:500} .bar{height:8px;border-radius:4px;background:var(--blue)}
 .note{border-left:3px solid var(--amber);padding:6px 10px;color:var(--mu);font-size:13.5px}
 .cst .katex{font-size:1em}
+.fpsm{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:80;background:rgba(16,18,21,.94);border:1px solid #2A3039;border-radius:8px;padding:6px 9px 6px 34px;font:500 11.5px PlexMono,monospace;color:#E8EAED;line-height:1.5}
+.fpsm button{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:6px;background:#1D2229;color:#E8EAED;font-size:16px;cursor:pointer}
+@media (min-width:1024px){.fpsm{left:auto;right:12px;bottom:12px}}
