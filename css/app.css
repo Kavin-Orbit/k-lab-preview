@@ -160,3 +160,18 @@ textarea.nbin{font:15px/1.5 var(--sans);resize:vertical}
 .fcard table{display:block;overflow-x:auto;max-width:100%}
 .fcard .eq{min-width:0;flex:1 1 0}.grid>.fcard{min-width:0}
 #main{min-width:0;max-width:100%}
+/* Sky: the controls panel must not float over the observing list and ISS cards below the map */
+.skyws .side{position:static!important}
+.skyws .stage{grid-row:auto!important}
+@media (min-width:1024px){.skyws{grid-template-areas:"stage side" "graphs graphs"}.skyws .graphs{grid-area:graphs}}
+/* CR-05 page explanations */
+.topbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.gbtn{min-width:44px;font-size:17px;line-height:1;padding-left:0;padding-right:0}
+.overlay.guide .box{max-width:560px;max-height:86vh;overflow-y:auto}
+.guide .gt{font:500 22px var(--sans);margin:2px 0 8px}
+.guide .gw{margin:0 0 6px;line-height:1.5}
+.guide .gh{margin:14px 0 4px}
+.guide ul,.startlist{margin:0;padding-left:20px;line-height:1.5}
+.guide li,.startlist li{margin:4px 0}
+.guide .gtry{margin-top:14px;padding:10px 12px;border-left:3px solid #FFB454;background:rgba(255,180,84,.07);border-radius:6px;line-height:1.5}
+.topbtns{flex-wrap:nowrap;flex-shrink:0}

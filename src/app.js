@@ -2,6 +2,8 @@
 import { $, esc, toast } from './ui/util.js';
 import * as store from './store.js';
 import { captureAll } from './ui/capture.js';
+import { installGuide, resetSeen } from './ui/guide.js';
+import { START } from './data/guide.js';
 export const VERSION = '2.0.0-m4';
 
 const NAV = [['home', 'HOME', '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
@@ -52,12 +54,18 @@ function thumb(id) {
 const simCard = s => `<a class="card" ${s.live ? `href="#/lab/${s.id}"` : 'aria-disabled="true" style="opacity:.55;pointer-events:none"'}><div class="code">${s.code}${s.adv ? ' <span class="badge adv">ADVANCED EXPLORATION</span>' : ''}</div><div class="thumb">${thumb(s.id)}</div><div class="t">${s.name}</div><div class="m">${s.meta}</div></a>`;
 
 const VIEWS = {
+  start: root => { try { localStorage.setItem('klab.started', '1'); } catch (e) { }
+    root.innerHTML = `<div class="top"><div><div class="code">START HERE · A ONE-PAGE TOUR</div><h1 class="h1">Welcome to K-Lab</h1></div></div>
+      <p class="lead" style="max-width:760px">${esc(START.hello)}</p>
+      <div class="cards">${START.areas.map(([h, t, d]) => `<a class="card" href="${h}"><div class="t">${esc(t)}</div><div class="m" style="white-space:normal">${esc(d)}</div></a>`).join('')}</div>
+      <div class="h2">GOOD TO KNOW</div><div class="panel" style="max-width:760px"><ul class="startlist">${START.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="row" style="margin-top:14px"><a class="btn" href="#/">Go to Home</a></div>`; },
   home: root => { const h = new Date().getHours(), g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
     root.innerHTML = `<div class="top"><div><div class="code">${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()} · K-LAB ${VERSION}</div><h1 class="h1">${g}, Kavin</h1></div><a href="#/settings" class="btn g sm" aria-label="Settings">Settings</a></div>
       <div class="banner">Milestone 4 preview: Tonight’s sky with ISS passes is under Sky; the Formula Explorer is in Study; the Lab Notebook (notes, Compare, Export, Insights) is reached from Lab or the card below.</div>
       <div class="h2">SIMULATION LAB</div><div class="cards">${SIMS.slice(0, 4).map(simCard).join('')}</div>
       <div class="h2">QUANTUM WORLD</div><div class="cards">${QUANTUM.map(simCard).join('')}</div>
-      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/sky"><div class="t">Tonight’s sky</div><div class="m">Planets, Moon, stars · ISS passes</div></a><a class="card" href="#/notebook"><div class="t">Lab Notebook</div><div class="m">Notes, Compare, Export, Insights</div></a><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a>${['Slingshot & Photon · M5'].map(t => `<div class="card" style="opacity:.55"><div class="t">${t.split(' · ')[0]}</div><div class="m">Arrives in ${t.split(' · ')[1]}</div></div>`).join('')}</div>`; },
+      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/start"><div class="t">Start here</div><div class="m">A one-page tour of K-Lab</div></a><a class="card" href="#/sky"><div class="t">Tonight’s sky</div><div class="m">Planets, Moon, stars · ISS passes</div></a><a class="card" href="#/notebook"><div class="t">Lab Notebook</div><div class="m">Notes, Compare, Export, Insights</div></a><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a>${['Slingshot & Photon · M5'].map(t => `<div class="card" style="opacity:.55"><div class="t">${t.split(' · ')[0]}</div><div class="m">Arrives in ${t.split(' · ')[1]}</div></div>`).join('')}</div>`; },
   lab: async root => { root.innerHTML = `<div class="top"><div><div class="code">PHYSICS LAB</div><h1 class="h1">Simulations</h1></div></div>
       <p class="lead">Every simulation runs a stated mathematical model with live accuracy checks. Open the model card on any simulation to see the equations, method and tests.</p>
       <a class="panel row" href="#/notebook" style="text-decoration:none;color:inherit;justify-content:space-between;margin-bottom:8px"><div><div class="code">LAB NOTEBOOK</div><div style="font:500 17px var(--sans)">Notes with maths, a calculator, Compare, Export and Insights</div></div><span class="btn g sm">Open</span></a>
@@ -77,10 +85,12 @@ const VIEWS = {
       <div class="panel"><div class="t" style="font-weight:500">Stored only on this device</div><p class="small muted">No account, no tracking, no sharing. ${n} saved experiment${n === 1 ? '' : 's'}. Persistent storage: ${persisted ? '<span style="color:var(--green)">granted</span>' : 'not granted by this browser (install K-Lab to the home screen and keep backups)'}.</p></div>
       <div class="panel"><div style="font-weight:500">Backup and restore</div><p class="small muted">Download one file with everything. Restore it on this or another device (phone ↔ laptop). Restoring replaces the data on this device.</p>
         <div class="row"><button class="btn" id="bk">Download backup</button><label class="btn g">Restore from file<input type="file" id="rs" accept="application/json,.json" hidden></label></div></div>
+      <div class="panel"><div style="font-weight:500">Help</div><p class="small muted">Every screen has an ⓘ button that explains it. Each explanation also opens by itself the first time you visit a screen.</p><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn g" href="#/start">Tour of the whole app</a><button class="btn g" id="bGuides">Show page explanations again</button></div></div>
       <div class="panel"><label class="row" style="min-height:44px;justify-content:space-between"><span>Reduce motion</span><input type="checkbox" id="rm" ${localStorage.getItem('klab.rm') === '1' ? 'checked' : ''}></label>
         <div class="row" style="min-height:44px;justify-content:space-between"><span>Offline copy</span><b id="offst" class="small" style="color:var(--mu)">checking…</b></div>
         <label class="row" style="min-height:44px;justify-content:space-between"><span>Show performance meter (frames per second)</span><input type="checkbox" id="fpsT" ${localStorage.getItem('klab.fps') === '1' ? 'checked' : ''}></label></div>
       <div class="panel small muted">K-Lab ${VERSION} · Milestone ${VERSION.split("-m")[1] || ""} preview</div></div>`;
+    $('#bGuides', root).onclick = () => { resetSeen(); toast('Each screen will explain itself again on your next visit'); };
     $('#bk', root).onclick = async () => { const b = await store.exportBackup(VERSION), blob = new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = u; a.download = `k-lab-backup-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); localStorage.setItem('klab.lastBackup', Date.now()); toast('Backup downloaded'); };
     $('#rs', root).onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader();
@@ -99,7 +109,7 @@ store.setBeforeSave(item => (item.graphs ? {} : captureAll()));
 async function route() {
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/'); const main = $('#main');
   if (unmount) { try { unmount(); } catch (e) { } unmount = null; }
-  const sec = parts[0] === 'settings' ? 'home' : parts[0];
+  const sec = parts[0] === 'settings' || parts[0] === 'start' ? 'home' : parts[0];
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === sec));
   window.scrollTo(0, 0);
   if (parts[0] === 'sky') { const m = await import('./skyview.js'); unmount = m.mount(main); visit('sky'); return; }
@@ -116,6 +126,8 @@ async function route() {
 
 document.getElementById('nav').innerHTML = `<div class="brand">${LOGO}</div>` + NAV.map(([k, l, svg]) => `<a href="#/${k}" data-k="${k}"><svg viewBox="0 0 24 24">${svg}</svg>${l}</a>`).join('');
 if (localStorage.getItem('klab.rm') === '1') document.documentElement.classList.add('reduced');
+installGuide(document.getElementById('main'));
+try { if (!localStorage.getItem('klab.started') && !location.hash.replace(/^#\/?/, '')) location.hash = '#/start'; } catch (e) { }
 window.addEventListener('hashchange', route); route();
 // Performance meter (spec 3.1 acceptance). Runs a 30-second test per screen, excludes time when the page is hidden or
 // Shows whether this page is controlled by the offline worker and how many files are stored.

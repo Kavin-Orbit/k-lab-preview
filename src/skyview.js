@@ -18,7 +18,7 @@ export function mount(root) {
   let site = loadSite(), offsetH = 0, sat = null, tleText = '', stopped = false, hover = null;
   root.innerHTML = `<div class="top"><div><div class="code">SKY · <span id="locName"></span></div><h1 class="h1" id="skyTitle">Tonight’s sky</h1></div><button class="btn g sm" id="bTutor">Ask tutor</button></div>
   <div id="ageNote"></div>
-  <div class="ws"><div class="stage" id="skyStage" style="aspect-ratio:auto;height:min(78vh,640px)"><canvas id="sky" style="width:100%;height:100%"></canvas><div class="hud"><span id="hudL"></span><span id="hudR"></span></div></div>
+  <div class="ws skyws"><div class="stage" id="skyStage" style="aspect-ratio:auto;height:min(78vh,640px)"><canvas id="sky" style="width:100%;height:100%"></canvas><div class="hud"><span id="hudL"></span><span id="hudR"></span></div></div>
     <div class="side grid"><div class="readouts" id="ro"></div>
       <details class="fold desk-open" open><summary>TIME AND PLACE</summary><div class="body">
         <div class="ctrl"><div class="lab"><span>Time</span><b id="tLab"></b></div><input type="range" id="tSlide" min="-12" max="36" step="0.25" value="0"></div>
@@ -70,14 +70,14 @@ export function mount(root) {
     objects = [];
     for (const s of STARS) { const [az, alt] = hz(s[0], s[1]); if (alt < 0) continue; const [x, y] = proj(az, alt), r = Math.max(0.6, 3.1 - 0.55 * s[2]);
       ctx.globalAlpha = starAlpha * Math.min(1, 1.2 - s[2] / 6); ctx.fillStyle = starColor(s[3]); ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
-      if (s[4] && s[2] < (R < 220 ? 0.5 : 1.6) && starAlpha > 0.4) { ctx.font = '10px PlexSans, sans-serif'; ctx.fillStyle = 'rgba(232,234,237,.75)'; ctx.textAlign = 'left'; ctx.fillText(s[4], x + r + 3, y + 3); }
+      if (s[4] && s[2] < (R < 220 ? 0.5 : 1.6) && starAlpha > 0.4) { ctx.font = '10px PlexSans, sans-serif'; ctx.fillStyle = 'rgba(232,234,237,.75)'; const lft = x > cx + R * 0.6; ctx.textAlign = lft ? 'right' : 'left'; ctx.fillText(s[4], lft ? x - r - 3 : x + r + 3, y + 3); }
       if (s[4]) objects.push({ x, y, name: s[4], kind: `star · magnitude ${s[2]}`, alt, az }); }
     // planets, Moon, Sun
     for (const b of BODIES) { const p = b === 'Sun' ? sun : position(b, t, site), alt = A(p.alt * R2D); if (alt < -1) continue; const [x, y] = proj(p.az, alt);
       if (b === 'Moon') { const mp = moonPhase(t), r = 9; ctx.fillStyle = '#2A3039'; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = '#E8EAED'; ctx.beginPath();
         const k = mp.fraction * 2 - 1, s = mp.waxing ? 1 : -1; ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2, s < 0); ctx.ellipse(x, y, Math.abs(k) * r, r, 0, Math.PI / 2, -Math.PI / 2, (k > 0) === (s > 0)); ctx.fill(); }
       else { ctx.fillStyle = PCOL[b]; ctx.beginPath(); ctx.arc(x, y, b === 'Sun' ? 10 : b === 'Venus' || b === 'Jupiter' ? 5.5 : 4.5, 0, 2 * Math.PI); ctx.fill(); }
-      ctx.font = '600 11px PlexSans, sans-serif'; ctx.fillStyle = PCOL[b]; ctx.textAlign = 'left'; ctx.fillText(b, x + 12, y - 8);
+      ctx.font = '600 11px PlexSans, sans-serif'; ctx.fillStyle = PCOL[b]; const lft = x > cx + R * 0.45; ctx.textAlign = lft ? 'right' : 'left'; ctx.fillText(b, lft ? x - 12 : x + 12, y - 8);   // label inward near the right edge so it is not cut off
       objects.push({ x, y, name: b, kind: b === 'Sun' ? 'our star' : b === 'Moon' ? `${Math.round(moonPhase(t).fraction * 100)}% lit` : 'planet', alt, az: p.az, dist: p.dist }); }
     // ISS right now
     if (sat) { const l = look(sat, t, site); if (l && l.el > 0) { const [x, y] = proj(l.az * D2R, l.el); ctx.strokeStyle = '#4ADE80'; ctx.lineWidth = 2; ctx.strokeRect(x - 5, y - 5, 10, 10); ctx.fillStyle = '#4ADE80'; ctx.font = '600 11px PlexSans, sans-serif'; ctx.fillText('ISS', x + 9, y + 4); objects.push({ x, y, name: 'ISS', kind: `${Math.round(l.range)} km away`, alt: l.el, az: l.az * D2R }); } }
