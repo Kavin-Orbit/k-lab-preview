@@ -78,7 +78,7 @@ const VIEWS = {
       <div class="panel"><label class="row" style="min-height:44px;justify-content:space-between"><span>Reduce motion</span><input type="checkbox" id="rm" ${localStorage.getItem('klab.rm') === '1' ? 'checked' : ''}></label>
         <div class="row" style="min-height:44px;justify-content:space-between"><span>Offline copy</span><b id="offst" class="small" style="color:var(--mu)">checking…</b></div>
         <label class="row" style="min-height:44px;justify-content:space-between"><span>Show performance meter (frames per second)</span><input type="checkbox" id="fpsT" ${localStorage.getItem('klab.fps') === '1' ? 'checked' : ''}></label></div>
-      <div class="panel small muted">K-Lab ${VERSION} · Milestone 1 preview</div></div>`;
+      <div class="panel small muted">K-Lab ${VERSION} · Milestone ${VERSION.split("-m")[1] || ""} preview</div></div>`;
     $('#bk', root).onclick = async () => { const b = await store.exportBackup(VERSION), blob = new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = u; a.download = `k-lab-backup-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000); localStorage.setItem('klab.lastBackup', Date.now()); toast('Backup downloaded'); };
     $('#rs', root).onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader();
