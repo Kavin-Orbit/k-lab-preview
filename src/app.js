@@ -60,12 +60,9 @@ const VIEWS = {
       <div class="cards">${START.areas.map(([h, t, d]) => `<a class="card" href="${h}"><div class="t">${esc(t)}</div><div class="m" style="white-space:normal">${esc(d)}</div></a>`).join('')}</div>
       <div class="h2">GOOD TO KNOW</div><div class="panel" style="max-width:760px"><ul class="startlist">${START.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
       <div class="row" style="margin-top:14px"><a class="btn" href="#/">Go to Home</a></div>`; },
-  home: root => { const h = new Date().getHours(), g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-    root.innerHTML = `<div class="top"><div><div class="code">${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()} · K-LAB ${VERSION}</div><h1 class="h1">${g}, Kavin</h1></div><a href="#/settings" class="btn g sm" aria-label="Settings">Settings</a></div>
-      <div class="banner">Milestone 4 preview: Tonight’s sky with ISS passes is under Sky; the Formula Explorer is in Study; the Lab Notebook (notes, Compare, Export, Insights) is reached from Lab or the card below.</div>
-      <div class="h2">SIMULATION LAB</div><div class="cards">${SIMS.slice(0, 4).map(simCard).join('')}</div>
+  home: async root => { const D = await import('./dashboard.js'); D.render(root, { VERSION, SIMNAME, cardsHTML: `<div class="h2">SIMULATION LAB</div><div class="cards">${SIMS.slice(0, 4).map(simCard).join('')}</div>
       <div class="h2">QUANTUM WORLD</div><div class="cards">${QUANTUM.map(simCard).join('')}</div>
-      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/start"><div class="t">Start here</div><div class="m">A one-page tour of K-Lab</div></a><a class="card" href="#/sky"><div class="t">Tonight’s sky</div><div class="m">Planets, Moon, stars · ISS passes</div></a><a class="card" href="#/notebook"><div class="t">Lab Notebook</div><div class="m">Notes, Compare, Export, Insights</div></a><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a><a class="card" href="#/play/slingshot"><div class="t">Slingshot</div><div class="m">Gravity-assist missions · 10 levels</div></a><a class="card" href="#/play/photon"><div class="t">Photon</div><div class="m">Light puzzles · 15 levels</div></a></div>`; },
+      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/start"><div class="t">Start here</div><div class="m">A one-page tour of K-Lab</div></a><a class="card" href="#/sky"><div class="t">Tonight’s sky</div><div class="m">Planets, Moon, stars · ISS passes</div></a><a class="card" href="#/notebook"><div class="t">Lab Notebook</div><div class="m">Notes, Compare, Export, Insights</div></a><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a><a class="card" href="#/play/slingshot"><div class="t">Slingshot</div><div class="m">Gravity-assist missions · 10 levels</div></a><a class="card" href="#/play/photon"><div class="t">Photon</div><div class="m">Light puzzles · 15 levels</div></a></div>` }); },
   lab: async root => { root.innerHTML = `<div class="top"><div><div class="code">PHYSICS LAB</div><h1 class="h1">Simulations</h1></div></div>
       <p class="lead">Every simulation runs a stated mathematical model with live accuracy checks. Open the model card on any simulation to see the equations, method and tests.</p>
       <a class="panel row" href="#/notebook" style="text-decoration:none;color:inherit;justify-content:space-between;margin-bottom:8px"><div><div class="code">LAB NOTEBOOK</div><div style="font:500 17px var(--sans)">Notes with maths, a calculator, Compare, Export and Insights</div></div><span class="btn g sm">Open</span></a>
@@ -106,8 +103,20 @@ let unmount = null;
 /** Count simulation visits for Insights (on this device only). */
 async function visit(id) { try { const k = 'sim:' + id, r = (await store.get('progress', k)) || { id: k, visits: 0 }; await store.put('progress', { ...r, visits: (r.visits || 0) + 1, ts: Date.now() }); } catch (e) { } }
 store.setBeforeSave(item => (item.graphs ? {} : captureAll()));
+const TOOLS = { plotter: 'Plotter', surface: '3D surfaces', matrix: 'Matrix visualiser', ode: 'Slope fields' };
+async function placeLabel(p) {
+  if (p[0] === 'lab' && p[1] && SIMNAME[p[1]]) return SIMNAME[p[1]];
+  if (p[0] === 'study' && p[1] === 'p' && p[2]) return 'Problem ' + p[2];
+  if (p[0] === 'study' && p[1] === 'formulas') return 'Formula Explorer';
+  if (p[0] === 'study' && p[1] === 'tool' && TOOLS[p[2]]) return TOOLS[p[2]];
+  if (p[0] === 'sky') return 'Tonight’s sky';
+  if (p[0] === 'notebook' && p[1] === 'note' && p[2]) { try { const n = await store.get('notes', p[2]); return 'Note: ' + ((n && n.title) || 'untitled'); } catch (e) { return 'A note'; } }
+  if (p[0] === 'play' && p[2]) return (p[1] === 'slingshot' ? 'Slingshot' : 'Photon') + ' level ' + p[2];
+  return null;
+}
 async function route() {
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/'); const main = $('#main');
+  placeLabel(parts).then(l => { if (l) import('./dashboard.js').then(D => D.remember(location.hash, l)); });
   if (unmount) { try { unmount(); } catch (e) { } unmount = null; }
   const sec = parts[0] === 'settings' || parts[0] === 'start' ? 'home' : parts[0];
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === sec));

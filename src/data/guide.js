@@ -4,8 +4,8 @@
 const SIM_COMMON = 'Buttons on the picture: save (disk) keeps this exact set-up in your Notebook · compare (two panels) sets what is on screen now beside a saved experiment · reset starts again · play/pause. Tap the equation to enlarge it. Model card (below the graphs) states the exact model, method and tests.';
 
 export const GUIDE = {
-  home: { title: 'Home', what: 'Your starting point. Every part of K-Lab is one tap from here.',
-    how: ['Simulation Lab: interactive physics, each built on a stated mathematical model.', 'Play · Study · Sky: games (coming in M5), problem sets and maths tools, the Formula Explorer, tonight’s sky and your Lab Notebook.', 'Settings (top right): backup, offline status, and the AI tutor choice.', 'The ⓘ button at the top of any screen opens a card like this one.'],
+  home: { title: 'Home', what: 'Your starting point: a note from Mom & Dad, tonight’s sky, where you left off, your progress and what to try next. Every part of K-Lab is one tap from here.',
+    how: ['Tonight: the Moon, the best planet to look for and the next ISS pass you can see, for your location (set it in Sky).', 'Carry on: the last places you opened. Your progress: problems solved and game results. Suggested next: the topic to revise first.', 'Simulation Lab: interactive physics, each built on a stated mathematical model.', 'Play · Study · Sky: games (coming in M5), problem sets and maths tools, the Formula Explorer, tonight’s sky and your Lab Notebook.', 'Settings (top right): backup, offline status, and the AI tutor choice.', 'The ⓘ button at the top of any screen opens a card like this one.'],
     nums: ['SIM-01 · PHY111 on a card means simulation 1, linked to your PHY111 course.', '“Advanced exploration” marks material from later-year courses: a first look, not first-year work.'],
     try: 'Open “Start here” for a one-page tour, then try Kepler orbits.' },
   lab: { title: 'Lab: all simulations', what: 'Every simulation, grouped: classical and relativity, Quantum World, computational physics and experimental (lab-session) tools.',
