@@ -3,7 +3,7 @@
 import { tunnel, averagedT, barrierT } from './quantum.js';
 
 self.onmessage = e => {
-  const p = e.data, t0 = performance.now(), STRIDE = 6;
+  const p = e.data, t0 = performance.now(), STRIDE = 2;
   try {
     const r = tunnel({ ...p, frameEvery: p.frameEvery || 100, onFrame: (t, re, im) => {
       const n = Math.ceil(re.length / STRIDE), f = new Float32Array(n);

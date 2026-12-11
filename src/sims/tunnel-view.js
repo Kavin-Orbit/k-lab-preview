@@ -44,15 +44,15 @@ export function mount(root, saved) {
   const { ctx, fit } = api;
   function draw() {
     const { w, h, dpr } = fit.get(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-    const xlo = -90, xhi = 60, X = x => (x - xlo) / (xhi - xlo) * w, yb = h - 28, sc = (h - 60) / (1 / Math.sqrt(2 * Math.PI * P.sigma * P.sigma)) * 0.9;
+    const xlo = -90, xhi = 60, X = x => (x - xlo) / (xhi - xlo) * w, yb = h - 28, sc = (h - 60) / (3.2 / Math.sqrt(2 * Math.PI * P.sigma * P.sigma));   // room for interference peaks up to ~3× the incoming packet
     const Vs = Math.min(1, P.V0 / 5) * (h - 70); ctx.fillStyle = 'rgba(255,180,84,.22)'; ctx.fillRect(X(0), yb - Vs, X(P.w) - X(0), Vs); ctx.strokeStyle = '#FFB454'; ctx.strokeRect(X(0), yb - Vs, X(P.w) - X(0), Vs);
     ctx.strokeStyle = '#2A3039'; ctx.beginPath(); ctx.moveTo(0, yb); ctx.lineTo(w, yb); ctx.stroke();
     let prob = null, tt = 0;
     if (frames.length) { const k = Math.min(frames.length - 1, Math.floor(play)); prob = frames[k]; tt = (k + 1) * 100 * GRID.dt; }
     else { const g = []; for (let i = 0; i <= 600; i++) { const x = xlo + i / 600 * (xhi - xlo); g.push([x, Math.exp(-((x - GRID.x0) ** 2) / (2 * P.sigma * P.sigma)) / Math.sqrt(2 * Math.PI * P.sigma * P.sigma)]); }
       ctx.strokeStyle = '#5AA9FF'; ctx.lineWidth = 2; ctx.beginPath(); g.forEach(([x, p], i) => i ? ctx.lineTo(X(x), yb - p * sc) : ctx.moveTo(X(x), yb - p * sc)); ctx.stroke(); }
-    if (prob) { const STR = 6; ctx.fillStyle = 'rgba(90,169,255,.18)'; ctx.strokeStyle = '#5AA9FF'; ctx.lineWidth = 2; ctx.beginPath(); let started = false;
-      for (let i = 0; i < prob.length; i++) { const x = GRID.xmin + i * STR * GRID.dx; if (x < xlo || x > xhi) continue; const y = yb - Math.min(prob[i] * sc, h); if (!started) { ctx.moveTo(X(x), y); started = true; } else ctx.lineTo(X(x), y); } ctx.stroke(); }
+    if (prob) { const STR = 2; ctx.fillStyle = 'rgba(90,169,255,.18)'; ctx.strokeStyle = '#5AA9FF'; ctx.lineWidth = 2; ctx.beginPath(); let started = false;
+      for (let i = 0; i < prob.length; i++) { const x = GRID.xmin + i * STR * GRID.dx; if (x < xlo || x > xhi) continue; const y = Math.max(4, yb - prob[i] * sc); if (!started) { ctx.moveTo(X(x), y); started = true; } else ctx.lineTo(X(x), y); } ctx.stroke(); }
     ctx.font = '11px PlexMono, monospace'; ctx.fillStyle = '#FFB454'; ctx.fillText(`V₀ = ${P.V0.toFixed(2)}`, X(P.w) + 6, yb - Vs + 12);
     api.setHUD(status === 'running' && !frames.length ? 'Computing in the background…' : frames.length ? 'Probability density |Ψ|²' : 'Initial packet — press Run experiment', frames.length ? `t = ${tt.toFixed(1)}` : '');
   }
