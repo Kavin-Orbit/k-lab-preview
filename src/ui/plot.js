@@ -1,7 +1,8 @@
 // Minimal, dependency-free line plot for live graphs.
 export function plot(canvas, series, o = {}) {
-  const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, dpr = W / (canvas.getBoundingClientRect().width || 1);
+  const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, dpr = o.dpr || W / (canvas.getBoundingClientRect().width || W / 2);
   ctx.clearRect(0, 0, W, H);
+  canvas._plot = { series: series.map(s => ({ x: s.x, y: s.y, color: s.color, name: s.name, dots: s.dots, stems: s.stems })), o: { title: o.title, xlabel: o.xlabel, ylabel: o.ylabel } };   // kept for Notebook save, compare and export
   const pl = 52 * dpr, pr = 10 * dpr, pt = 30 * dpr, pb = 22 * dpr;
   let xs = [], ys = []; series.forEach(s => { xs = xs.concat(s.x); ys = ys.concat(s.y); });
   if (!xs.length) return;

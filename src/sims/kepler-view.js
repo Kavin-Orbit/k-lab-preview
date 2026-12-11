@@ -123,8 +123,8 @@ export function mount(root, saved) {
     $('#ro', root).innerHTML = items.map(([k, v, c]) => `<div class="ro ${c || ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
   }
   function graphs() {
-    plot($('#g1', root), [{ x: S.gT, y: S.gE, color: '#FFB454' }], { title: 'Relative energy error (E − E₀)/|E₀|', xlabel: 't (yr)', yfmt: v => v.toExponential(1) });
-    plot($('#g2', root), [{ x: S.gT, y: S.gR, color: '#5AA9FF' }], { title: 'Distance r (AU)', xlabel: 't (yr)', yfmt: v => v.toFixed(2) });
+    plot($('#g1', root), [{ x: S.gT, y: S.gE, color: '#FFB454' }], { title: 'Relative energy error (E − E₀)/|E₀|', ylabel: '(E − E₀)/|E₀|', xlabel: 't (yr)', yfmt: v => v.toExponential(1) });
+    plot($('#g2', root), [{ x: S.gT, y: S.gR, color: '#5AA9FF' }], { title: 'Distance r (AU)', ylabel: 'r (AU)', xlabel: 't (yr)', yfmt: v => v.toFixed(2) });
   }
 
   // fixed-step physics, variable-rate rendering

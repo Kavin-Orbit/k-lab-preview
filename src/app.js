@@ -1,7 +1,8 @@
 // K-Lab v2 shell: routing, navigation, home, Lab index, settings (backup/restore). Local-first; no accounts.
 import { $, esc, toast } from './ui/util.js';
 import * as store from './store.js';
-export const VERSION = '2.0.0-m3';
+import { captureAll } from './ui/capture.js';
+export const VERSION = '2.0.0-m4';
 
 const NAV = [['home', 'HOME', '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
   ['lab', 'LAB', '<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)" fill="none" stroke="currentColor" stroke-width="1.7"/>'],
@@ -18,8 +19,8 @@ const SIMS = [
   { id: 'projectile', code: 'SIM-05 · PHY111', name: 'Theory vs Reality', meta: 'Air drag · best angle', live: true },
   { id: 'slit', code: 'SIM-06 · PHY212', name: 'Double slit', meta: 'Fraunhofer · envelope', live: true, adv: true }];
 const QUANTUM = [
-  { id: 'box', code: 'SIM-07 · PHY122', name: 'Particle in a box', meta: 'Exact states · superposition', live: true },
-  { id: 'tunnel', code: 'SIM-08 · PHY122', name: 'Quantum tunnelling', meta: 'Crank–Nicolson · background', live: true }];
+  { id: 'box', code: 'SIM-07 · PHY310', adv: true, name: 'Particle in a box', meta: 'Exact states · superposition', live: true },
+  { id: 'tunnel', code: 'SIM-08 · PHY310', adv: true, name: 'Quantum tunnelling', meta: 'Crank–Nicolson · background', live: true }];
 const COMPUTE = [
   { id: 'methods', code: 'SIM-09 · COMPUTATIONAL', name: 'Numerical methods compared', meta: 'Euler · Verlet · RK4', live: true },
   { id: 'montecarlo', code: 'SIM-10 · COMPUTATIONAL', name: 'Monte Carlo', meta: 'π estimate · random walk', live: true },
@@ -53,15 +54,16 @@ const simCard = s => `<a class="card" ${s.live ? `href="#/lab/${s.id}"` : 'aria-
 const VIEWS = {
   home: root => { const h = new Date().getHours(), g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
     root.innerHTML = `<div class="top"><div><div class="code">${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()} · K-LAB ${VERSION}</div><h1 class="h1">${g}, Kavin</h1></div><a href="#/settings" class="btn g sm" aria-label="Settings">Settings</a></div>
-      <div class="banner">Milestone 3 preview: Computational and Experimental Physics are in the Lab; Mathematics Studio and the PHY111/PHY112 problem sets are in Study.</div>
+      <div class="banner">Milestone 4 preview: Tonight’s sky with ISS passes is under Sky; the Formula Explorer is in Study; the Lab Notebook (notes, Compare, Export, Insights) is reached from Lab or the card below.</div>
       <div class="h2">SIMULATION LAB</div><div class="cards">${SIMS.slice(0, 4).map(simCard).join('')}</div>
       <div class="h2">QUANTUM WORLD</div><div class="cards">${QUANTUM.map(simCard).join('')}</div>
-      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a>${['Slingshot & Photon · M5', 'Live sky map & ISS · M4'].map(t => `<div class="card" style="opacity:.55"><div class="t">${t.split(' · ')[0]}</div><div class="m">Arrives in ${t.split(' · ')[1]}</div></div>`).join('')}</div>`; },
+      <div class="h2">PLAY · STUDY · SKY</div><div class="cards"><a class="card" href="#/sky"><div class="t">Tonight’s sky</div><div class="m">Planets, Moon, stars · ISS passes</div></a><a class="card" href="#/notebook"><div class="t">Lab Notebook</div><div class="m">Notes, Compare, Export, Insights</div></a><a class="card" href="#/study"><div class="t">Mathematics Studio</div><div class="m">170 problems · PHY111 · PHY112 · MAT281 · MAT256 · MAT248 · plotter</div></a>${['Slingshot & Photon · M5'].map(t => `<div class="card" style="opacity:.55"><div class="t">${t.split(' · ')[0]}</div><div class="m">Arrives in ${t.split(' · ')[1]}</div></div>`).join('')}</div>`; },
   lab: async root => { root.innerHTML = `<div class="top"><div><div class="code">PHYSICS LAB</div><h1 class="h1">Simulations</h1></div></div>
       <p class="lead">Every simulation runs a stated mathematical model with live accuracy checks. Open the model card on any simulation to see the equations, method and tests.</p>
-      <div class="h2">CLASSICAL AND RELATIVITY</div><div class="cards">${SIMS.map(simCard).join('')}</div><div class="h2">QUANTUM WORLD</div><p class="small muted">PHY122 Introduction to Quantum Physics.</p><div class="cards">${QUANTUM.map(simCard).join('')}</div><div class="h2">COMPUTATIONAL PHYSICS</div><div class="cards">${COMPUTE.map(simCard).join('')}</div><div class="h2">EXPERIMENTAL PHYSICS</div><p class="small muted">For your PHY121 and PHY122 lab sessions.</p><div class="cards">${EXPER.map(simCard).join('')}</div><div class="h2">SAVED EXPERIMENTS</div><div id="saved" class="grid"></div>`;
+      <a class="panel row" href="#/notebook" style="text-decoration:none;color:inherit;justify-content:space-between;margin-bottom:8px"><div><div class="code">LAB NOTEBOOK</div><div style="font:500 17px var(--sans)">Notes with maths, a calculator, Compare, Export and Insights</div></div><span class="btn g sm">Open</span></a>
+      <div class="h2">CLASSICAL AND RELATIVITY</div><div class="cards">${SIMS.map(simCard).join('')}</div><div class="h2">QUANTUM WORLD</div><p class="small muted">Advanced exploration · PHY310 Quantum Mechanics, a later-year course. A first look, beyond first-year work.</p><div class="cards">${QUANTUM.map(simCard).join('')}</div><div class="h2">COMPUTATIONAL PHYSICS</div><div class="cards">${COMPUTE.map(simCard).join('')}</div><div class="h2">EXPERIMENTAL PHYSICS</div><p class="small muted">For your PHY121 and PHY122 lab sessions.</p><div class="cards">${EXPER.map(simCard).join('')}</div><div class="h2">SAVED EXPERIMENTS</div><p class="small muted">Compare, export graphs and write notes in the <a href="#/notebook/experiments">Lab Notebook</a>.</p><div id="saved" class="grid"></div>`;
     const ex = (await store.all('experiments').catch(() => [])).sort((a, b) => b.createdAt - a.createdAt);
-    $('#saved', root).innerHTML = ex.length ? ex.slice(0, 20).map(e => `<div class="panel row" style="justify-content:space-between"><div><div class="small">${esc(SIMNAME[e.sim] || e.sim)} · ${new Date(e.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div><div class="code">${esc(Object.entries(e.params).filter(([k, v]) => !['speed', 'areas', 'twin', 'dth', 'show', 'scen', 'ball', 'rows', 'v'].includes(k) && typeof v !== 'object').map(([k, v]) => k + '=' + v).join(' · '))}</div></div><div class="row"><a class="btn g sm" href="#/lab/${e.sim}/${e.id}">Open</a><button class="btn g sm" data-del="${e.id}">Delete</button></div></div>`).join('')
+    $('#saved', root).innerHTML = ex.length ? ex.slice(0, 20).map(e => `<div class="panel row" style="justify-content:space-between"><div><div class="small">${esc(SIMNAME[e.sim] || e.sim)} · ${new Date(e.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div><div class="code">${esc(Object.entries(e.params).filter(([k, v]) => !['speed', 'areas', 'twin', 'dth', 'show', 'scen', 'ball', 'rows', 'v'].includes(k) && typeof v !== 'object').map(([k, v]) => k + '=' + v).join(' · '))}</div></div><div class="row"><a class="btn g sm" href="#/lab/${e.sim}/${e.id}">Open</a><a class="btn g sm" href="#/notebook/exp/${e.id}">Details</a><button class="btn g sm" data-del="${e.id}">Delete</button></div></div>`).join('')
       : '<div class="panel small muted">Use the save button on any simulation to keep its exact settings here.</div>';
     root.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await store.del('experiments', b.dataset.del); route(); }); },
   play: root => placeholder(root, 'PLAY', 'Games', 'Slingshot (gravity assists) and Photon (optics puzzles) arrive in milestone M5.'),
@@ -91,18 +93,23 @@ const VIEWS = {
 function placeholder(root, code, title, text) { root.innerHTML = `<div class="top"><div><div class="code">${code}</div><h1 class="h1">${title}</h1></div></div><div class="panel lead">${text}</div>`; }
 
 let unmount = null;
+/** Count simulation visits for Insights (on this device only). */
+async function visit(id) { try { const k = 'sim:' + id, r = (await store.get('progress', k)) || { id: k, visits: 0 }; await store.put('progress', { ...r, visits: (r.visits || 0) + 1, ts: Date.now() }); } catch (e) { } }
+store.setBeforeSave(item => (item.graphs ? {} : captureAll()));
 async function route() {
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/'); const main = $('#main');
   if (unmount) { try { unmount(); } catch (e) { } unmount = null; }
   const sec = parts[0] === 'settings' ? 'home' : parts[0];
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === sec));
   window.scrollTo(0, 0);
+  if (parts[0] === 'sky') { const m = await import('./skyview.js'); unmount = m.mount(main); visit('sky'); return; }
+  if (parts[0] === 'notebook') { const m = await import('./notebook.js'); unmount = m.mount(main, parts.slice(1), SIMNAME); return; }
   if (parts[0] === 'study') { const m = await import('./study.js'); unmount = m.mount(main, parts.slice(1)); return; }
   if (parts[0] === 'lab' && parts[1]) {
     const mod = MODS[parts[1]] ? await MODS[parts[1]]() : null;
     if (!mod) return VIEWS.lab(main);
     let saved = null; if (parts[2]) { const e = await store.get('experiments', parts[2]).catch(() => null); saved = e && e.params; }
-    unmount = mod.mount(main, saved); return;
+    unmount = mod.mount(main, saved); visit(parts[1]); return;
   }
   await (VIEWS[parts[0]] || VIEWS.home)(main);
 }

@@ -24,16 +24,16 @@ export function mount(root, saved) {
   let timer = 0;
   function recompute() {
     runs = {}; for (const m of ['euler', 'verlet', 'rk4']) runs[m] = oscillate(m, h(), P.T, 1500); t = 0; buildPaths();
-    plot(api.g1, ['euler', 'verlet', 'rk4'].map(m => ({ x: runs[m].path.map(r => r[0]), y: runs[m].path.map(r => Math.log10(Math.abs(r[2]) + 1e-17)), color: COL[m] })),
-      { title: 'Energy error over time, log₁₀ |ΔE/E| (red Euler · blue Verlet · green RK4)', xlabel: 't (s)', yfmt: v => '10^' + v.toFixed(0) });
+    plot(api.g1, ['euler', 'verlet', 'rk4'].map(m => ({ x: runs[m].path.map(r => r[0]), y: runs[m].path.map(r => Math.log10(Math.abs(r[2]) + 1e-17)), color: COL[m], name: m })),
+      { title: 'Energy error over time, log₁₀ |ΔE/E| (red Euler · blue Verlet · green RK4)', ylabel: 'log₁₀ |ΔE/E|', xlabel: 't (s)', yfmt: v => '10^' + v.toFixed(0) });
     clearTimeout(timer); timer = setTimeout(doSweep, 60); ro();
   }
   function doSweep() {
     const hs = []; for (let k = 0; k <= 22; k++) hs.push(Math.pow(10, -2.5 + k * 0.1));
     sweep = {}; for (const m of ['euler', 'verlet', 'rk4']) sweep[m] = hs.map(s => Math.log10(oscillate(m, s, 10).maxErr + 1e-17));
     const lx = hs.map(Math.log10);
-    plot(api.g2, [...['euler', 'verlet', 'rk4'].map(m => ({ x: lx, y: sweep[m], color: COL[m] })), { x: [P.lh, P.lh], y: [-16, 1], color: '#FFB454', w: 1 }],
-      { title: 'Max error vs step size (log–log; slope = order). Amber: your h', xlabel: 'log₁₀ h', yfmt: v => '10^' + v.toFixed(0) });
+    plot(api.g2, [...['euler', 'verlet', 'rk4'].map(m => ({ x: lx, y: sweep[m], color: COL[m], name: m })), { x: [P.lh, P.lh], y: [-16, 1], color: '#FFB454', w: 1, name: 'your h' }],
+      { title: 'Max error vs step size (log–log; slope = order). Amber: your h', ylabel: 'log₁₀ max error', xlabel: 'log₁₀ h', yfmt: v => '10^' + v.toFixed(0) });
     ro();
   }
   function ro() {

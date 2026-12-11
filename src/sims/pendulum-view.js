@@ -93,8 +93,8 @@ export function mount(root, saved) {
     $('#ro', root).innerHTML = items.map(([k, v, c]) => `<div class="ro ${c || ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
   }
   function graphs() {
-    plot($('#g1', root), [{ x: S.ph.x, y: S.ph.y, color: '#5AA9FF', dots: true, w: 0.6 }], { title: 'Phase space: θ₁ (rad) vs ω₁ (rad/s)', xr: [-Math.PI, Math.PI], xlabel: 'θ₁', yfmt: v => v.toFixed(1) });
-    plot($('#g2', root), [{ x: S.gT, y: S.gE, color: '#FFB454' }], { title: 'Relative energy error (E − E₀)/|E₀|', xlabel: 't (s)', yfmt: v => v.toExponential(1) });
+    plot($('#g1', root), [{ x: S.ph.x, y: S.ph.y, color: '#5AA9FF', dots: true, w: 0.6 }], { title: 'Phase space: θ₁ (rad) vs ω₁ (rad/s)', xr: [-Math.PI, Math.PI], ylabel: 'ω₁ (rad/s)', xlabel: 'θ₁ (rad)', yfmt: v => v.toFixed(1) });
+    plot($('#g2', root), [{ x: S.gT, y: S.gE, color: '#FFB454' }], { title: 'Relative energy error (E − E₀)/|E₀|', ylabel: '(E − E₀)/|E₀|', xlabel: 't (s)', yfmt: v => v.toExponential(1) });
   }
   let frame = 0;
   function loop(ts) {

@@ -41,14 +41,14 @@ export function mount(root, saved) {
     let lo = Math.max(5, best - 1), hi = Math.min(85, best + 1); const f = a => PJ.fly(pars(), P.v0, a, 2e-3).range;
     for (let k = 0; k < 30; k++) { const m1 = lo + (hi - lo) * 0.382, m2 = lo + (hi - lo) * 0.618; f(m1) > f(m2) ? hi = m2 : lo = m1; }
     sweep = { angs, rI, rD, best: (lo + hi) / 2 };
-    plot(api.g2, [{ x: angs, y: rI, color: '#8B93A0' }, { x: angs, y: rD, color: '#FFB454' }], { title: 'Range vs launch angle (grey: no drag, amber: drag)', xlabel: 'angle (°)', yfmt: v => v.toFixed(0) + ' m' });
+    plot(api.g2, [{ x: angs, y: rI, color: '#8B93A0', name: 'no drag' }, { x: angs, y: rD, color: '#FFB454', name: 'drag' }], { title: 'Range vs launch angle (grey: no drag, amber: drag)', ylabel: 'range (m)', xlabel: 'angle (°)', yfmt: v => v.toFixed(0) + ' m' });
     readouts();
   }
   function readouts() {
     if (!A || !B) return; const vt = P.Cd > 0 ? PJ.terminalSpeed(pars()) : Infinity;
     api.readouts([['Range · no drag', A.range.toFixed(2) + ' m'], ['Range · with drag', B.range.toFixed(2) + ' m', 'ok'], ['Drag shortens it by', ((1 - B.range / A.range) * 100).toFixed(1) + '%'],
       ['Max height (drag)', B.maxHeight.toFixed(2) + ' m'], ['Flight time (drag)', B.time.toFixed(2) + ' s'], ['Terminal speed v_t', Number.isFinite(vt) ? vt.toFixed(1) + ' m/s' : '∞ (no drag)'], ['Best angle (drag)', sweep ? sweep.best.toFixed(1) + '°' : '…']]);
-    plot(api.g1, [{ x: A.path.map(p => p[0]), y: A.path.map(p => p[1]), color: '#8B93A0' }, { x: B.path.map(p => p[0]), y: B.path.map(p => p[1]), color: '#FFB454' }], { title: 'Height vs distance', xlabel: 'x (m)', yfmt: v => v.toFixed(1) + ' m' });
+    plot(api.g1, [{ x: A.path.map(p => p[0]), y: A.path.map(p => p[1]), color: '#8B93A0', name: 'no drag' }, { x: B.path.map(p => p[0]), y: B.path.map(p => p[1]), color: '#FFB454', name: 'drag' }], { title: 'Height vs distance', ylabel: 'y (m)', xlabel: 'x (m)', yfmt: v => v.toFixed(1) + ' m' });
   }
   const { ctx, fit } = api;
   function draw() {

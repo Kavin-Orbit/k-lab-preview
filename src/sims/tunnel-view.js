@@ -8,7 +8,7 @@ export function mount(root, saved) {
   const P = { k0: 2, V0: 2, w: 1, sigma: 5, ...(saved || {}) };
   let worker = null, frames = [], xs = null, result = null, play = 0, status = 'idle', curve = null;
   const api = simPage(root, {
-    id: 'tunnel', code: 'SIM-08 · PHY122 Quantum World', title: 'Quantum tunnelling', params: P, graphs: 1, noReset: true,
+    id: 'tunnel', code: 'SIM-08 · PHY310 Quantum World', adv: true, title: 'Quantum tunnelling', params: P, graphs: 1, noReset: true,
     eq: String.raw`\begin{gathered}i\hbar\frac{\partial\Psi}{\partial t}=-\frac{\hbar^{2}}{2m}\frac{\partial^{2}\Psi}{\partial x^{2}}+V(x)\Psi\\ T=\left[1+\frac{V_0^{2}\sinh^{2}(\kappa w)}{4E(V_0-E)}\right]^{-1}\end{gathered}`,
     eqLegend: 'The time-dependent Schrödinger equation, solved for a wave packet hitting a rectangular barrier of height V₀ and width w. For a single energy E below V₀ the transmission probability is the formula on the right, with κ = √(2m(V₀ − E))/ħ. A packet contains a spread of energies, so the simulation is compared with the energy-averaged ⟨T⟩. Units: ħ = m = 1.',
     controls: [['k0', 'Wavenumber k₀', 0.8, 3, 0.05, v => `${v.toFixed(2)} · E = ${(v * v / 2).toFixed(2)}`], ['V0', 'Barrier height V₀', 0, 5, 0.05, v => v.toFixed(2)], ['w', 'Barrier width w', 0.2, 3, 0.05, v => v.toFixed(2)], ['sigma', 'Packet width σ', 3, 10, 0.5, v => v.toFixed(1)]],
@@ -17,7 +17,7 @@ export function mount(root, saved) {
       ['Method', 'Crank–Nicolson (unitary, second-order) on 6,001 grid points, Δx = 0.05, Δt = 0.005, solved with the Thomas algorithm in a background worker so the screen stays smooth. The barrier is cell-averaged so its width is exact.'],
       ['Comparison', 'The transmitted probability is compared with the energy-averaged analytic ⟨T⟩ over the packet’s momentum spread. The single-energy plane-wave value is shown for reference.'],
       ['Validation', '4 automated tests: norm conserved to 2 × 10⁻¹³, T vs ⟨T⟩ within 0.03% above and below the barrier, grid refinement 0.02%.']],
-    course: 'PHY122 Introduction to Quantum Physics', topic: 'Quantum tunnelling through a potential barrier',
+    course: 'PHY310 Quantum Mechanics (advanced exploration for a first-year student)', topic: 'Quantum tunnelling through a potential barrier',
     tutorContext: () => [['Settings (ħ = m = 1)', `k₀ = ${P.k0}, E = ${(P.k0 * P.k0 / 2).toFixed(3)}, V₀ = ${P.V0}, w = ${P.w}, σ = ${P.sigma}`], ['Simulated T', result ? result.T.toFixed(5) : 'not run yet'], ['Analytic ⟨T⟩', averagedT(P.k0, P.sigma, P.V0, P.w).toFixed(5)], ['Plane-wave T(E₀)', barrierT(P.k0 * P.k0 / 2, P.V0, P.w).toFixed(5)]],
     onParam: () => { result = null; frames = []; status = 'idle'; showRO(); drawCurve(); }, result: () => result && { T: result.T, avgT: result.avgT }
   });
@@ -39,7 +39,7 @@ export function mount(root, saved) {
   }
   function drawCurve() {   // analytic T vs energy for the current barrier, with the packet energy marked
     const Es = [], Ts = [], aE = []; for (let i = 1; i <= 300; i++) { const E = i / 300 * Math.max(3 * P.V0, 4.5); Es.push(E); Ts.push(barrierT(E, P.V0, P.w)); }
-    const E0 = P.k0 * P.k0 / 2; plot(api.g1, [{ x: Es, y: Ts, color: '#5AA9FF' }, { x: [E0, E0], y: [0, 1], color: '#FFB454' }], { title: 'Plane-wave transmission T(E) (amber: packet energy)', xlabel: 'E (ħ = m = 1)', yr: [0, 1], yfmt: v => v.toFixed(2) });
+    const E0 = P.k0 * P.k0 / 2; plot(api.g1, [{ x: Es, y: Ts, color: '#5AA9FF', name: 'T(E)' }, { x: [E0, E0], y: [0, 1], color: '#FFB454', name: 'packet energy' }], { title: 'Plane-wave transmission T(E) (amber: packet energy)', ylabel: 'T', xlabel: 'E (ħ = m = 1)', yr: [0, 1], yfmt: v => v.toFixed(2) });
   }
   const { ctx, fit } = api;
   function draw() {

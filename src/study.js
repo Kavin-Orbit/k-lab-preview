@@ -30,6 +30,7 @@ export function mount(root, parts) {
   (async () => {
     if (!parts.length) return home(root);
     if (parts[0] === 'tool') { stop = tool(root, parts[1]); return; }
+    if (parts[0] === 'formulas') return formulas(root, parts[1]);
     if (parts[0] === 'p') { stop = await problem(root, parts[1]); return; }
     return course(root, parts[0]);
   })().catch(e => { root.innerHTML = `<div class="note">${esc(e.message)}</div>`; });
@@ -39,6 +40,7 @@ async function home(root) {
   const P = await prog(); const n = c => Object.values(P).filter(p => p.solved && p.id.toLowerCase().startsWith(c)).length;
   root.innerHTML = `<div class="top"><div><div class="code">STUDY</div><h1 class="h1">Mathematics Studio & problem sets</h1></div></div>
     <p class="lead">Every answer has been checked independently by computer algebra. Hints come in three levels, and every problem has a full worked solution.</p>
+    <a class="panel row" href="#/study/formulas" style="text-decoration:none;color:inherit;justify-content:space-between;margin-bottom:6px"><div><div class="code">FORMULA EXPLORER</div><div style="font:500 16px var(--sans);margin-top:4px">70 formulas by course · every symbol explained · linked to the Lab</div></div><div class="code" style="color:var(--blue)">OPEN →</div></a>
     <div class="h2">COURSES</div><div class="cards">${COURSES.map(c => `<a class="card" ${c.soon ? 'aria-disabled="true" style="opacity:.55;pointer-events:none"' : `href="#/study/${c.id}"`}><div class="code">${c.code}</div><div class="t" style="margin-top:6px">${c.name}</div><div class="m">${c.soon ? '' : c.meta}</div>${c.soon ? '' : `<div class="m" style="color:var(--green);margin-top:6px">${n(c.id)} solved</div>`}</a>`).join('')}</div>
     <div class="h2">MATHEMATICS STUDIO TOOLS</div><div class="cards">${TOOLS.map(t => `<a class="card" href="#/study/tool/${t.id}"><div class="t">${t.name}</div><div class="m">${t.meta}</div></a>`).join('')}</div>`;
 }
@@ -116,4 +118,32 @@ function tool(root, id) {
     root.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { $('#F', root).value = b.dataset.ex; go(); }); ['F', 'x0', 'x1', 'y0', 'y1'].forEach(k => $('#' + k, root).oninput = go); go();
   }
   return () => stopV && stopV();
+}
+
+// ---------- Formula Explorer (spec 4.6)
+const SIMNAMES = { kepler: 'Kepler orbits', pendulum: 'Double pendulum', gauss: 'Field lines & Gauss', spacetime: 'Spacetime & Lorentz', projectile: 'Theory vs Reality', slit: 'Double slit', box: 'Particle in a box', tunnel: 'Quantum tunnelling', methods: 'Numerical methods', montecarlo: 'Monte Carlo', fourier: 'Fourier series', fitlab: 'Data & curve fitting', uncert: 'Uncertainty calculator' };
+async function formulas(root, open) {
+  const { FORMULAS, GROUPS } = await import('./data/formulas.js'); const { expandEq } = await import('./ui/util.js');
+  let group = 'all', q = '';
+  root.innerHTML = `<div class="top"><div><div class="code"><a href="#/study" style="color:inherit">STUDY</a> · FORMULA EXPLORER</div><h1 class="h1">Formulas</h1></div></div>
+    <input class="field" id="q" placeholder="Search: e.g. orbit, capacitor, entropy, λ" autocomplete="off" style="margin-bottom:10px">
+    <div class="row" id="chips" style="gap:6px;flex-wrap:wrap;margin-bottom:6px"><button class="btn sm" data-g="all">All</button>${GROUPS.map(g => `<button class="btn g sm" data-g="${g.id}">${esc(g.short)}</button>`).join('')}</div>
+    <div id="list"></div>`;
+  const L = $('#list', root);
+  const card = f => `<details class="panel fcard" id="f-${f.id}" ${open === f.id ? 'open' : ''} style="margin-bottom:10px"><summary style="list-style:none;cursor:pointer"><div class="row" style="justify-content:space-between;gap:8px"><div style="font:500 16px var(--sans)">${esc(f.name)}</div><div class="code" style="color:var(--dim)">+</div></div><div class="eq" style="margin-top:6px;overflow-x:auto">${tex(f.tex, true)}</div></summary>
+    <table class="dtab" style="margin-top:4px"><thead><tr><th>SYMBOL</th><th>MEANING</th><th>UNIT</th></tr></thead><tbody>${f.symbols.map(([sy, m, u]) => `<tr><td style="width:auto;text-align:left;color:var(--tx);font-size:15px">${tex(sy, false)}</td><td>${esc(m)}</td><td class="code" style="white-space:nowrap">${esc(u)}</td></tr>`).join('')}</tbody></table>
+    ${f.assumptions ? `<div class="note" style="margin-top:8px"><b>When it applies.</b> ${esc(f.assumptions)}</div>` : ''}
+    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn g sm" data-big="${f.id}">Enlarge</button>${f.sim ? `<a class="btn g sm" href="#/lab/${f.sim}">Open in Lab: ${SIMNAMES[f.sim]}</a>` : ''}${f.practise ? `<a class="btn g sm" href="#/study/${f.practise}">Practise: ${f.practise.toUpperCase()}</a>` : ''}<button class="btn g sm" data-tutor="${f.id}">Ask tutor</button></div></details>`;
+  const render = () => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean).map(w => w.length > 6 ? w.slice(0, Math.max(5, w.length - 3)) : w);   // simple stem: capacitor → capaci (matches capacitance)
+    const hit = f => (group === 'all' || f.group === group) && words.every(w => (f.name + ' ' + f.assumptions + ' ' + f.symbols.map(x => x.join(' ')).join(' ') + ' ' + f.tex).toLowerCase().includes(w));
+    const gs = GROUPS.filter(g => group === 'all' || g.id === group);
+    const html = gs.map(g => { const fs = FORMULAS.filter(f => f.group === g.id && hit(f)); return fs.length ? `<div class="h2">${esc(g.title.toUpperCase())}</div>${fs.map(card).join('')}` : ''; }).join('');
+    L.innerHTML = html || '<div class="note">No formula matches. Try a shorter word.</div>';
+    L.querySelectorAll('[data-big]').forEach(b => b.onclick = () => { const f = FORMULAS.find(x => x.id === b.dataset.big); expandEq(tex(f.tex, true), f.symbols.map(([sy, m, u]) => `${sy.replace(/\\[a-z]+\{?|[{}]/g, '')}: ${m} (${u})`).join(' · ')); });
+    L.querySelectorAll('[data-tutor]').forEach(b => b.onclick = () => { const f = FORMULAS.find(x => x.id === b.dataset.tutor); openTutor({ course: GROUPS.find(g => g.id === f.group).title, topic: f.name, context: () => [['Formula (LaTeX)', f.tex], ['Symbols', f.symbols.map(x => `${x[0]} = ${x[1]} [${x[2]}]`).join('; ')], ['When it applies', f.assumptions || '—']] }); });
+  };
+  root.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { group = b.dataset.g; root.querySelectorAll('[data-g]').forEach(x => x.className = 'btn sm ' + (x.dataset.g === group ? '' : 'g')); render(); });
+  $('#q', root).oninput = e => { q = e.target.value; render(); };
+  render(); if (open) { const el = $('#f-' + open, root); if (el) el.scrollIntoView({ block: 'start' }); }
 }

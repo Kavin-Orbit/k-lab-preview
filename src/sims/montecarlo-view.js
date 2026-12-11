@@ -60,11 +60,11 @@ export function mount(root, saved) {
       const err = st.est - Math.PI, sig = st.n ? piSigma(st.n) : 0, within = Math.abs(err) <= 1.96 * sig;
       api.setHUD('Blue: inside the circle · Amber: outside', `N = ${st.n.toLocaleString('en-IN')}`);
       api.readouts([['Estimate of π', st.n ? st.est.toFixed(6) : '—'], ['Error', st.n ? err.toExponential(2) : '—'], ['Expected σ (1/√N)', st.n ? sig.toExponential(2) : '—'], ['Within ±1.96σ?', st.n ? (within ? 'yes' : 'no (happens 5% of the time)') : '—', st.n ? (within ? 'ok' : 'warn') : ''], ['Seed', `#${P.seed}`]]);
-      const xs = st.hist.map(r => r[0]); plot(api.g1, [{ x: xs, y: st.hist.map(r => r[1]), color: '#5AA9FF', dots: true }, { x: xs, y: xs.map(l => Math.log10(piSigma(Math.pow(10, l)))), color: '#FFB454' }], { title: 'Error |estimate − π| vs N (log–log). Amber: expected σ ∝ 1/√N', xlabel: 'log₁₀ N', yfmt: v => '10^' + v.toFixed(1) });
+      const xs = st.hist.map(r => r[0]); plot(api.g1, [{ x: xs, y: st.hist.map(r => r[1]), color: '#5AA9FF', dots: true, name: 'measured' }, { x: xs, y: xs.map(l => Math.log10(piSigma(Math.pow(10, l)))), color: '#FFB454', name: 'expected σ' }], { title: 'Error |estimate − π| vs N (log–log). Amber: expected σ ∝ 1/√N', ylabel: 'log₁₀ |estimate − π|', xlabel: 'log₁₀ N', yfmt: v => '10^' + v.toFixed(1) });
     } else {
       api.setHUD(`${P.walkers} walkers · amber circle: radius √n`, `n = ${st.s} steps`);
       api.readouts([['Steps n', String(st.s)], ['⟨r²⟩ measured', st.msd[st.s].toFixed(2)], ['Theory ⟨r²⟩ = n', String(st.s)], ['Difference', st.s ? ((st.msd[st.s] / st.s - 1) * 100).toFixed(1) + '%' : '—']]);
-      const n = st.msd.map((_, i) => i); plot(api.g1, [{ x: n, y: st.msd, color: '#5AA9FF' }, { x: n, y: n, color: '#FFB454' }], { title: 'Mean squared displacement ⟨r²⟩ vs steps (amber: theory n)', xlabel: 'steps n' });
+      const n = st.msd.map((_, i) => i); plot(api.g1, [{ x: n, y: st.msd, color: '#5AA9FF', name: 'simulated' }, { x: n, y: n, color: '#FFB454', name: 'theory n' }], { title: 'Mean squared displacement ⟨r²⟩ vs steps (amber: theory n)', ylabel: '⟨r²⟩ (step²)', xlabel: 'steps n' });
     }
   }
   start();

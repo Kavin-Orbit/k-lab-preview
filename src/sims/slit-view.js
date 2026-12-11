@@ -44,7 +44,7 @@ export function mount(root, saved) {
     ctx.fillStyle = '#8B93A0'; ctx.fillText('dashed: mλ/d    green: computed bright fringes', 8, h - 10);
     api.setHUD('Pattern on the screen', `±${(Y * 1000).toFixed(1)} mm`);
     const xs = [], ys = []; for (let i = 0; i <= 1200; i++) { const y = (i / 1200 * 2 - 1) * Y; xs.push(y * 1000); ys.push(OP.intensity(Math.atan(y / P.L), p)); }
-    plot(api.g1, [{ x: xs, y: ys, color: `rgb(${r},${g},${b})` }], { title: 'Relative intensity I/I₀ across the screen', xlabel: 'y (mm)', yr: [0, 1], yfmt: v => v.toFixed(2) });
+    plot(api.g1, [{ x: xs, y: ys, color: `rgb(${r},${g},${b})` }], { title: 'Relative intensity I/I₀ across the screen', ylabel: 'I/I₀', xlabel: 'y (mm)', yr: [0, 1], yfmt: v => v.toFixed(2) });
     const m1 = th[1] ? OP.screenY(th[1], P.L) : NaN, ideal1 = OP.screenY(Math.asin(p.lambda / p.d), P.L), shift = (1 - m1 / ideal1) * 100;
     api.readouts([['Spacing λL/d', (spacing * 1000).toFixed(3) + ' mm'], ['1st bright fringe', Number.isFinite(m1) ? (m1 * 1000).toFixed(3) + ' mm' : '—'], ['mλ/d predicts', (ideal1 * 1000).toFixed(3) + ' mm'],
       ['Inward shift (envelope)', Number.isFinite(shift) ? shift.toFixed(2) + '%' : '—', Math.abs(shift) < 0.5 ? 'ok' : 'warn'], ['Ratio a/d', (P.a / P.d).toFixed(3) + (P.a / P.d <= 0.05 ? ' (narrow)' : '')]]);

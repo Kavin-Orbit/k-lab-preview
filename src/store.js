@@ -35,7 +35,10 @@ async function tx(store, mode, fn) {
 }
 const req = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 
-export const put = (store, item) => tx(store, 'readwrite', s => req(s.put(item)));
+let beforeSave = null;
+/** The app registers a hook that adds graph data and a thumbnail to each saved experiment. */
+export const setBeforeSave = f => { beforeSave = f; };
+export const put = (store, item) => { if (store === 'experiments' && beforeSave) { try { item = { ...item, ...beforeSave(item) }; } catch (e) { } } return tx(store, 'readwrite', s => req(s.put(item))); };
 export const get = (store, id) => tx(store, 'readonly', s => req(s.get(id)));
 export const all = store => tx(store, 'readonly', s => req(s.getAll()));
 export const del = (store, id) => tx(store, 'readwrite', s => req(s.delete(id)));

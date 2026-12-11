@@ -2,6 +2,7 @@
 import { $, tex, expandEq, fitCanvas, toast, ICON } from './util.js';
 import { openTutor } from './tutor-sheet.js';
 import * as store from '../store.js';
+import { captureAll } from './capture.js';
 
 /**
  * cfg: { id, code, title, adv, eq, eqLegend, model: [[term, text]], controls: [[key, label, min, max, step, fmt]],
@@ -14,7 +15,7 @@ export function simPage(root, cfg) {
   <div class="ws">
     <div class="stage"><canvas id="cv"></canvas>
       <div class="hud"><span id="hudL">${cfg.hud || ''}</span><span id="hudR"></span></div>
-      <div class="ctl"><button class="iconbtn" id="bSave" aria-label="Save experiment">${ICON.save}</button>${cfg.noReset ? '' : `<button class="iconbtn" id="bReset" aria-label="Reset">${ICON.reset}</button>`}${cfg.noPlay ? '' : `<button class="iconbtn" id="bPlay" aria-label="Play or pause">${ICON.pause}</button>`}</div></div>
+      <div class="ctl"><button class="iconbtn" id="bSave" aria-label="Save experiment">${ICON.save}</button><button class="iconbtn" id="bCmp" aria-label="Compare what is on screen now with a saved experiment">${ICON.compare}</button>${cfg.noReset ? '' : `<button class="iconbtn" id="bReset" aria-label="Reset">${ICON.reset}</button>`}${cfg.noPlay ? '' : `<button class="iconbtn" id="bPlay" aria-label="Play or pause">${ICON.pause}</button>`}</div></div>
     <div class="side grid"><div class="readouts" id="ro"></div>
       <details class="fold desk-open" open><summary>PARAMETERS</summary><div class="body" id="ctrls"></div></details></div>
     <div class="eqrow grid"><div class="eq" id="eq1">${tex(cfg.eq)}</div></div>
@@ -38,6 +39,10 @@ export function simPage(root, cfg) {
   $('#bSave', root).onclick = async () => {
     try { await store.put('experiments', { id: cfg.id + '-' + Date.now(), sim: cfg.id, createdAt: Date.now(), params: { ...P }, result: cfg.result ? cfg.result() : null }); toast('Experiment saved'); }
     catch (e) { toast('Could not save: ' + e.message); }
+  };
+  $('#bCmp', root).onclick = () => {
+    try { sessionStorage.setItem('klab.live', JSON.stringify({ id: 'live', sim: cfg.id, createdAt: Date.now(), params: JSON.parse(JSON.stringify(P)), result: cfg.result ? cfg.result() : null, ...captureAll(root) })); location.hash = '#/notebook/compare/live'; }
+    catch (e) { toast('Could not take a snapshot: ' + e.message); }
   };
   $('#bTutor', root).onclick = () => openTutor({ course: cfg.course, topic: cfg.topic, context: cfg.tutorContext });
   return api;

@@ -46,7 +46,7 @@ export function mount(root, saved) {
     for (let k = 0; k < n; k++) { const t = -Math.PI + 2 * Math.PI * k / n; re[k] = W.f(t); }
     FR.fft(re, im); const K = Math.min(40, Math.max(15, P.N)), xs = [], ys = [], used = [], uy = [];
     for (let k = 1; k <= K; k++) { const mag = 2 * Math.hypot(re[k], im[k]) / n; (k <= nUsed() ? (used.push(k), uy.push(mag)) : (xs.push(k), ys.push(mag))); }
-    plot(api.g1, [{ x: xs, y: ys, color: '#3A4250', stems: true, w: 3 }, { x: used, y: uy, color: '#5AA9FF', stems: true, w: 3 }], { title: 'Spectrum |b_n| from FFT (blue: harmonics in the sum)', xlabel: 'harmonic n', yr: [0, 1.35], yfmt: v => v.toFixed(2) });
+    plot(api.g1, [{ x: xs, y: ys, color: '#3A4250', stems: true, w: 3, name: 'all harmonics' }, { x: used, y: uy, color: '#5AA9FF', stems: true, w: 3, name: 'in the sum' }], { title: 'Spectrum |b_n| from FFT (blue: harmonics in the sum)', ylabel: '|b_n|', xlabel: 'harmonic n', yr: [0, 1.35], yfmt: v => v.toFixed(2) });
   }
   draw(); spectrum();
   let raf = 0, last = 0, lastN = 0; const tick = ts => { const d = Math.min(0.1, (ts - (last || ts)) / 1000); last = ts;

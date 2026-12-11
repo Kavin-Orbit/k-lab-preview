@@ -8,7 +8,7 @@ export function mount(root, saved) {
   let t = 0;
   const Lm = () => P.L * 1e-9, coeffs = () => { const w = P.mix; return w > 0 ? [{ n: P.n, c: Math.sqrt(1 - w) }, { n: P.n + 1, c: Math.sqrt(w) }] : [{ n: P.n, c: 1 }]; };
   const api = simPage(root, {
-    id: 'box', code: 'SIM-07 · PHY122 Quantum World', title: 'Particle in a box', params: P, graphs: 1,
+    id: 'box', code: 'SIM-07 · PHY310 Quantum World', adv: true, title: 'Particle in a box', params: P, graphs: 1,
     eq: String.raw`\begin{gathered}E_n=\frac{n^{2}h^{2}}{8mL^{2}},\qquad \psi_n(x)=\sqrt{\tfrac{2}{L}}\sin\frac{n\pi x}{L}\\ \Psi(x,t)=\sum_n c_n\psi_n(x)\,e^{-iE_nt/\hbar}\end{gathered}`,
     eqLegend: 'An electron (mass m) trapped between two infinitely high walls a distance L apart. Only standing waves that fit the box are allowed, so the energy comes in levels E_n that grow as n². A single level is a stationary state: |Ψ|² never changes. A mix of two levels makes the probability slosh back and forth with period h/(E₂ − E₁).',
     controls: [['L', 'Box width L', 0.2, 3, 0.01, v => v.toFixed(2) + ' nm'], ['n', 'Level n', 1, 6, 1, v => String(v)], ['mix', 'Mix in level n+1', 0, 0.9, 0.01, v => v === 0 ? 'none (pure state)' : (v * 100).toFixed(0) + '%']],
@@ -17,7 +17,7 @@ export function mount(root, saved) {
       ['Method', 'Exact: eigenfunctions and energies from the formulas, time evolution by phase factors e^(−iE_n t/ħ). No numerical integration error.'],
       ['Time', 'Real times are femtoseconds or shorter; the animation is slowed so one sloshing period lasts about 4 seconds.'],
       ['Validation', '3 automated tests: E₁ for L = 1 nm (0.376 eV), level ratios 4, 9, 16, normalisation of mixed states to 10⁻¹⁴.']],
-    course: 'PHY122 Introduction to Quantum Physics', topic: 'Particle in a box, stationary states and superposition',
+    course: 'PHY310 Quantum Mechanics (advanced exploration for a first-year student)', topic: 'Particle in a box, stationary states and superposition',
     tutorContext: () => [['Box width', P.L + ' nm (electron)'], ['State', P.mix > 0 ? `${(100 - P.mix * 100).toFixed(0)}% level ${P.n} + ${(P.mix * 100).toFixed(0)}% level ${P.n + 1}` : `pure level ${P.n}`], ['Energies', [1, 2, 3].map(k => `E${k} = ${(Q.boxEnergy(k, Lm()) / Q.EV).toFixed(4)} eV`).join(', ')]],
     onParam: () => { t = 0; }, onReset: () => { t = 0; }
   });
@@ -48,7 +48,7 @@ export function mount(root, saved) {
     const L = Lm(), lv = [1, 2, 3, 4, 5, 6].map(k => Q.boxEnergy(k, L) / Q.EV);
     api.readouts([['E' + P.n, (s.E1 / Q.EV).toFixed(4) + ' eV'], ['E' + (P.n + 1), (s.E2 / Q.EV).toFixed(4) + ' eV'], ['E' + (P.n + 1) + ' / E' + P.n, (s.E2 / s.E1).toFixed(4)],
       ['Slosh period h/ΔE', P.mix > 0 ? (s.Tslosh * 1e15).toFixed(3) + ' fs' : '—'], ['∫|Ψ|²dx', s.nm.toFixed(6), Math.abs(s.nm - 1) < 1e-6 ? 'ok' : 'warn'], ['⟨x⟩ / L', (s.ex / L).toFixed(3)]]);
-    plot(api.g1, lv.map((E, i) => ({ x: [0, 1], y: [E, E], color: i + 1 === P.n || (P.mix > 0 && i === P.n) ? '#FFB454' : '#5AA9FF', w: 2 })), { title: 'Energy levels E₁…E₆ in eV (amber: in use)', xlabel: '', yfmt: v => v.toFixed(1) });
+    plot(api.g1, lv.map((E, i) => ({ x: [0, 1], y: [E, E], color: i + 1 === P.n || (P.mix > 0 && i === P.n) ? '#FFB454' : '#5AA9FF', w: 2, name: 'E' + (i + 1) })), { title: 'Energy levels E₁…E₆ in eV (amber: in use)', ylabel: 'E (eV)', xlabel: '', yfmt: v => v.toFixed(1) });
   }
   let raf = 0, last = 0; const tick = ts => { const d = Math.min(0.1, (ts - (last || ts)) / 1000); last = ts; if (api.running) t += d; const s = frame(); if (ts - lastRO > 250) { ro(s); lastRO = ts; } raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
   return () => { cancelAnimationFrame(raf); fit.stop(); };
