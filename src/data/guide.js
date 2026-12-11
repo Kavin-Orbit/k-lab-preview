@@ -1,15 +1,15 @@
 // CR-05 · "What is this page?" cards. One entry per screen: what it is, how to use it, what the numbers mean, one thing to try.
 // Plain text only (no HTML). Kept short: each card should take about 30 seconds to read.
 
-const SIM_COMMON = 'Buttons on the picture: save (disk) keeps this exact set-up in your Notebook · compare (two panels) sets what is on screen now beside a saved experiment · reset starts again · play/pause. Tap the equation to enlarge it. Model card (below the graphs) states the exact model, method and tests.';
+const SIM_COMMON = 'Tap any readout (the boxes of numbers) to see what it means. Buttons on the picture: save (disk) keeps this exact set-up in your Notebook · compare (two panels) sets what is on screen now beside a saved experiment · reset starts again · play/pause. Tap the equation to enlarge it. Model card (below the graphs) states the exact model, method and tests.';
 
 export const GUIDE = {
   home: { title: 'Home', what: 'Your starting point: a note from Mom & Dad, tonight’s sky, where you left off, your progress and what to try next. Every part of K-Lab is one tap from here.',
-    how: ['Tonight: the Moon, the best planet to look for and the next ISS pass you can see, for your location (set it in Sky).', 'Carry on: the last places you opened. Your progress: problems solved and game results. Suggested next: the topic to revise first.', 'Simulation Lab: interactive physics, each built on a stated mathematical model.', 'Play · Study · Sky: games (coming in M5), problem sets and maths tools, the Formula Explorer, tonight’s sky and your Lab Notebook.', 'Settings (top right): backup, offline status, and the AI tutor choice.', 'The ⓘ button at the top of any screen opens a card like this one; the ☾ button next to it changes the colours (Dark, Midnight blue, Light).'],
+    how: ['Tonight: the Moon, the best planet to look for and the next ISS pass you can see, for your location (set it in Sky).', 'Carry on: the last places you opened. Your progress: problems solved and game results. Suggested next: the topic to revise first.', 'Simulation Lab: interactive physics, each built on a stated mathematical model.', 'The menu: Home, Lab (simulations and the two games), Study (problems, formulas, maths tools), Notebook (notes, saved experiments, Insights) and Sky.', 'Settings (top right): backup, offline status, and the AI tutor choice.', 'The ⓘ button at the top of any screen opens a card like this one; the ☾ button next to it changes the colours (Dark, Midnight blue, Light).'],
     nums: ['SIM-01 · PHY111 on a card means simulation 1, linked to your PHY111 course.', '“Advanced exploration” marks material from later-year courses: a first look, not first-year work.'],
     try: 'Open “Start here” for a one-page tour, then try Kepler orbits.' },
   lab: { title: 'Lab: all simulations', what: 'Every simulation, grouped: classical and relativity, Quantum World, computational physics and experimental (lab-session) tools.',
-    how: ['Tap a card to open it.', 'Saved experiments at the bottom: Open restores the exact settings; Details shows graphs, export and compare.', 'The Lab Notebook panel at the top opens notes, Compare, Export and Insights.'],
+    how: ['Tap a card to open it.', 'Saved experiments at the bottom: Open restores the exact settings; Details shows graphs, export and compare.', 'The two games, Slingshot and Photon, are at the top of the Lab page. Notes, Compare, Export and Insights are under Notebook in the menu.'],
     nums: ['Every simulation checks its own accuracy while it runs (for example, energy error) and shows it on screen.'],
     try: 'Open Theory vs Reality, change the launch angle, and see how air drag changes the best angle.' },
   play: { title: 'Play', what: 'Physics games. Real physics, set as puzzles; every level has been solved by a computer first.', how: ['Slingshot: space missions with gravity assists.', 'Photon: light puzzles with mirrors, glass, prisms and lenses.'], nums: ['Slingshot gives stars for saving fuel; Photon marks each level solved.'], try: 'Start Slingshot level 1.' },
@@ -107,7 +107,7 @@ export const GUIDE = {
 
   // ---------- sky ----------
   sky: { title: 'Tonight’s sky', what: 'The whole sky above you, right now, as if lying on your back looking up. Centre = straight overhead; edge = the horizon all round.',
-    how: ['North is at the top but East is on the left: correct when you hold the screen above your head facing north.', 'It updates by itself every 30 seconds. Drag Time to see −12 h to +36 h; Now brings it back.', 'Choose Ahmedabad, Mumbai, or Use my location.', 'Tap any star, planet or the Moon to identify it.'],
+    how: ['North is at the top but East is on the left: correct when you hold the screen above your head facing north.', 'It updates by itself every 30 seconds. Drag Time to see −12 h to +36 h; Now brings it back.', 'Choose Ahmedabad, Mumbai, or Use my location.', 'Tap any star, planet or the Moon to identify it.', 'Zoom with + and − (or pinch, or the mouse wheel); when zoomed in, drag to move around and see more star names. ⟲ resets the view.'],
     nums: ['Faint inner rings: 30° and 60° above the horizon.', 'Observing list: 68° · S means look south, about two-thirds of the way up.', 'ISS passes: it looks like a bright, steady star crossing in a few minutes. “Orbit data 0.6 days old” is refreshed daily.', 'Star colours are real: bluish stars are hotter, orange ones cooler.'],
     try: 'Find the next ISS pass that climbs above 40°, set an alarm, and watch it.' },
 
@@ -115,7 +115,7 @@ export const GUIDE = {
   notebook: { title: 'Lab Notebook: notes', what: 'Your notes, with proper maths and a calculator beside each one.',
     how: ['New note opens the editor.', 'Notes are stored on this device and included in backups.'], nums: [], try: 'Start a note about the last simulation you used.' },
   note: { title: 'Writing a note', what: 'A note with maths, a calculator and links to saved experiments.',
-    how: ['Maths: $v=u+at$ inside a sentence, $$E=mc^2$$ on its own line. The preview shows it typeset.', 'Calculator: type 2*pi*sqrt(0.8/g) and press Enter. Store values with v0 = 20 and reuse them. “Insert last into note” copies the result in.', 'Link a saved experiment to keep its settings and graphs with your note.', 'Notes save automatically.'],
+    how: ['Maths: use the maths keys above the box (fraction, power, √, Greek letters and more); they add the maths markers for you. Or type $v=u+at$ inside a sentence, $$E=mc^2$$ on its own line. The preview shows it typeset.', 'Calculator: type 2*pi*sqrt(0.8/g) and press Enter. Store values with v0 = 20 and reuse them. “Insert last into note” copies the result in.', 'Link a saved experiment to keep its settings and graphs with your note.', 'Notes save automatically.'],
     nums: ['Constants such as g, c, G, h and qe (electron charge) are built in, in SI units. Your own name for a value wins over a constant with the same name.'],
     try: 'Calculate the period of a 1 m pendulum: T = 2*pi*sqrt(1/g).' },
   experiments: { title: 'Saved experiments', what: 'Everything you saved with the save button on a simulation.',
@@ -138,7 +138,7 @@ export const START = {
     ['#/study', 'Study', 'PHY111, PHY112, MAT281, MAT256 and MAT248 problems with hints and full solutions; the Formula Explorer; maths tools with 3D pictures.'],
     ['#/sky', 'Sky', 'Tonight’s sky over Ahmedabad: planets, Moon, stars and when to see the Space Station.'],
     ['#/notebook', 'Notebook', 'Notes with maths and a calculator; saved experiments; Compare, Export and Insights.'],
-    ['#/play', 'Play', 'Two physics games: Slingshot (space missions with gravity assists) and Photon (light puzzles with mirrors, prisms and lenses).'],
+    ['#/play', 'Play (in Lab)', 'Two physics games: Slingshot (space missions with gravity assists) and Photon (light puzzles with mirrors, prisms and lenses). Find them at the top of the Lab page.'],
     ['#/settings', 'Settings', 'Backups and offline status. Make a backup now and then.']],
   tips: ['Every screen has an ⓘ button at the top that explains it.', 'Ask tutor sends what you are looking at to the AI tutor, which helps with hints rather than just answers.', 'Install K-Lab on your home screen so it opens like an app and works offline.']
 };

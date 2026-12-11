@@ -19,7 +19,7 @@ export function mount(root) {
   let site = loadSite(), offsetH = 0, sat = null, tleText = '', stopped = false, hover = null;
   root.innerHTML = `<div class="top"><div><div class="code">SKY · <span id="locName"></span></div><h1 class="h1" id="skyTitle">Tonight’s sky</h1></div><button class="btn g sm" id="bTutor">Ask tutor</button></div>
   <div id="ageNote"></div>
-  <div class="ws skyws"><div class="stage" id="skyStage" style="aspect-ratio:auto;height:min(78vh,640px)"><canvas id="sky" style="width:100%;height:100%"></canvas><div class="hud"><span id="hudL"></span><span id="hudR"></span></div></div>
+  <div class="ws skyws"><div class="stage" id="skyStage" style="aspect-ratio:auto;height:min(78vh,640px)"><canvas id="sky" style="width:100%;height:100%;touch-action:pan-y"></canvas><div class="hud"><span id="hudL"></span><span id="hudR"></span></div><div class="ctl"><span id="zInfo" class="ztxt"></span><button class="iconbtn" id="zOut" aria-label="Zoom out">−</button><button class="iconbtn" id="zIn" aria-label="Zoom in">+</button><button class="iconbtn" id="zReset" aria-label="Reset view">⟲</button></div></div>
     <div class="side grid"><div class="readouts" id="ro"></div>
       <details class="fold desk-open" open><summary>TIME AND PLACE</summary><div class="body">
         <div class="ctrl"><div class="lab"><span>Time</span><b id="tLab"></b></div><input type="range" id="tSlide" min="-12" max="36" step="0.25" value="0"></div>
@@ -38,6 +38,10 @@ export function mount(root) {
         <dt>Refraction</dt><dd>The air lifts objects near the horizon by up to about half a degree; the switch shows the sky with or without it.</dd></dl></div></details></div></div>`;
   const cv = $('#sky', root), F = fitCanvas(cv, () => draw()), ctx = cv.getContext('2d');
   const now = () => new Date(Date.now() + offsetH * 3600000);
+  // B4: zoom and pan (pinch, drag, mouse wheel, or the + − buttons)
+  const view = { z: 1, px: 0, py: 0 };
+  const clampView = () => { const { w, h } = F.get(), R0 = Math.min(w, h - 34) / 2 - 34, lim = R0 * view.z; view.z = Math.min(6, Math.max(1, view.z)); if (view.z === 1) { view.px = 0; view.py = 0; } view.px = Math.max(-lim, Math.min(lim, view.px)); view.py = Math.max(-lim, Math.min(lim, view.py)); cv.style.touchAction = view.z > 1 ? 'none' : 'pan-y'; $('#zInfo', root).textContent = view.z > 1 ? '×' + view.z.toFixed(1) : ''; };
+  const zoomAt = (f, x, y) => { const { w, h } = F.get(), cx = w / 2 + view.px, cy = (h + 34) / 2 + view.py, nz = Math.min(6, Math.max(1, view.z * f)), k = nz / view.z; view.px += (x - cx) * (1 - k); view.py += (y - cy) * (1 - k); view.z = nz; clampView(); draw(); };
   const setLoc = () => { $('#locName', root).textContent = `${(site.name || 'My location').toUpperCase()} · ${site.lat.toFixed(2)}° N, ${site.lon.toFixed(2)}° E`; root.querySelectorAll('[data-site]').forEach(b => b.className = 'btn sm ' + (b.dataset.site === site.name ? '' : 'g')); };
   root.querySelectorAll('[data-site]').forEach(b => b.onclick = () => { site = { name: b.dataset.site, ...SITES[b.dataset.site] }; localStorage.setItem('klab.site', JSON.stringify(site)); setLoc(); refreshLists(); draw(); });
   $('#bGeo', root).onclick = () => { if (!navigator.geolocation) return toast('Location is not available in this browser');
@@ -51,39 +55,41 @@ export function mount(root) {
   let objects = [];
   function draw() {
     if (stopped) return; const { w, h, dpr } = F.get(); if (w < 50) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const t = now(), jde = jdTT(t), lst = lstAt(t, site.lon), phi = site.lat * D2R, refr = $('#cRefr', root).checked, cx = w / 2, cy = (h + 34) / 2, R = Math.min(w, h - 34) / 2 - 34;
+    const t = now(), jde = jdTT(t), lst = lstAt(t, site.lon), phi = site.lat * D2R, refr = $('#cRefr', root).checked, cx = w / 2, cy = (h + 34) / 2, R0 = Math.min(w, h - 34) / 2 - 34, phone = R0 < 220;
+    // B4 zoom and pan: the map is scaled by view.z about its centre and shifted by (view.px, view.py)
+    const R = R0 * view.z, mcx = cx + view.px, mcy = cy + view.py;
     const sun = position('Sun', t, site), sunAlt = sun.alt * R2D;
-    const proj = (az, alt) => { const r = R * (90 - alt) / 90; return [cx - r * Math.sin(az), cy - r * Math.cos(az)]; };   // azimuth equidistant, east on the left
+    const proj = (az, alt) => { const r = R * (90 - alt) / 90; return [mcx - r * Math.sin(az), mcy - r * Math.cos(az)]; };   // azimuth equidistant, east on the left
     const A = alt => refr ? alt + refraction(alt) : alt;
     ctx.clearRect(0, 0, w, h);
-    const day = Math.max(0, Math.min(1, (sunAlt + 12) / 12)), g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+    const day = Math.max(0, Math.min(1, (sunAlt + 12) / 12)), g = ctx.createRadialGradient(mcx, mcy, 0, mcx, mcy, R);
     g.addColorStop(0, `rgb(${Math.round(8 + 30 * day)},${Math.round(12 + 60 * day)},${Math.round(24 + 110 * day)})`); g.addColorStop(1, `rgb(${Math.round(14 + 60 * day)},${Math.round(20 + 90 * day)},${Math.round(36 + 130 * day)})`);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill();
-    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.clip();
-    ctx.strokeStyle = 'rgba(139,147,160,.18)'; ctx.lineWidth = 1; [30, 60].forEach(a => { ctx.beginPath(); ctx.arc(cx, cy, R * (90 - a) / 90, 0, 2 * Math.PI); ctx.stroke(); });
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mcx, mcy, R, 0, 2 * Math.PI); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(mcx, mcy, R, 0, 2 * Math.PI); ctx.clip();
+    ctx.strokeStyle = 'rgba(139,147,160,.18)'; ctx.lineWidth = 1; [30, 60].forEach(a => { ctx.beginPath(); ctx.arc(mcx, mcy, R * (90 - a) / 90, 0, 2 * Math.PI); ctx.stroke(); });
     const starAlpha = Math.max(0.15, 1 - day * 0.95);
     // stars (J2000 → date)
     const hz = (raD, decD) => { const [ra, dec] = precessFromJ2000(raD * D2R, decD * D2R, jde); const [az, alt] = toHorizon(ra, dec, lst, phi); return [az, A(alt * R2D)]; };
     if ($('#cLines', root).checked) { ctx.strokeStyle = `rgba(90,169,255,${0.35 * starAlpha + 0.05})`; ctx.lineWidth = 1;
       for (const fig of LINES) for (const seg of fig) { ctx.beginPath(); let on = false; for (const [ra, dec] of seg) { const [az, alt] = hz(ra, dec); if (alt < -2) { on = false; continue; } const [x, y] = proj(az, alt); on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; } ctx.stroke(); }
-      ctx.font = '10px PlexMono, monospace'; ctx.fillStyle = `rgba(139,147,160,${0.75 * starAlpha})`; ctx.textAlign = 'center';
-      for (const [ra, dec, name, rank] of CONS) { if (+rank > (R < 220 ? 0 : 2)) continue; const [az, alt] = hz(ra, dec); if (alt < 8) continue; const [x, y] = proj(az, alt); ctx.fillText(name, x, y); } }
+      ctx.font = (phone ? '11px' : '10px') + ' PlexMono, monospace'; ctx.fillStyle = `rgba(139,147,160,${0.75 * starAlpha})`; ctx.textAlign = 'center';
+      for (const [ra, dec, name, rank] of CONS) { if (+rank > (R < 220 ? 0 : R < 600 ? 2 : 3)) continue; const [az, alt] = hz(ra, dec); if (alt < 8) continue; const [x, y] = proj(az, alt); ctx.fillText(name, x, y); } }
     objects = [];
     for (const s of STARS) { const [az, alt] = hz(s[0], s[1]); if (alt < 0) continue; const [x, y] = proj(az, alt), r = Math.max(0.6, 3.1 - 0.55 * s[2]);
       ctx.globalAlpha = starAlpha * Math.min(1, 1.2 - s[2] / 6); ctx.fillStyle = starColor(s[3]); ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
-      if (s[4] && s[2] < (R < 220 ? 0.5 : 1.6) && starAlpha > 0.4) { ctx.font = '10px PlexSans, sans-serif'; ctx.fillStyle = 'rgba(232,234,237,.75)'; const lft = x > cx + R * 0.6; ctx.textAlign = lft ? 'right' : 'left'; ctx.fillText(s[4], lft ? x - r - 3 : x + r + 3, y + 3); }
+      if (s[4] && s[2] < (R < 220 ? 0.5 : R < 450 ? 1.6 : R < 900 ? 2.6 : 3.5) && starAlpha > 0.4) { ctx.font = (phone ? '12px' : '10.5px') + ' PlexSans, sans-serif'; ctx.fillStyle = 'rgba(232,234,237,.8)'; const lft = x > w - 110; ctx.textAlign = lft ? 'right' : 'left'; ctx.fillText(s[4], lft ? x - r - 3 : x + r + 3, y + 3); }
       if (s[4]) objects.push({ x, y, name: s[4], kind: `star · magnitude ${s[2]}`, alt, az }); }
     // planets, Moon, Sun
     for (const b of BODIES) { const p = b === 'Sun' ? sun : position(b, t, site), alt = A(p.alt * R2D); if (alt < -1) continue; const [x, y] = proj(p.az, alt);
       if (b === 'Moon') { const mp = moonPhase(t), r = 9; ctx.fillStyle = '#2A3039'; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = '#E8EAED'; ctx.beginPath();
         const k = mp.fraction * 2 - 1, s = mp.waxing ? 1 : -1; ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2, s < 0); ctx.ellipse(x, y, Math.abs(k) * r, r, 0, Math.PI / 2, -Math.PI / 2, (k > 0) === (s > 0)); ctx.fill(); }
       else { ctx.fillStyle = PCOL[b]; ctx.beginPath(); ctx.arc(x, y, b === 'Sun' ? 10 : b === 'Venus' || b === 'Jupiter' ? 5.5 : 4.5, 0, 2 * Math.PI); ctx.fill(); }
-      ctx.font = '600 11px PlexSans, sans-serif'; ctx.fillStyle = PCOL[b]; const lft = x > cx + R * 0.45; ctx.textAlign = lft ? 'right' : 'left'; ctx.fillText(b, lft ? x - 12 : x + 12, y - 8);   // label inward near the right edge so it is not cut off
+      ctx.font = '600 ' + (phone ? '12.5px' : '11px') + ' PlexSans, sans-serif'; ctx.fillStyle = PCOL[b]; const lft = x > w - 110; ctx.textAlign = lft ? 'right' : 'left'; ctx.fillText(b, lft ? x - 12 : x + 12, y - 8);   // label inward near the right edge so it is not cut off
       objects.push({ x, y, name: b, kind: b === 'Sun' ? 'our star' : b === 'Moon' ? `${Math.round(moonPhase(t).fraction * 100)}% lit` : 'planet', alt, az: p.az, dist: p.dist }); }
     // ISS right now
     if (sat) { const l = look(sat, t, site); if (l && l.el > 0) { const [x, y] = proj(l.az * D2R, l.el); ctx.strokeStyle = '#4ADE80'; ctx.lineWidth = 2; ctx.strokeRect(x - 5, y - 5, 10, 10); ctx.fillStyle = '#4ADE80'; ctx.font = '600 11px PlexSans, sans-serif'; ctx.fillText('ISS', x + 9, y + 4); objects.push({ x, y, name: 'ISS', kind: `${Math.round(l.range)} km away`, alt: l.el, az: l.az * D2R }); } }
     ctx.restore();
-    ctx.strokeStyle = '#3A4250'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
+    ctx.strokeStyle = '#3A4250'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mcx, mcy, R, 0, 2 * Math.PI); ctx.stroke();
     ctx.font = '600 12px PlexMono, monospace'; ctx.fillStyle = '#8B93A0'; ctx.textAlign = 'center';
     [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(([l, a]) => { const [x, y] = proj(a * D2R, -7); ctx.fillText(l, x, y + 4); });
     if (hover) { const o = hover; ctx.fillStyle = 'rgba(10,11,13,.9)'; const txt = `${o.name} · ${o.kind} · altitude ${o.alt.toFixed(1)}°, ${compass(o.az * R2D)} (${(o.az * R2D).toFixed(0)}°)`; ctx.font = '12px PlexSans, sans-serif'; const tw = ctx.measureText(txt).width;
@@ -93,7 +99,18 @@ export function mount(root) {
     $('#tLab', root).textContent = offsetH === 0 ? 'now' : `${offsetH > 0 ? '+' : ''}${offsetH} h · ${IST(t)}`;
     readouts(t, sun);
   }
-  cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 22; for (const o of objects) { const d = Math.hypot(o.x - x, o.y - y); if (d < bd) { bd = d; best = o; } } hover = best; draw(); });
+  const pts = new Map(); let pinch = null, dragged = false;
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); dragged = false; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: view.z }; } if (view.z > 1 || pts.size === 2) cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const r = cv.getBoundingClientRect();
+    if (pts.size === 2 && pinch) { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); zoomAt((pinch.z * d / pinch.d) / view.z, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); dragged = true; return; }
+    if (view.z > 1) { const dx = e.clientX - p.x, dy = e.clientY - p.y; if (Math.abs(dx) + Math.abs(dy) > 3) dragged = true; view.px += dx; view.py += dy; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); clampView(); draw(); } });
+  ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; }));
+  cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  $('#zIn', root).onclick = () => { const { w, h } = F.get(); zoomAt(1.5, w / 2, (h + 34) / 2); };
+  $('#zOut', root).onclick = () => { const { w, h } = F.get(); zoomAt(1 / 1.5, w / 2, (h + 34) / 2); };
+  $('#zReset', root).onclick = () => { view.z = 1; clampView(); draw(); };
+  clampView();
+  cv.addEventListener('click', e => { if (dragged) { dragged = false; return; } const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 22; for (const o of objects) { const d = Math.hypot(o.x - x, o.y - y); if (d < bd) { bd = d; best = o; } } hover = best; draw(); });
   let lastRO = 0;
   function readouts(t, sun) {
     if (Date.now() - lastRO < 400) return; lastRO = Date.now();

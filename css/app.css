@@ -249,3 +249,14 @@ body.sky-dark canvas{background:transparent}
 .xtile:hover{background:var(--s2)} .xtile .xic{width:40px;height:40px;border-radius:10px;background:var(--s2);display:flex;align-items:center;justify-content:center;color:var(--blue);flex-shrink:0}
 .xtile .xic svg{width:22px;height:22px} .xtile .t{display:block;font:500 17px var(--sans)} .xtile .m{display:block;font-size:13px;color:var(--mu);margin-top:2px;line-height:1.35}
 :root[data-theme=light] .xtile{box-shadow:0 1px 2px rgba(20,23,28,.06),0 0 0 1px #E3E7EC}
+.gamesrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:8px}
+/* B3 readout meanings */
+.ws:not(.skyws) .ro{cursor:help}
+.ws:not(.skyws) .ro .k::after{content:' ⓘ';opacity:.55}
+.ropop{position:fixed;z-index:70;background:var(--s2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ropop b{display:block;font:500 12.5px var(--mono);color:var(--blue);margin-bottom:3px}
+/* B2 maths keys */
+.mkb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.mk{min-width:40px;height:38px;padding:0 8px;border-radius:8px;background:var(--s2);color:var(--tx);font:500 15px var(--sans);border:1px solid var(--line)}
+.mk:hover{border-color:var(--blue)} .mkw{font-size:13px}
+#skyStage .iconbtn{font-size:20px;color:var(--tx)} #skyStage .ztxt{align-self:center;font:500 12px var(--mono);color:#9DA5B1;margin-right:4px}

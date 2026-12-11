@@ -9,8 +9,8 @@ export const VERSION = '2.0.0-m5';
 
 const NAV = [['home', 'HOME', '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
   ['lab', 'LAB', '<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)" fill="none" stroke="currentColor" stroke-width="1.7"/>'],
-  ['play', 'PLAY', '<path d="M4 15a8 8 0 0 1 16 0M12 15l4-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/>'],
   ['study', 'STUDY', '<path d="M5 5h14M5 5l7 7-7 7h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'],
+  ['notebook', 'NOTEBOOK', '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z M8 17h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'],
   ['sky', 'SKY', '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>']];
 const LOGO = '<svg viewBox="0 0 100 100" width="40" height="40"><rect x="3" y="3" width="94" height="94" rx="14" fill="none" stroke="#5AA9FF" stroke-width="5"/><text x="14" y="27" font-family="PlexMono" font-size="15" fill="#5AA9FF">16</text><text x="50" y="74" font-family="Plex" font-weight="600" font-size="52" fill="currentColor" text-anchor="middle">K</text></svg>';
 
@@ -53,6 +53,7 @@ function thumb(id) {
   return S(`<text x="120" y="64" text-anchor="middle" font-family="PlexMono" font-size="11" fill="#5D6470">IN DEVELOPMENT</text>`);
 }
 const XICON = Object.fromEntries([...NAV.map(([k, l, svg]) => [k, `<svg viewBox="0 0 24 24">${svg}</svg>`]),
+  ['play', '<svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M12 15l4-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>'],
   ['book', '<svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z M8 17h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'],
   ['start', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>']]);
 const simCard = s => `<a class="card" ${s.live ? `href="#/lab/${s.id}"` : 'aria-disabled="true" style="opacity:.55;pointer-events:none"'}><div class="code">${s.code}${s.adv ? ' <span class="badge adv">ADVANCED EXPLORATION</span>' : ''}</div><div class="thumb">${thumb(s.id)}</div><div class="t">${s.name}</div><div class="m">${s.meta}</div></a>`;
@@ -73,7 +74,7 @@ const VIEWS = {
       ['#/start', 'start', 'Start here', 'A one-page tour of K-Lab']].map(([h, ic, t, m]) => `<a class="xtile" href="${h}"><span class="xic">${XICON[ic]}</span><span><span class="t">${t}</span><span class="m">${m}</span></span></a>`).join('')}</div>` }); },
   lab: async root => { root.innerHTML = `<div class="top"><div><div class="code">PHYSICS LAB</div><h1 class="h1">Simulations</h1></div></div>
       <p class="lead">Every simulation runs a stated mathematical model with live accuracy checks. Open the model card on any simulation to see the equations, method and tests.</p>
-      <a class="panel row" href="#/notebook" style="text-decoration:none;color:inherit;justify-content:space-between;margin-bottom:8px"><div><div class="code">LAB NOTEBOOK</div><div style="font:500 17px var(--sans)">Notes with maths, a calculator, Compare, Export and Insights</div></div><span class="btn g sm">Open</span></a>
+      <div class="gamesrow"><a class="panel row" href="#/play/slingshot" style="text-decoration:none;color:inherit;justify-content:space-between"><div><div class="code">GAME · GRAVITY</div><div style="font:500 17px var(--sans)">Slingshot</div><div class="small muted">Plan space missions with gravity assists</div></div><span class="btn g sm">Play</span></a><a class="panel row" href="#/play/photon" style="text-decoration:none;color:inherit;justify-content:space-between"><div><div class="code">GAME · LIGHT</div><div style="font:500 17px var(--sans)">Photon</div><div class="small muted">Guide light with mirrors, prisms and lenses</div></div><span class="btn g sm">Play</span></a></div>
       <div class="h2">CLASSICAL AND RELATIVITY</div><div class="cards">${SIMS.map(simCard).join('')}</div><div class="h2">QUANTUM WORLD</div><p class="small muted">Advanced exploration · PHY310 Quantum Mechanics, a later-year course. A first look, beyond first-year work.</p><div class="cards">${QUANTUM.map(simCard).join('')}</div><div class="h2">COMPUTATIONAL PHYSICS</div><div class="cards">${COMPUTE.map(simCard).join('')}</div><div class="h2">EXPERIMENTAL PHYSICS</div><p class="small muted">For your PHY121 and PHY122 lab sessions.</p><div class="cards">${EXPER.map(simCard).join('')}</div><div class="h2">SAVED EXPERIMENTS</div><p class="small muted">Compare, export graphs and write notes in the <a href="#/notebook/experiments">Lab Notebook</a>.</p><div id="saved" class="grid"></div>`;
     const ex = (await store.all('experiments').catch(() => [])).sort((a, b) => b.createdAt - a.createdAt);
     $('#saved', root).innerHTML = ex.length ? ex.slice(0, 20).map(e => `<div class="panel row" style="justify-content:space-between"><div><div class="small">${esc(SIMNAME[e.sim] || e.sim)} · ${new Date(e.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div><div class="code">${esc(Object.entries(e.params).filter(([k, v]) => !['speed', 'areas', 'twin', 'dth', 'show', 'scen', 'ball', 'rows', 'v'].includes(k) && typeof v !== 'object').map(([k, v]) => k + '=' + v).join(' · '))}</div></div><div class="row"><a class="btn g sm" href="#/lab/${e.sim}/${e.id}">Open</a><a class="btn g sm" href="#/notebook/exp/${e.id}">Details</a><button class="btn g sm" data-del="${e.id}">Delete</button></div></div>`).join('')
@@ -128,7 +129,7 @@ async function route() {
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/'); const main = $('#main'); applyTheme(parts[0] === 'sky'); if (parts[0] !== 'sky') document.body.classList.remove('sky-dark');
   placeLabel(parts).then(l => { if (l) import('./dashboard.js').then(D => D.remember(location.hash, l)); });
   if (unmount) { try { unmount(); } catch (e) { } unmount = null; }
-  const sec = parts[0] === 'settings' || parts[0] === 'start' ? 'home' : parts[0];
+  const sec = parts[0] === 'settings' || parts[0] === 'start' ? 'home' : parts[0] === 'play' ? 'lab' : parts[0];
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === sec));
   window.scrollTo(0, 0);
   if (parts[0] === 'sky') { const m = await import('./skyview.js'); unmount = m.mount(main); visit('sky'); return; }

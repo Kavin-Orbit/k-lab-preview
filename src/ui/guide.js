@@ -2,6 +2,7 @@
 import { GUIDE, guideKey } from '../data/guide.js';
 import { esc, toast } from './util.js';
 import { THEMES, getTheme, nextTheme } from './theme.js';
+import { meaning } from '../data/readouts.js';
 
 const SEEN = 'klab.guideSeen';
 const seen = () => { try { return JSON.parse(localStorage.getItem(SEEN) || '{}'); } catch (e) { return {}; } };
@@ -58,4 +59,19 @@ export function installGuide(main) {
   };
   new MutationObserver(ensure).observe(main, { childList: true, subtree: true });
   ensure();
+  // B3: tap a readout on a simulation to see what it means
+  let pop = null; const closePop = () => { if (pop) { pop.remove(); pop = null; } };
+  main.addEventListener('click', e => {
+    const ro = e.target.closest('.ws:not(.skyws) .ro'); const m = /^#\/?lab\/([a-z]+)/.exec(location.hash);
+    if (!ro || !m) return; const k = ro.querySelector('.k'); if (!k) return;
+    const label = k.textContent.trim(), txt = meaning(m[1], label); closePop(); if (!txt) return;
+    pop = document.createElement('div'); pop.className = 'ropop'; pop.setAttribute('role', 'tooltip');
+    pop.innerHTML = `<b>${esc(label)}</b><div>${esc(txt)}</div>`; document.body.appendChild(pop);
+    const r = ro.getBoundingClientRect(), w = Math.min(320, innerWidth - 16), left = Math.max(8, Math.min(innerWidth - w - 8, r.left));
+    pop.style.width = w + 'px'; pop.style.left = left + 'px';
+    const below = r.bottom + 6, h = pop.offsetHeight; pop.style.top = (below + h < innerHeight - 70 ? below : Math.max(8, r.top - h - 6)) + 'px';
+    e.stopPropagation();
+  });
+  document.addEventListener('click', e => { if (pop && !e.target.closest('.ropop')) closePop(); });
+  window.addEventListener('scroll', closePop, { passive: true }); window.addEventListener('hashchange', closePop);
 }
