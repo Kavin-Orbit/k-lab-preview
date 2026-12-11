@@ -1,0 +1,24 @@
+name: Daily sky data
+on:
+  schedule:
+    - cron: '35 0 * * *'     # 06:05 IST every day
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch ISS orbit data and NASA picture
+        env:
+          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+        run: python3 tools/fetch_sky_data.py
+      - name: Save changes
+        run: |
+          git config user.name "K-Lab bot"
+          git config user.email "k-lab-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Daily sky data $(date -u +%F)"
+          git push
