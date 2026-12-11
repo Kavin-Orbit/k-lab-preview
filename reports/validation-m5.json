@@ -1,5 +1,5 @@
 {
- "date": "2026-12-11T14:45:27.612Z",
+ "date": "2026-12-11T14:57:01.018Z",
  "results": [
   {
    "module": "Slingshot engine",
@@ -54,6 +54,62 @@
    "name": "Stars: ★★★ within 10% of the solver’s best, ★★ within 35%, ★ otherwise",
    "value": "3, 2, 1",
    "threshold": "3, 2, 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Photon engine",
+   "name": "Refraction obeys Snell’s law n₁ sinθ₁ = n₂ sinθ₂ (air → glass, 1° to 89°)",
+   "value": "1.1e-16",
+   "threshold": "< 1e-12",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Photon engine",
+   "name": "Total internal reflection starts at the critical angle arcsin(1/n) = 41.248° (crown glass, 589 nm)",
+   "value": "refracts just below · reflects just above",
+   "threshold": "refracts · reflects",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Photon engine",
+   "name": "Glass indices at 587.6 nm vs the Schott catalogue (BK7 1.5168, SF10 1.7283)",
+   "value": "BK7 1.5168 · SF10 1.7283",
+   "threshold": "within 0.002",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Photon engine",
+   "name": "60° flint prism, green light: smallest deviation found by tracing (60.56°) vs the minimum-deviation formula (60.55°), giving back n = 1.7368",
+   "value": "0.017°",
+   "threshold": "< 0.05°",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Photon engine",
+   "name": "Thin lens (f = 2.5): parallel rays all cross the axis at the focal point",
+   "value": "spread 0.0e+0 at x = f",
+   "threshold": "< 1e-9",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Photon levels",
+   "name": "Every level solved by the automatic solver, on the placement grid, within its piece budget (pieces used / allowed)",
+   "value": "15/15 · 1:1/1 2:2/2 3:1/1 4:2/2 5:1/1 6:1/1 7:2/2 8:1/1 9:1/1 10:2/2 11:1/1 12:1/1 13:1/1 14:1/1 15:2/2",
+   "threshold": "15/15",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "module": "Photon levels",
+   "name": "A colour target refuses the wrong colour (level 11 solution aimed at a blue-only target)",
+   "value": "wrong",
+   "threshold": "not lit",
    "pass": true,
    "detail": ""
   }

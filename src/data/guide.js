@@ -12,8 +12,13 @@ export const GUIDE = {
     how: ['Tap a card to open it.', 'Saved experiments at the bottom: Open restores the exact settings; Details shows graphs, export and compare.', 'The Lab Notebook panel at the top opens notes, Compare, Export and Insights.'],
     nums: ['Every simulation checks its own accuracy while it runs (for example, energy error) and shows it on screen.'],
     try: 'Open Theory vs Reality, change the launch angle, and see how air drag changes the best angle.' },
-  play: { title: 'Play', what: 'Physics games. Real physics, set as puzzles; every level has been solved by a computer first.', how: ['Slingshot: space missions with gravity assists.', 'Photon: laser optics puzzles (arriving next).'], nums: ['Stars reward efficiency: fuel in Slingshot.'], try: 'Start Slingshot level 1.' },
+  play: { title: 'Play', what: 'Physics games. Real physics, set as puzzles; every level has been solved by a computer first.', how: ['Slingshot: space missions with gravity assists.', 'Photon: light puzzles with mirrors, glass, prisms and lenses.'], nums: ['Slingshot gives stars for saving fuel; Photon marks each level solved.'], try: 'Start Slingshot level 1.' },
   slingshot: { title: 'Slingshot: levels', what: 'Ten space missions, from your first orbit change to a Voyager-style grand tour.', how: ['Levels open one after another.', 'Replay any level for more stars.'], nums: ['★★★ = within 10% of the least fuel the computer found; ★★ = within 35%.'], try: 'Level 2 teaches launch windows: why Mars missions launch every 26 months.' },
+  photon: { title: 'Photon: levels', what: 'Fifteen light puzzles: reflection, refraction, total internal reflection, colours and lenses.', how: ['Levels open one after another; replay any level.'], nums: [], try: 'Level 11 splits white light into a rainbow, as Newton did.' },
+  'photon-level': { title: 'Photon: a puzzle', what: 'Guide the light into the targets using the pieces you are given.',
+    how: ['Tap a piece button (for example “Mirror ×1”) to put it on the board.', 'Drag a piece to move it. Tap a piece to select it, then turn it with ⟲ and ⟳ (15° each). Remove takes it back.', 'The light updates instantly. Grey walls absorb light; pieces marked “fixed” cannot be moved.', 'On a computer: R turns the selected piece, Delete removes it.'],
+    nums: ['White targets need all the light, every colour and every ray of a wide beam. A coloured target needs that colour only: a wrong colour turns its ring red.', 'Prisms are dense flint glass; blocks and right-angle prisms are crown glass. Real refractive indices.'],
+    try: 'Turn a mirror one step at a time and watch the reflected beam move twice as far as the mirror turns.' },
   'slingshot-level': { title: 'Slingshot: a mission', what: 'Plan a launch from Earth. The planets move while you fly, and their gravity bends your path.',
     how: ['Wait: how many days to wait before launching (the planets move meanwhile).', 'Direction: 0° = along Earth’s motion, 90° = away from the Sun, 180° = backwards. The green arrow shows it.', 'Burn Δv: how hard to push. The fuel bar shows how much of your budget you use.', 'The dashed line predicts your path; the top-right of the map says whether it will succeed. Dotted rings show where each planet will be when you pass closest to it. Then press Launch.', 'Use − and + for fine adjustment (hold to repeat). Hint gives clues one at a time.'],
     nums: ['Δv in km/s (Earth itself moves at 29.8 km/s). Distances in AU (1 AU = Earth to Sun). Dashed amber circles are targets.', 'Planet masses are scaled up and planets drawn larger so flybys show at this scale; the gravity law is exact.'],
@@ -133,7 +138,7 @@ export const START = {
     ['#/study', 'Study', 'PHY111, PHY112, MAT281, MAT256 and MAT248 problems with hints and full solutions; the Formula Explorer; maths tools with 3D pictures.'],
     ['#/sky', 'Sky', 'Tonight’s sky over Ahmedabad: planets, Moon, stars and when to see the Space Station.'],
     ['#/notebook', 'Notebook', 'Notes with maths and a calculator; saved experiments; Compare, Export and Insights.'],
-    ['#/play', 'Play', 'Slingshot: plan space missions using gravity assists, like Voyager. More games to come.'],
+    ['#/play', 'Play', 'Two physics games: Slingshot (space missions with gravity assists) and Photon (light puzzles with mirrors, prisms and lenses).'],
     ['#/settings', 'Settings', 'Backups and offline status. Make a backup now and then.']],
   tips: ['Every screen has an ⓘ button at the top that explains it.', 'Ask tutor sends what you are looking at to the AI tutor, which helps with hints rather than just answers.', 'Install K-Lab on your home screen so it opens like an app and works offline.']
 };
@@ -145,7 +150,7 @@ export function guideKey(hash) {
   if (!a || a === 'home') return 'home';
   if (a === 'lab') return b && GUIDE[b] ? b : 'lab';
   if (a === 'study') { if (!b) return 'study'; if (b === 'formulas') return 'formulas'; if (b === 'p') return 'problem'; if (b === 'tool') return GUIDE['tool:' + p[2]] ? 'tool:' + p[2] : 'study'; return 'course'; }
-  if (a === 'play') { if (b === 'slingshot') return p[2] ? 'slingshot-level' : 'slingshot'; return 'play'; }
+  if (a === 'play') { if (b === 'slingshot') return p[2] ? 'slingshot-level' : 'slingshot'; if (b === 'photon') return p[2] ? 'photon-level' : 'photon'; return 'play'; }
   if (a === 'notebook') { if (!b) return 'notebook'; return { note: 'note', experiments: 'experiments', exp: 'exp', compare: 'compare', insights: 'insights' }[b] || 'notebook'; }
   return GUIDE[a] ? a : 'home';
 }

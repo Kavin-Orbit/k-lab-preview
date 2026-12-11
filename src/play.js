@@ -4,6 +4,8 @@ import * as store from './store.js';
 import { LEVELS } from './data/slingshot-levels.js';
 import { BEST } from './data/slingshot-best.js';
 import { simulate, planetState, launchState, KMS, DAYS, STEP, snap, stars as starsFor } from './engine/slingshot.js';
+import { LEVELS as PLEVELS, LINKS as PLINKS } from './data/photon-levels.js';
+import { trace, shape, canPlace, BOARD, GRID, ROT, glassOf } from './engine/photon.js';
 
 const prog = async () => Object.fromEntries((await store.all('progress').catch(() => [])).filter(p => String(p.id).startsWith('game:')).map(p => [p.id, p]));
 const starStr = n => '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n);
@@ -14,7 +16,7 @@ function hub(root, P) {
     <p class="lead">Real physics, set as puzzles. Every level has been solved by a computer first, so every level can be done.</p>
     <div class="cards">
       <a class="card" href="#/play/slingshot"><div class="code">GAME 1 · GRAVITY</div><div class="thumb">${sThumb()}</div><div class="t">Slingshot</div><div class="m">Plan space missions with gravity assists · ${done}/${LEVELS.length} levels · ${st}/${3 * LEVELS.length} ★</div></a>
-      <div class="card" style="opacity:.55"><div class="code">GAME 2 · OPTICS</div><div class="thumb">${pThumb()}</div><div class="t">Photon</div><div class="m">Guide a laser with mirrors, glass and prisms · arriving next</div></div>
+      <a class="card" href="#/play/photon"><div class="code">GAME 2 · OPTICS</div><div class="thumb">${pThumb()}</div><div class="t">Photon</div><div class="m">Guide light with mirrors, glass, prisms and lenses · ${PLEVELS.filter(L => P['game:photon:' + L.id]).length}/${PLEVELS.length} solved</div></a>
     </div>`;
 }
 const sThumb = () => `<svg viewBox="0 0 240 118" width="100%" height="100%"><circle cx="70" cy="59" r="9" fill="#FFB454"/><circle cx="70" cy="59" r="28" fill="none" stroke="#2A3240"/><circle cx="70" cy="59" r="78" fill="none" stroke="#2A3240"/><circle cx="148" cy="59" r="8" fill="#E8B27A"/><path d="M98 59 C110 20 150 25 156 52 S190 105 232 112" fill="none" stroke="#5AA9FF" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="98" cy="59" r="4" fill="#5AA9FF"/></svg>`;
@@ -150,7 +152,106 @@ export function mount(root, parts) {
     const P = await prog();
     if (parts[0] === 'slingshot' && parts[1]) { const L = LEVELS.find(x => x.id === +parts[1]); if (L) { stop = level(root, L, P); return; } }
     if (parts[0] === 'slingshot') return levels(root, P);
+    if (parts[0] === 'photon' && parts[1]) { const L = PLEVELS.find(x => x.id === +parts[1]); if (L) { stop = photonLevel(root, L, P); return; } }
+    if (parts[0] === 'photon') return photonLevels(root, P);
     hub(root, P);
   })().catch(e => { root.innerHTML = `<p class="bad">Could not open: ${esc(e.message)}</p>`; });
   return () => stop && stop();
+}
+
+// ======================= Photon =======================
+function photonLevels(root, P) {
+  root.innerHTML = `<div class="top"><div><div class="code"><a href="#/play" style="color:inherit">PLAY</a> · PHOTON</div><h1 class="h1">Photon</h1></div></div>
+    <p class="lead">Guide light to the targets. Place mirrors, glass blocks, prisms and lenses, then drag and turn them. The light follows the real laws of reflection and refraction.</p>
+    <div class="cards">${PLEVELS.map((L, i) => { const p = P['game:photon:' + L.id], open = i === 0 || p || P['game:photon:' + PLEVELS[i - 1].id];
+      return `<a class="card" ${open ? `href="#/play/photon/${L.id}"` : 'aria-disabled="true" style="opacity:.45;pointer-events:none"'}><div class="code">LEVEL ${L.id}${open ? '' : ' · LOCKED'}</div><div class="t">${esc(L.name)}</div><div class="m">${p ? '<span style="color:#4ADE80">✓ Solved</span>' : esc(L.brief)}</div></a>`; }).join('')}</div>`;
+}
+const PNAME = { mirror: 'Mirror', block: 'Glass block', prism: 'Prism', rprism: 'Right-angle prism', lens: 'Lens' };
+function photonLevel(root, L, P) {
+  const placed = []; let sel = -1, done = !!P['game:photon:' + L.id], solvedNow = false;
+  const left = k => (L.inventory[k] || 0) - placed.filter(p => p.kind === k).length;
+  root.innerHTML = `<div class="top"><div><div class="code"><a href="#/play" style="color:inherit">PLAY</a> · <a href="#/play/photon" style="color:inherit">PHOTON</a> · LEVEL ${L.id}</div><h1 class="h1">${esc(L.name)}</h1></div></div>
+    <div class="ws skyws">
+      <div class="stage" id="phStage" style="aspect-ratio:3/2;height:auto"><canvas id="cv" style="width:100%;height:100%;touch-action:none"></canvas><div class="hud"><span id="hudL"></span><span id="hudR"></span></div></div>
+      <div class="side grid">
+        <div class="panel"><div class="code" style="margin-bottom:4px">GOAL</div><div>${esc(L.brief)}</div>${done ? '<div class="small" style="color:#4ADE80;margin-top:6px">✓ Solved before</div>' : ''}</div>
+        <div class="panel"><div class="code" style="margin-bottom:6px">YOUR PIECES</div><div class="row" id="inv" style="gap:6px;flex-wrap:wrap"></div>
+          <div class="code" style="margin:12px 0 6px">SELECTED PIECE</div><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn g" id="rL" aria-label="Turn anticlockwise 15 degrees">⟲ 15°</button><button class="btn g" id="rR" aria-label="Turn clockwise 15 degrees">⟳ 15°</button><button class="btn g" id="rm">Remove</button></div>
+          <div class="small muted" style="margin-top:8px" id="selInfo">Tap a piece button to place it, then drag it on the board. Tap a piece to select it.</div></div>
+        <div class="panel" id="result" hidden></div>
+      </div>
+      <div class="graphs grid" style="grid-column:1/-1"><details class="fold"><summary>HOW THIS GAME WORKS</summary><div class="body small"><p>Each colour of light is traced as a ray. Mirrors obey the law of reflection. At glass surfaces the ray follows Snell’s law, n₁ sin θ₁ = n₂ sin θ₂, with total internal reflection beyond the critical angle. Glass refractive index depends on wavelength through Cauchy’s equation n = A + B/λ² (crown glass BK7 and dense flint glass SF10, real values), so prisms spread white light into colours. Lenses are ideal thin lenses. The small partial reflections at glass surfaces are not drawn.</p><p>Colours shown: red 650 nm, green 532 nm, blue 450 nm. Pieces snap to a half-unit grid and turn in 15° steps.</p></div></details></div>
+    </div>`;
+  const cv = $('#cv', root), ctx = cv.getContext('2d'); let W = 0, H = 0;
+  fitCanvas(cv, () => { W = cv.width; H = cv.height; draw(); }); W = cv.width; H = cv.height;
+  const S = () => W / BOARD.w, X = x => x * S(), Y = y => H - y * S(), inv = (px, py) => [px / S(), (H - py) / S()];
+  const props = k => ({ ...(L.pieceProps?.[k] || {}) });
+  const renderInv = () => { $('#inv', root).innerHTML = Object.keys(L.inventory).map(k => `<button class="btn ${left(k) ? '' : 'g'}" data-add="${k}" ${left(k) ? '' : 'disabled'}>${PNAME[k]} ×${left(k)}</button>`).join('');
+    root.querySelectorAll('[data-add]').forEach(b => b.onclick = () => add(b.dataset.add));
+    $('#selInfo', root).textContent = sel >= 0 ? `${PNAME[placed[sel].kind]} at (${placed[sel].x}, ${placed[sel].y}), turned ${placed[sel].rot}°. Drag it, or use the buttons.` : 'Tap a piece button to place it, then drag it on the board. Tap a piece to select it.';
+    ['rL', 'rR', 'rm'].forEach(id => $('#' + id, root).disabled = sel < 0); };
+  function add(kind) {
+    if (!left(kind)) return;
+    // first free grid cell, searching outwards from the board centre
+    const cand = []; for (let x = GRID; x < BOARD.w; x += GRID) for (let y = GRID; y < BOARD.h; y += GRID) cand.push([x, y]);
+    cand.sort((a, b) => Math.hypot(a[0] - 6, a[1] - 4) - Math.hypot(b[0] - 6, b[1] - 4));
+    for (const [x, y] of cand) { const p = { kind, x, y, rot: 0, ...props(kind) }; if (canPlace(L, placed, p)) { placed.push(p); sel = placed.length - 1; update(); return; } }
+    toast('No free space for that piece');
+  }
+  const turn = d => { if (sel < 0) return; const p = placed[sel], q = { ...p, rot: ((p.rot + d) % 360 + 360) % 360 }; placed[sel] = q; update(); };
+  $('#rL', root).onclick = () => turn(ROT); $('#rR', root).onclick = () => turn(-ROT);
+  $('#rm', root).onclick = () => { if (sel >= 0) { placed.splice(sel, 1); sel = -1; update(); } };
+  // dragging
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(), d = W / r.width, [x, y] = inv((e.clientX - r.left) * d, (e.clientY - r.top) * d);
+    let best = -1, bd = 0.75; placed.forEach((p, i) => { const dd = Math.hypot(p.x - x, p.y - y); if (dd < bd) { bd = dd; best = i; } });
+    sel = best; if (best >= 0) { drag = { i: best }; cv.setPointerCapture(e.pointerId); } update(); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; const r = cv.getBoundingClientRect(), d = W / r.width, [x, y] = inv((e.clientX - r.left) * d, (e.clientY - r.top) * d);
+    const gx = Math.round(x / GRID) * GRID, gy = Math.round(y / GRID) * GRID, p = placed[drag.i];
+    if ((gx !== p.x || gy !== p.y) && canPlace(L, placed, { ...p, x: gx, y: gy }, drag.i)) { placed[drag.i] = { ...p, x: gx, y: gy }; update(); } });
+  ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drag = null; }));
+  window.addEventListener('keydown', key); function key(e) { if (sel < 0 || !cv.isConnected) return; if (e.key === 'r' || e.key === 'R') turn(e.shiftKey ? ROT : -ROT); if (e.key === 'Delete' || e.key === 'Backspace') { placed.splice(sel, 1); sel = -1; update(); } }
+
+  let tr = null;
+  function update() { tr = trace(L, placed); renderInv(); draw(); if (tr.solved && !solvedNow) win(); if (!tr.solved && solvedNow) { solvedNow = false; $('#result', root).hidden = true; } }
+  function draw() {
+    if (!cv.isConnected || !tr) return; const dpr = W / (cv.getBoundingClientRect().width || W), s = S();
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#07090C'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#141920'; ctx.lineWidth = 1; for (let x = 0; x <= BOARD.w; x += 1) { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), H); ctx.stroke(); } for (let y = 0; y <= BOARD.h; y += 1) { ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(W, Y(y)); ctx.stroke(); }
+    const all = [...(L.fixed || []).map(p => ({ ...p, fixed: true })), ...placed.map((p, i) => ({ ...p, idx: i }))];
+    for (const p of all) { const sh = shape(p);
+      if (sh.poly) { ctx.beginPath(); sh.poly.forEach((v, i) => i ? ctx.lineTo(X(v[0]), Y(v[1])) : ctx.moveTo(X(v[0]), Y(v[1]))); ctx.closePath();
+        ctx.fillStyle = p.kind === 'wall' ? '#2A303A' : glassOf(p) === 'flint' ? 'rgba(150,130,255,.22)' : 'rgba(120,190,255,.18)'; ctx.fill(); ctx.strokeStyle = p.kind === 'wall' ? '#3A424E' : '#9CCBFF'; ctx.lineWidth = 1.2 * dpr; ctx.stroke(); }
+      else { const [a, b] = sh.seg;
+        if (p.kind === 'mirror') { ctx.strokeStyle = '#E8EAED'; ctx.lineWidth = 4 * dpr; ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke(); }
+        else { const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, ang = Math.atan2(-(b[1] - a[1]), b[0] - a[0]), half = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 * s;
+          ctx.save(); ctx.translate(X(cx), Y(cy)); ctx.rotate(ang); ctx.beginPath(); ctx.ellipse(0, 0, half, 0.12 * s, 0, 0, 7); ctx.fillStyle = 'rgba(120,190,255,.25)'; ctx.fill(); ctx.strokeStyle = '#9CCBFF'; ctx.lineWidth = 1.2 * dpr; ctx.stroke(); ctx.restore(); } }
+      if (p.idx === sel) { ctx.strokeStyle = '#FFB454'; ctx.setLineDash([4 * dpr, 3 * dpr]); ctx.lineWidth = 1.2 * dpr; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 0.75 * s, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+      if (p.fixed && p.kind !== 'wall') { ctx.fillStyle = '#8B93A0'; ctx.font = `${9 * dpr}px PlexMono, monospace`; ctx.textAlign = 'center'; ctx.fillText('fixed', X(p.x), Y(p.y) + 3 * dpr); } }
+    // light
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2.2 * dpr; ctx.lineCap = 'round';
+    for (const r of tr.rays) { ctx.strokeStyle = r.color; ctx.globalAlpha = 0.9; ctx.beginPath(); r.pts.forEach((q, i) => i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    // source
+    const so = L.source, a = so.dir * Math.PI / 180; ctx.save(); ctx.translate(X(so.x), Y(so.y)); ctx.rotate(-a); ctx.fillStyle = '#3A424E'; ctx.fillRect(-0.55 * s, -0.16 * s, 0.55 * s, 0.32 * s); ctx.fillStyle = '#FF5A5A'; ctx.fillRect(-0.08 * s, -0.06 * s, 0.08 * s, 0.12 * s); ctx.restore();
+    // targets
+    const COL = { white: '#FFFFFF', red: '#FF4D4D', green: '#4DFF7A', blue: '#5A8CFF' };
+    L.targets.forEach((t, i) => { const st = tr.status[i], c = COL[t.color];
+      if (st === 'lit') { ctx.fillStyle = c; ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(X(t.x), Y(t.y), t.r * s * 2.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+      ctx.strokeStyle = st === 'wrong' ? '#FF7A7A' : c; ctx.lineWidth = 2 * dpr; ctx.beginPath(); ctx.arc(X(t.x), Y(t.y), Math.max(5 * dpr, t.r * s), 0, 7); ctx.stroke();
+      ctx.fillStyle = st === 'lit' ? c : 'transparent'; ctx.beginPath(); ctx.arc(X(t.x), Y(t.y), Math.max(2.5 * dpr, t.r * s * 0.45), 0, 7); ctx.fill(); });
+    const lit = tr.status.filter(x => x === 'lit').length, wrong = tr.status.includes('wrong'), part = tr.status.includes('part');
+    $('#hudL', root).textContent = `Targets lit: ${lit}/${L.targets.length}`;
+    $('#hudR', root).textContent = wrong ? 'Wrong colour on a target' : part ? 'Only part of the beam arrives' : '';
+  }
+  function win() {
+    solvedNow = true; const rec = { id: 'game:photon:' + L.id, stars: 3, ts: Date.now(), pieces: placed.length }; P[rec.id] = rec; store.put('progress', rec).catch(() => {});
+    const next = PLEVELS.find(x => x.id === L.id + 1), lk = PLINKS[L.link], box = $('#result', root); box.hidden = false;
+    box.innerHTML = `<div class="code" style="color:#4ADE80">LEVEL SOLVED ✓</div>
+      <div class="code" style="margin-top:10px">THE PHYSICS BEHIND THIS LEVEL</div><p style="margin:4px 0 0;line-height:1.5">${esc(L.learn)}</p>
+      <div class="row" style="gap:6px;margin-top:12px;flex-wrap:wrap">${next ? `<a class="btn" href="#/play/photon/${next.id}">Next level</a>` : '<a class="btn" href="#/play/photon">All levels</a>'}<a class="btn g" href="#/${lk[0]}">${esc(lk[1])}</a></div>`;
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  update();
+  return () => window.removeEventListener('keydown', key);
 }

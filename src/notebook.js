@@ -192,7 +192,7 @@ async function insightsView(root) {
 }
 
 export function mount(root, parts, names) {
-  NAMES = { ...(names || {}), sky: 'Tonight’s sky', 'game-slingshot': 'Slingshot (game)' };
+  NAMES = { ...(names || {}), sky: 'Tonight’s sky', 'game-slingshot': 'Slingshot (game)', 'game-photon': 'Photon (game)' };
   let cleanup = null;
   const [a, b, c] = parts;
   const go = a === 'note' ? noteEditor(root, b) : a === 'experiments' ? expList(root) : a === 'exp' ? expDetail(root, b) : a === 'compare' ? compare(root, b, c) : a === 'insights' ? insightsView(root) : notesHome(root);

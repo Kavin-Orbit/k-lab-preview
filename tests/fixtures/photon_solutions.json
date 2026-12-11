@@ -1,0 +1,215 @@
+{
+ "1": {
+  "pieces": [
+   {
+    "kind": "mirror",
+    "x": 3.5,
+    "y": 2,
+    "rot": 30
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "2": {
+  "pieces": [
+   {
+    "kind": "mirror",
+    "x": 2,
+    "y": 4,
+    "rot": 15
+   },
+   {
+    "kind": "mirror",
+    "x": 7,
+    "y": 7,
+    "rot": 15
+   }
+  ],
+  "n": 2,
+  "budget": 2
+ },
+ "3": {
+  "pieces": [
+   {
+    "kind": "mirror",
+    "x": 4.5,
+    "y": 3,
+    "rot": 75
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "4": {
+  "pieces": [
+   {
+    "kind": "mirror",
+    "x": 4,
+    "y": 1.5,
+    "rot": 30
+   },
+   {
+    "kind": "mirror",
+    "x": 7,
+    "y": 6.5,
+    "rot": 30
+   }
+  ],
+  "n": 2,
+  "budget": 2
+ },
+ "5": {
+  "pieces": [
+   {
+    "kind": "block",
+    "x": 2,
+    "y": 3.5,
+    "rot": 30
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "6": {
+  "pieces": [
+   {
+    "kind": "prism",
+    "x": 4.5,
+    "y": 2.5,
+    "rot": 75,
+    "glass": "crown"
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "7": {
+  "pieces": [
+   {
+    "kind": "mirror",
+    "x": 2,
+    "y": 6,
+    "rot": 135
+   },
+   {
+    "kind": "block",
+    "x": 2.5,
+    "y": 2,
+    "rot": 135
+   }
+  ],
+  "n": 2,
+  "budget": 2
+ },
+ "8": {
+  "pieces": [
+   {
+    "kind": "rprism",
+    "x": 2,
+    "y": 2.5,
+    "rot": 105
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "9": {
+  "pieces": [
+   {
+    "kind": "rprism",
+    "x": 2,
+    "y": 5.5,
+    "rot": 135
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "10": {
+  "pieces": [
+   {
+    "kind": "rprism",
+    "x": 2,
+    "y": 1,
+    "rot": 255
+   },
+   {
+    "kind": "rprism",
+    "x": 6,
+    "y": 7.5,
+    "rot": 75
+   }
+  ],
+  "n": 2,
+  "budget": 2
+ },
+ "11": {
+  "pieces": [
+   {
+    "kind": "prism",
+    "x": 4,
+    "y": 2,
+    "rot": 60
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "12": {
+  "pieces": [
+   {
+    "kind": "prism",
+    "x": 4,
+    "y": 4,
+    "rot": 15
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "13": {
+  "pieces": [
+   {
+    "kind": "prism",
+    "x": 4,
+    "y": 6,
+    "rot": 0
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "14": {
+  "pieces": [
+   {
+    "kind": "lens",
+    "x": 4,
+    "y": 4,
+    "rot": 30,
+    "f": 2
+   }
+  ],
+  "n": 1,
+  "budget": 1
+ },
+ "15": {
+  "pieces": [
+   {
+    "kind": "lens",
+    "x": 2,
+    "y": 2,
+    "rot": 45,
+    "f": 3
+   },
+   {
+    "kind": "mirror",
+    "x": 4.5,
+    "y": 2,
+    "rot": 45
+   }
+  ],
+  "n": 2,
+  "budget": 2
+ }
+}
