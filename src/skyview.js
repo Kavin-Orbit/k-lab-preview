@@ -15,6 +15,7 @@ const starColor = bv => bv < 0 ? '#AFC8FF' : bv < 0.4 ? '#E8EEFF' : bv < 0.8 ? '
 function loadSite() { try { const s = JSON.parse(localStorage.getItem('klab.site') || 'null'); if (s && Number.isFinite(s.lat)) return s; } catch {} return { name: 'Ahmedabad', ...SITES.Ahmedabad }; }
 
 export function mount(root) {
+  document.body.classList.add('sky-dark');   // the Sky screen always uses dark colours (night vision), whatever theme is chosen
   let site = loadSite(), offsetH = 0, sat = null, tleText = '', stopped = false, hover = null;
   root.innerHTML = `<div class="top"><div><div class="code">SKY · <span id="locName"></span></div><h1 class="h1" id="skyTitle">Tonight’s sky</h1></div><button class="btn g sm" id="bTutor">Ask tutor</button></div>
   <div id="ageNote"></div>
@@ -136,5 +137,5 @@ export function mount(root) {
   setLoc(); draw();
   setTimeout(() => { tonight(); loadISS().then(() => { issList(); draw(); }); loadAPOD(); }, 50);
   const iv = setInterval(() => { if (offsetH === 0) draw(); }, 30000);
-  return () => { stopped = true; clearInterval(iv); F.stop(); };
+  return () => { stopped = true; clearInterval(iv); F.stop(); document.body.classList.remove('sky-dark'); };
 }

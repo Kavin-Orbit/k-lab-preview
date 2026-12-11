@@ -118,7 +118,7 @@ async function placeLabel(p) {
   return null;
 }
 async function route() {
-  const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/'); const main = $('#main'); applyTheme(parts[0] === 'sky');
+  const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/'); const main = $('#main'); applyTheme(parts[0] === 'sky'); if (parts[0] !== 'sky') document.body.classList.remove('sky-dark');
   placeLabel(parts).then(l => { if (l) import('./dashboard.js').then(D => D.remember(location.hash, l)); });
   if (unmount) { try { unmount(); } catch (e) { } unmount = null; }
   const sec = parts[0] === 'settings' || parts[0] === 'start' ? 'home' : parts[0];

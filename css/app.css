@@ -219,3 +219,8 @@ textarea.nbin{font:15px/1.5 var(--sans);resize:vertical}
 :root[data-theme=light] .stage,:root[data-theme=light] .card .thumb{--bg:#0A0B0D;--s1:#101215;--s2:#1C2027;--line:#2A303A;--tx:#E8EAED;--mu:#8B93A0;--dim:#5D6470;--blue:#5AA9FF;--amber:#FFB454;--green:#4ADE80;--red:#F87171;color:#E8EAED}
 :root[data-theme=midnight] .stage{--s2:#1C2027;--mu:#8B93A0}
 .brand{color:var(--tx)} :root[data-theme=light] .brand svg rect{stroke:#1C63C4} :root[data-theme=light] .brand svg text:first-of-type{fill:#1C63C4}
+/* Sky always dark: these reset the theme colours on the page itself, independent of the theme setting */
+body.sky-dark{--bg:#0A0B0D;--s1:#101215;--s2:#15181D;--line:#1D2229;--tx:#E8EAED;--mu:#8B93A0;--dim:#5D6470;--blue:#5AA9FF;--amber:#FFB454;--green:#4ADE80;--red:#F87171;background:#0A0B0D;color:#E8EAED}
+body.sky-dark #nav{background:rgba(12,13,16,.94)}
+body.sky-dark .panel,body.sky-dark .ro,body.sky-dark details.fold{box-shadow:none}
+body.sky-dark canvas{background:transparent}
