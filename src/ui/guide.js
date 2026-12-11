@@ -36,8 +36,8 @@ export function installGuide(main) {
     const key = guideKey(location.hash);
     let wrap = top.querySelector(':scope > .topbtns');
     if (!wrap) { wrap = document.createElement('div'); wrap.className = 'topbtns'; [...top.children].slice(1).forEach(k => wrap.appendChild(k)); top.appendChild(wrap); }
-    let b = wrap.querySelector('.gbtn');
-    if (!b) { b = document.createElement('button'); b.className = 'btn g sm gbtn'; b.setAttribute('aria-label', 'What is this page?'); b.title = 'What is this page?'; b.textContent = 'ⓘ'; wrap.prepend(b); }
+    let b = wrap.querySelector('.ibtn');
+    if (!b) { b = document.createElement('button'); b.className = 'btn g sm gbtn ibtn'; b.setAttribute('aria-label', 'What is this page?'); b.title = 'What is this page?'; b.textContent = 'ⓘ'; wrap.prepend(b); }
     b.onclick = () => openGuide(guideKey(location.hash));
     let tb = wrap.querySelector('.tbtn'); const onSky = /^#\/?sky/.test(location.hash);
     if (!tb && !onSky) { tb = document.createElement('button'); tb.className = 'btn g sm gbtn tbtn'; wrap.prepend(tb);
